@@ -4,7 +4,7 @@
 <title>Ball Brawl</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600&display=swap">
 <style>
-/* layout: a fixed landscape stage scaled to the screen; arena in the middle, health top corners, round skills bottom corner */
+/* layout: a fixed stage scaled to the screen. Landscape: arena in the middle, health top corners, skills bottom corner. Portrait (.tall): health on top, arena in the middle, skills at the bottom */
 :root{color-scheme:dark;--bg:#14162b;--panel:#1f2242;--line:#3a3f6e;--ink:#f1f2ff;--dim:#a9add6;--gold:#ffd23f;--arena:#0c0d1c;--display:'Bungee',Impact,sans-serif;--body:'Rubik',system-ui,sans-serif}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}body{background:var(--bg);color:var(--ink);font:13px var(--body);overscroll-behavior:none}
@@ -52,6 +52,8 @@ canvas#c{position:absolute;background:var(--arena);border:2px solid var(--line);
 #launch{position:absolute;right:14px;bottom:20px;width:120px;height:120px;border-radius:50%;font:400 17px var(--display);background:var(--gold);color:var(--arena);border-color:#fff}
 #corner{position:absolute;left:9px;bottom:10px;display:flex;flex-direction:column;gap:7px}#ping{font-size:11px;color:var(--dim)}#corner button{font-size:12px;padding:7px 12px}
 #end{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:8px;z-index:4}#end button{white-space:nowrap}
+/* portrait */
+#stage.tall h1{font-size:46px}#stage.tall .top h2{font-size:17px}#stage.tall .hero{width:180px;height:180px;top:7%;margin-top:0}#stage.tall #hero0{left:30px}#stage.tall #hero1{right:30px}#stage.tall .modes{display:grid;grid-template-columns:repeat(2,200px);gap:14px}#stage.tall .grid{grid-template-columns:repeat(4,minmax(0,96px));gap:8px}#stage.tall .card span{font-size:12px}#stage.tall #zoom{gap:6px}#stage.tall #zcard{flex-direction:column;gap:8px;width:330px;max-height:calc(100% - 100px);box-sizing:border-box}#stage.tall #zcard .who{width:100%}#stage.tall #zcard .who canvas{width:150px;height:150px}#stage.tall #zinfo{flex:0 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y}#stage.tall #zoom .arrow{width:44px;height:44px}#stage.tall .libwrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto minmax(0,1fr);gap:10px 6px;align-content:stretch}#stage.tall .libwrap .arrow{width:44px;height:44px;grid-row:1}#stage.tall #dl{grid-column:1}#stage.tall #dr{grid-column:3}#stage.tall .libwrap .who{grid-column:2;grid-row:1;width:100%}#stage.tall .libwrap .who canvas{width:180px;height:180px}#stage.tall #dinfo{grid-column:1/-1;grid-row:2;width:100%;min-height:0}#stage.tall .hud{width:calc(50% - 14px)}#stage.tall .st{height:4.05em;min-height:0;overflow:hidden}#stage.tall #pad{width:100%;height:250px;pointer-events:none;transform:scale(1.22);transform-origin:100% 100%}#stage.tall #pad>*{pointer-events:auto}#stage.tall #corner{bottom:14px}#stage.tall #end{bottom:auto}
 </style>
 </head><body>
 
@@ -949,7 +951,7 @@ if(p.k=='bolt'){boltPath(p.x,p.y);x.lineWidth=16*a;x.stroke();x.strokeStyle='#ff
 if(p.k=='icicle'){poly([[p.x-14,p.y],[p.x,p.y-50*a],[p.x+14,p.y]],p.c)}}
 x.globalAlpha=1;x.globalCompositeOperation='source-over';
 x.textAlign='center';N=N.filter(n=>(n.t+=dt)<.85);for(const n of N){const pop=1+Math.max(0,.15-n.t)*4;x.globalAlpha=Math.min(1,(.85-n.t)*3);x.font=`${n.s*pop}px Bungee,sans-serif`;x.lineWidth=4;x.strokeStyle='#000c';const Y=Math.max(24,n.y-n.t*60),X=clamp(n.x,40,560);x.strokeText(n.txt,X,Y);x.fillStyle=n.c;x.fillText(n.txt,X,Y)}x.globalAlpha=1;
-x.restore();
+x.restore();x.textAlign='center';
 if(white>0){x.fillStyle=`rgba(255,255,255,${calm?0:white})`;x.fillRect(0,0,S,S);white-=dt*1.5}
 if(banner&&(banner.t+=dt)<1.1){const u=Math.min(1,banner.t*8),Y=banner.i?548:62;x.globalAlpha=Math.min(1,(1.1-banner.t)*4);x.fillStyle='#0006';x.fillRect(0,Y-32,S*u,46);x.fillStyle=banner.c;x.fillRect(0,Y+14,S*u,4);x.font='30px Bungee,sans-serif';x.fillText(banner.txt.toUpperCase(),300-(1-u)*300,Y+2);x.globalAlpha=1}
 const big=(s,y,z=44,c='#ffd23f')=>{x.font=`${z}px Bungee,sans-serif`;x.lineWidth=8;x.strokeStyle='#000c';x.strokeText(s,300,y);x.fillStyle=c;x.fillText(s,300,y)};
@@ -983,12 +985,16 @@ const DETAIL=[
 ["Potions interact when their areas overlap, and each potion area can react only once. Fire and Water make scalding steam. Fire and Air explode. Water and Air freeze. Drag further to throw farther.", "Throws a burning patch.", "Throws a puddle that slows.", "Sends a whirlwind along your aim that pushes the enemy and bounces off walls. Steer it into your other potions.", "Chemical Overload makes potions stronger and wider with shorter cooldowns.", "Lay a patch under their path, then send the whirlwind through it."]
 ];
 
-// ---------------- stage: a landscape layout, rotated on upright screens ----------------
-const view={W:800,H:450,sc:1,rot:false,vw:800,vh:450,ax:181,ay:6,A:438};
-function layout(){const r=$('fit').getBoundingClientRect(),vw=r.width||800,vh=r.height||450,rot=vh>vw,sw=rot?vh:vw,sh=rot?vw:vh,sc=Math.min(sw/800,sh/450),W=sw/sc,H=sh/sc,A=Math.min(H-12,W-362);
-Object.assign(view,{W,H,sc,rot,vw,vh,A,ax:(W-A)/2,ay:(H-A)/2});const s=$('stage');s.style.width=W+'px';s.style.height=H+'px';s.style.transform=(rot?`translate(${vw}px,0) rotate(90deg) `:'')+`scale(${sc})`;
-cv.style.cssText=`left:${view.ax}px;top:${view.ay}px;width:${A}px;height:${A}px`;const px=Math.round(Math.min(1300,A*sc*Math.min(2,devicePixelRatio||1)));if(cv.width!=px)cv.width=cv.height=px;DPR=px/600;$('match').style.setProperty('--side',view.ax+'px')}
-function toStage(ev){const r=$('fit').getBoundingClientRect(),X=ev.clientX-r.left,Y=ev.clientY-r.top;return view.rot?[Y/view.sc,(view.vw-X)/view.sc]:[X/view.sc,Y/view.sc]}
+// ---------------- stage: picks a landscape or portrait layout to match the screen ----------------
+const view={W:800,H:450,sc:1,tall:false,ox:0,ax:181,ay:6,A:438};
+function layout(){const r=$('fit').getBoundingClientRect(),vw=r.width||800,vh=r.height||450,tall=vh>vw,s=$('stage');let sc,W,H,A,ax,ay,ox=0;
+if(tall){sc=Math.min(vw/450,vh/800);W=450;H=vh/sc;ox=(vw-W*sc)/2;
+// top: health bars (HUD); bottom: skill buttons (PAD)
+const HUD=112,PAD=250;A=Math.min(W-12,H-HUD-PAD);ax=(W-A)/2;ay=HUD+Math.max(0,H-HUD-PAD-A)/2}
+else{sc=Math.min(vw/800,vh/450);W=vw/sc;H=vh/sc;A=Math.min(H-12,W-362);ax=(W-A)/2;ay=(H-A)/2}
+Object.assign(view,{W,H,sc,tall,ox,A,ax,ay});s.classList.toggle('tall',tall);s.style.width=W+'px';s.style.height=H+'px';s.style.transform=`translate(${ox}px,0) scale(${sc})`;
+cv.style.cssText=`left:${ax}px;top:${ay}px;width:${A}px;height:${A}px`;const px=Math.round(Math.min(1300,A*sc*Math.min(2,devicePixelRatio||1)));if(cv.width!=px)cv.width=cv.height=px;DPR=px/600;$('match').style.setProperty('--side',ax+'px');$('end').style.top=tall?ay+A-54+'px':''}
+function toStage(ev){const r=$('fit').getBoundingClientRect();return[(ev.clientX-r.left-view.ox)/view.sc,(ev.clientY-r.top)/view.sc]}
 const toArena=ev=>{const[X,Y]=toStage(ev);return[(X-view.ax)/view.A*S,(Y-view.ay)/view.A*S]};
 // ---------------- match ----------------
 let held=[null,null],phase='idle',waiting=false,matchInfo=null;
