@@ -85,8 +85,8 @@ const T=[
  p:'Frostbite',pd:'Hits chill and slow. The 3rd stack shatters and freezes.',charge:'frost and shatter damage',
  sk:[['Ice Lance','Aim a fast shard that adds 2 chill.'],['Glacier Nova','Freezes the ground: enemy slows, Frost speeds up.'],['Blizzard','Aim an area for falling icicles.']]},
 {n:'Titan',c:'#c9ad82',wn:'Warhammer',spin:4.95,mass:1.8,sp:352,bl:[0],a:12,b:76,w:17,dmg:12,
- p:'Heavy Impact',pd:'Fast clashes hit harder. Knocked enemies take wall slam damage.',charge:'impact and slam damage',
- sk:[['Quake','Brief wind-up, then a stunning shockwave.'],['Colossus','Grow for 5s: 40% less damage, cannot be disabled.'],['Leap Slam','Aim a jump. Invincible in the air.']]},
+ p:'Heavy Impact',pd:'Fast clashes hit harder. Knocked enemies take wall slam damage. Every hammer hit leaves Titan slow to recover.',charge:'impact and slam damage',
+ sk:[['Quake','Aim it. After a 0.7s warning the ground erupts and stuns.'],['Colossus','Grow for 5s: 40% less damage, cannot be disabled, but slower.'],['Leap Slam','Aim a jump. Invincible in the air.']]},
 {n:'Volt',c:'#ffe74c',wn:'Twin Daggers',spin:9.0,mass:.85,sp:457,bl:[0,Math.PI],a:6,b:46,w:7,dmg:5,
  p:'Static',pd:'Every 4th hit discharges for bonus damage and a brief stun.',charge:'discharge damage',
  sk:[['Thunderstrike','Aim a lightning charge. Adds 2 static.'],['Blink Slash','Pass through and gain a shield. Eating 1 static resets it.'],['Overdrive','Moves and spins much faster for 3.5s.']]},
@@ -108,7 +108,7 @@ const T=[
 {n:'Oak',c:'#b9793f',wn:'Wooden Staff',spin:5,mass:1.4,sp:370,bl:[0,Math.PI],a:6,b:68,w:7,dmg:6,
  p:'Splinter',pd:'Hits lodge splinters that hurt for 6s, up to 5 stacks.',charge:'splinter damage',
  sk:[['Root Eruption','Aim a line of roots that hold.'],['Bark Armor','Halves damage taken and regrows health for 5s.'],['Timber','Aim a falling log. Leaves slowing debris.']]}];
-const K=[1.44,2.15,1.08,1.14,2.15,2.28,1.51,1.38,2.68,0.85,1.56,1.97,1.73,1.05,4.67,2.04,1.76,3.68,1.19,1.91],CR=[3.95,8.98,4.87,93.85,7.86,3.22,5.60,15.03,3.77,3.44,1.83,2.31,2.44,1.95,4.19,6.24,1.62,2.55,1.41,1.57];
+const K=[1.53,2.24,1.45,1.16,2.20,2.44,1.59,1.35,2.87,0.95,0.97,2.08,1.79,0.68,4.95,2.12,1.82,3.93,1.26,1.97],CR=[3.87,8.61,3.87,124.97,7.58,3.16,5.46,14.24,2.50,3.41,1.79,2.25,2.46,1.65,4.34,6.07,1.61,2.58,1.33,1.57];
 // per-skill cooldowns in seconds
 const CD=[[8,11,13],[8,11,14],[10,14,12],[10,10,13],[9,14,12],[11,11,9],[10,12,13],[8,11,10],[11,9,14],[11,15,13]];
 // power-up granted by a full charge meter
@@ -127,7 +127,7 @@ const DUR=6,mod=(m,key)=>m.aw>0&&AW[m.k][key]||1,up=m=>m.aw>0?2:1;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function newBall(k,i){return Object.assign(ball0(k,i),{chord:1,shape:0,mode:0,charging:0,pactC:0,tens:0,loan:0,loanT:0,bloomT:0,trailT:0,fadeT:0,surge:0,slowT:0,slowF:1,vineT:0,hold5:null,goal5:0})}
 function ball0(k,i){const an=(i?Math.PI:0)+(Math.random()-.5)*1.4,sp=T[k].sp;return{k,i,x:i?470:130,y:300,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,r:R,hp:HP,ch:0,a:i?0:Math.PI,dir:i?-1:1,
-hit:0,clash:0,burn:0,burnT:0,chill:0,chillT:0,stat:0,psn:0,psnT:0,tick:0,frz:0,stun:0,root:0,kb:0,giant:0,over:0,pact:0,dash:0,leap:0,spinT:0,emit:0,teth:0,casts:0,lock:0,poor:0,rich:0,overdue:0,debt:0,debtCd:0,owe:0,oweT:0,mem:0,memT:0,memCd:0,walk:0,sil:0,acid:0,chem:null,chemT:0,react2:0,skulls:0,combo:0,lastHit:-9,streak:0,eq:0,emp:0,qMul:0,qDiv:0,check:0,hold:0,holdTick:0,ha:0,link:0,hist:[],histT:0,seen:false,wasUp:false,last:-1,inv:0,veil:0,shield:0,shieldT:0,flipT:0,dcd:1,fcd:0,ds:null,ride:null,cyc:0,react:.5,aw:0,awN:0,gcd:0,cd:CD[k].map(v=>v*.45),soak:0,soakT:0,tail:0,tailT:0,beat:0,spl:0,splT:0,armor:0,wait:.3+Math.random()*.6,flash:0,sq:0}}
+hit:0,rec:0,cq:0,qT:0,cash:k==10?40:0,clash:0,burn:0,burnT:0,chill:0,chillT:0,stat:0,psn:0,psnT:0,tick:0,frz:0,stun:0,root:0,kb:0,giant:0,over:0,pact:0,dash:0,leap:0,spinT:0,emit:0,teth:0,casts:0,lock:0,poor:0,rich:0,overdue:0,debt:0,debtCd:0,owe:0,oweT:0,mem:0,memT:0,memCd:0,walk:0,sil:0,acid:0,chem:null,chemT:0,react2:0,skulls:0,combo:0,lastHit:-9,streak:0,eq:0,emp:0,qMul:0,qDiv:0,check:0,hold:0,holdTick:0,ha:0,link:0,hist:[],histT:0,seen:false,wasUp:false,last:-1,inv:0,veil:0,shield:0,shieldT:0,flipT:0,dcd:1,fcd:0,ds:null,ride:null,cyc:0,react:.5,aw:0,awN:0,gcd:0,cd:CD[k].map(v=>v*.45),soak:0,soakT:0,tail:0,tailT:0,beat:0,spl:0,splT:0,armor:0,wait:.3+Math.random()*.6,flash:0,sq:0}}
 function newGame(a,b){return{b:[newBall(a,0),newBall(b,1)],t:0,pr:[],zn:[],ev:[],stop:0,over:false,win:-1}}
 const rage=g=>1+Math.max(0,g.t-60)/15;
 const foe=(g,m)=>g.b[1-m.i];
@@ -153,8 +153,8 @@ function burn(v,n=1){v.burn=Math.min(3,v.burn+n);v.burnT=5}
 function chill(g,src,v,n){v.chill+=n;v.chillT=4;if(v.chill>=3){v.chill=0;if(!unstoppable(v))v.frz=1;hurt(g,src,v,16,true,'#bdf');emit(g,'shatter',{x:v.x,y:v.y})}}
 function poison(v,n=1){v.psn=Math.min(5,v.psn+n);v.psnT=6}
 function zap(g,src,v,n){v.stat+=n;if(v.stat>=4){v.stat=0;if(!unstoppable(v))v.stun=.35;hurt(g,src,v,15,true,'#ffe74c');emit(g,'bolt',{x:v.x,y:v.y})}}
-function weaponHit(g,m,e,x,y){const t=T[m.k];m.hit=m.k==3?.3:.5;e.flash=.15;let d=t.dmg;if(m.spinT>0||m.cyc>0)m.hit=.28;if(m.k==11&&m.aw>0)m.hit=.34;if(m.giant>0)d*=1.25;
-const done=hurt(g,m,e,d);push(e,e.x-m.x,e.y-m.y,m.k==2?820:m.k==7&&m.aw>0?750:430);g.stop=m.k==2?.11:.06;
+function weaponHit(g,m,e,x,y){const t=T[m.k];if(m.k==2)m.rec=1;m.hit=m.k==3?.3:.5;e.flash=.15;let d=t.dmg;if(m.spinT>0||m.cyc>0)m.hit=.28;if(m.k==11&&m.aw>0)m.hit=.34;if(m.giant>0)d*=1.25;
+const done=hurt(g,m,e,d);push(e,e.x-m.x,e.y-m.y,m.k==2?820:m.k==7&&m.aw>0?750:m.k==13&&m.cq?700:430);g.stop=m.k==2?.11:.06;
 emit(g,'hit',{x,y,c:t.c,k:m.k,a:Math.atan2(e.y-m.y,e.x-m.x),big:m.k==2});
 if(m.k==0)burn(e,up(m));
 if(m.k==1){if(e.chill)hurt(g,m,e,3*e.chill,true,'#bdf');else hurt(g,m,e,2,true,'#bdf');chill(g,m,e,up(m))}
@@ -187,7 +187,7 @@ if(m.k==6&&s==0&&m.ride){leaveWave(m);return true}
 if(m.cd[s]>0||m.gcd>0&&!(m.k==8&&s!=1)||m.sil>0||!able(m))return false;
 // Echo's first and third skills switch modes
 if(m.k==8&&s!=1){if(s==0)m.chord=(m.chord+1)%3;else m.shape=(m.shape+1)%3;m.cd[s]=.35;emit(g,'tune',{x:m.x,y:m.y,txt:s==0?CHORDS[m.chord]:SHAPES[m.shape]});return true}
-if((m.k==11&&s>0)&&!minions(g,m).length)return false;
+if((m.k==11&&s>0)&&!minions(g,m).length)return false;if(m.k==10&&s==1&&m.cash<20)return false;
 const id=m.k*3+s;if(m.root>0&&([1,8,9,10,18,34,37,41,42,46].includes(id)||m.k==16&&m.mode==0))return false;
 m.cd[s]=cooldown(m,s);m.gcd=m.k==13&&s==0?.1:m.k==18?.12:.5;m.last=s;m.casts++;m.ride=null;
 const an=ang??autoAim(g,i,s),[tx,ty]=target(g,m,an);
@@ -234,7 +234,7 @@ const inside=(z,v)=>Math.hypot(v.x-z.x,v.y-z.y)<z.r+v.r*.4;
 function ground(g,m){let sp=1,sn=1;for(const z of g.zn){if(!SLOWS[z.type]||!inside(z,m))continue;if(z.o!=m.i){if(!unstoppable(m)){sp*=SLOWS[z.type];if(z.type=='field')sn*=.5}}else if(z.type=='field'){sp*=1.4;sn*=1.3}}return[sp,sn]}
 function step(g,dt){if(g.over)return;if(g.stop>0){g.stop-=dt;return}g.t+=dt;
 for(const m of g.b){const e=foe(g,m),t=T[m.k];
-for(const f of['hit','clash','kb','giant','over','flash','sq','root','stun','frz','lock','armor','gcd','inv','veil','shieldT','flipT','dcd','fcd','pact','slowT','surge','charging','vineT'])m[f]-=dt;
+for(const f of['hit','clash','kb','giant','over','flash','sq','root','stun','frz','lock','armor','gcd','inv','veil','shieldT','flipT','dcd','fcd','pact','slowT','surge','charging','vineT','rec'])m[f]-=dt;
 if(m.shieldT<=0)m.shield=0;
 for(let s=0;s<3;s++)m.cd[s]-=dt;
 if(m.aw>0){m.aw-=dt;if(m.aw<=0){m.ch=0;m.lock=2;emit(g,'fade',{x:m.x,y:m.y,c:t.c})}else{if(AW[m.k].regen&&m.hp>0)m.hp=Math.min(HP,m.hp+AW[m.k].regen*dt);if(m.k==0&&Math.hypot(e.x-m.x,e.y-m.y)<150)hurtDot(g,m,e,6*dt,'burn')}}
@@ -262,7 +262,7 @@ if(m.hold>0){m.a+=m.dir*dt*1.5;m.vx=m.vy=0;continue}
 if(m.stun>0){m.ride=null;m.ds=null}
 const[gsp,gsn]=m.walk>0?[1.1,1]:ground(g,m);
 const slow=(m.walk>0?1:1-.18*m.chill)*(m.seen?1.25:1)*(e.k==1&&e.aw>0&&Math.hypot(e.x-m.x,e.y-m.y)<180?.65:1)*(m.slowT>0?m.slowF:1)*(e.k==4&&e.teth>0?.8:1)*(m.k==4&&m.teth>0?1.18:1)*(m.surge>0?1.3:1)*(m.charging>0?.5:1);
-let w=t.spin*slow*gsn*(m.over>0?2:1)*(m.giant>0?.85:1)*(1+.08*m.tail)*mod(m,'spin')*(m.cyc>0?3.2:1);if(m.spinT>0){m.spinT-=dt;w*=3.4;if((m.emit-=dt)<=0){m.emit=.075;shot(g,m,'ember',m.a,430,11,6)}}
+let w=t.spin*slow*gsn*(m.over>0?2:1)*(m.giant>0?.85:1)*(m.rec>0?.65:1)*(m.k==13&&m.cq?1.4:1)*(1+.08*m.tail)*mod(m,'spin')*(m.cyc>0?3.2:1);if(m.spinT>0){m.spinT-=dt;w*=3.4;if((m.emit-=dt)<=0){m.emit=.075;shot(g,m,'ember',m.a,430,11,6)}}
 if(m.ride){const p=m.ride,a=Math.atan2(p.vy,p.vx);if(p.dead||p.x<m.r+4||p.x>S-m.r-4||p.y<m.r+4||p.y>S-m.r-4)leaveWave(m);else{m.x=clamp(p.x-Math.cos(a)*14,m.r,S-m.r);m.y=clamp(p.y-Math.sin(a)*14,m.r,S-m.r);m.a=a;m.vx=p.vx;m.vy=p.vy;continue}}
 if(m.stun<=0)m.a+=m.dir*w*dt;
 if(m.root>0){m.ds=null;continue}
@@ -276,7 +276,7 @@ if(d.kind=='blink'){const had=e.stat>0;if(had)e.stat--;hurt(g,m,e,20,false,'#ffe
 if(d.kind=='drag'){hurt(g,m,e,18,false,'#ff9db8');d.t=Math.max(d.t,.26);gain(m,10);g.stop=.08}
 else if(d.kind!='blink'){d.t=0;m.vx=-d.vx*.35;m.vy=-d.vy*.35}}
 if(d.t<=0){m.ds=null;const n=Math.hypot(m.vx,m.vy)||1;m.vx*=t.sp/n;m.vy*=t.sp/n}}
-else{let v=Math.hypot(m.vx,m.vy)||1,pull=m.k==14?(m.aw>0?6.5:3):.7,ux=m.vx/v+dx/l*pull*dt,uy=m.vy/v+dy/l*pull*dt;const n=Math.hypot(ux,uy)||1,want=t.sp*slow*mod(m,'spd')*(1+.06*m.tail)*(m.over>0?1.5:1);
+else{let v=Math.hypot(m.vx,m.vy)||1,pull=m.k==14?(m.aw>0?6.5:3):.7,ux=m.vx/v+dx/l*pull*dt,uy=m.vy/v+dy/l*pull*dt;const n=Math.hypot(ux,uy)||1,want=t.sp*slow*mod(m,'spd')*(m.k==2&&m.giant>0?.75:1)*(1+.06*m.tail)*(m.over>0?1.5:1);
 v+=(want-v)*Math.min(1,dt*(m.kb>0?1.5:3.5));m.vx=ux/n*v;m.vy=uy/n*v;m.x+=m.vx*dt*gsp;m.y+=m.vy*dt*gsp}
 let wall=0;if(m.x<m.r){m.x=m.r;wall=Math.abs(m.vx);m.vx=wall}if(m.x>S-m.r){m.x=S-m.r;wall=Math.abs(m.vx);m.vx=-wall}
 if(m.y<m.r){m.y=m.r;wall=Math.abs(m.vy);m.vy=wall}if(m.y>S-m.r){m.y=S-m.r;wall=Math.abs(m.vy);m.vy=-wall}
@@ -299,6 +299,7 @@ for(const m of g.b){const e=foe(g,m);if(m.hit>0||!able(m)||safe(e))continue;for(
 for(const p of g.pr){if(p.dead)continue;let m=g.b[p.o],e=foe(g,m);p.t+=dt;
 if(p.type=='reap'){if(p.t>.55&&!p.back){p.back=true;p.done=false}if(p.back){const dx=m.x-p.x,dy=m.y-p.y,l=Math.hypot(dx,dy)||1;p.vx=dx/l*700;p.vy=dy/l*700;if(l<m.r+10)p.dead=1}}
 if(p.type=='skull'&&p.t>.15){const q0=decoyOf(g,e)||e,sp=Math.hypot(p.vx,p.vy),a=Math.atan2(q0.y-p.y,q0.x-p.x),q=Math.min(1,dt*1.7);const vx=p.vx+(Math.cos(a)*sp-p.vx)*q,vy=p.vy+(Math.sin(a)*sp-p.vy)*q,n=Math.hypot(vx,vy)||1;p.vx=vx/n*sp;p.vy=vy/n*sp}
+if((p.type=='arrow'||p.type=='power')&&!p.sc){const q=g.b[1-p.o],da=Math.atan2(Math.sin(Math.atan2(q.y-p.y,q.x-p.x)-Math.atan2(p.vy,p.vx)),Math.cos(Math.atan2(q.y-p.y,q.x-p.x)-Math.atan2(p.vy,p.vx)));if(Math.abs(da)<.5&&Math.hypot(q.x-p.x,q.y-p.y)<420){const tn=clamp(da,-1.8*dt,1.8*dt),c=Math.cos(tn),n=Math.sin(tn),vx=p.vx;p.vx=vx*c-p.vy*n;p.vy=vx*n+p.vy*c}}
 p.x+=p.vx*dt;p.y+=p.vy*dt;
 const dist=Math.hypot(p.x-e.x,p.y-e.y);
 if(!p.done&&!safe(e)){
@@ -318,7 +319,6 @@ if(p.type=='tidal'){soak(e,2);push(e,p.vx,p.vy,800);emit(g,'splash',{x:e.x,y:e.y
 if(p.type=='bubble'&&!unstoppable(e)){e.root=e.stun=1.5;e.vx*=.1;e.vy*=.1;e.ds=null;soak(e,1);emit(g,'splash',{x:e.x,y:e.y})}
 if(p.type=='vine'&&!(e.vineT>0)){e.vineT=.6;if(!unstoppable(e)){e.root=1.6;e.vx*=.1;e.vy*=.1;e.ds=null}poison(e);emit(g,'bloom',{x:e.x,y:e.y,n:1})}}}
 if(p.type!='reap'&&(p.x<-40||p.y<-40||p.x>S+40||p.y>S+40))p.dead=1;if(p.t>(p.life||3))p.dead=1}
-for(const p of g.pr)if(p.dead&&!p.done&&(p.type=='arrow'||p.type=='power'))g.b[p.o].streak=0;
 g.pr=g.pr.filter(p=>!p.dead);
 const added=[];
 for(const z of g.zn){const m=g.b[z.o],e=foe(g,m);z.t+=dt;
@@ -330,6 +330,7 @@ else if(z.type=='ring'){if(z.follow){z.x=m.x;z.y=m.y}if(z.t<0)continue;z.follow=
 if(z.fx=='bank')bankrupt(g,m,e);
 if(z.fx=='hug')startHold(g,m,e,m.aw>0?2.1:1.35);
 if(z.fx=='charm'){const q=clamp(1-(Math.hypot(e.x-z.x,e.y-z.y)-80)/230,0,1),t=(.4+q*1.4)*(m.aw>0?1.4:1);if(!unstoppable(e)){e.root=e.stun=t;e.ds=null;e.vx*=.1;e.vy*=.1}gain(m,24);emit(g,'tag',{x:e.x,y:e.y-30,txt:'CHARMED',c:'#ff5fd2'})}if(z.fx=='quake'&&!unstoppable(e))e.stun=.8}if(z.t>z.dur+.15)z.dead=1}
+else if(z.type=='cash'){if(m.k==10&&Math.hypot(m.x-z.x,m.y-z.y)<m.r+z.r){m.cash=Math.min(100,m.cash+z.val);z.dead=1;emit(g,'tag',{x:m.x,y:m.y-40,txt:'+'+Math.round(z.val),c:'#f5b800'})}if(z.t>z.dur)z.dead=1}
 else if(z.type!='strike')newZone(g,z,m,e,dt);
 else if(z.t>=z.delay){z.dead=1;emit(g,z.fx,{x:z.x,y:z.y,r:z.r});if(z.fx=='timber')added.push({o:z.o,type:'debris',x:z.x,y:z.y,r:95,dur:5,t:0,next:.6});
 if(z.fx=='pot')added.push({o:z.o,type:z.el?'pwater':'pfire',x:z.x,y:z.y,r:z.r2,dur:z.el?6:4.5,t:0,next:.2});
@@ -361,17 +362,17 @@ if(m.k>9?newAI(g,i,s,d):cast(g,i,s))m.wait=m.k==13&&s==0?.5+Math.random()*.7:.35
 // ---------------- the second roster ----------------
 const R2=[
 {n:'Midas',c:'#f5b800',wn:'Gilded Cane',spin:6,mass:1.1,sp:380,bl:[0],a:8,b:80,w:9,dmg:8,
-p:'Outstanding Balance',pd:'Each hit taken puts Debt on the enemy. At 5 they are Overdue and take bonus damage.',charge:'damage taken, borrowing and lending',
-sk:[['Borrowed Time','Heal now. You keep part and repay the rest 6s later.'],['Loan Shark','Throw money: the enemy gains health, then pays back double.'],['Bankruptcy','Collect every loan nearby and cash in Debt.']]},
+p:'Outstanding Balance',pd:'Wallet (0-100 cash): hits and collections fill it, and more cash means more damage. Hits taken spill coins to pick up. Debt on the enemy.',charge:'damage taken, borrowing and lending',
+sk:[['Borrowed Time','Heal now. 6s later repay from your cash first, then health.'],['Loan Shark','Costs 20 cash. Lend health that grows with interest until collected.'],['Bankruptcy','Collect every loan nearby and cash in Debt.']]},
 {n:'Requiem',c:'#a8324a',wn:'Death Axe Guitar',spin:5.6,mass:1.1,sp:400,bl:[0],a:12,b:84,w:15,dmg:8,
 p:'Death Metal',pd:'Skills leave one Skull Mark. Guitar hits and moving the mark summon slow skull minions.',charge:'minions summoned and landed',
 sk:[['Skull Crusher','Aim a smash that damages and stuns.'],['Grave Shift','Swap places with a minion in the aimed direction.'],['Bonebreaker','Double your minions.']]},
 {n:'Glitch',c:'#00e5c0',wn:'Data Blade',spin:6.2,mass:.95,sp:410,bl:[0],a:8,b:76,w:9,dmg:7,
 p:'Debug',pd:'Hits spawn Debugs. An enemy that touches one is hurt and sent in a random direction.',charge:'enemies hitting Debugs',
 sk:[['Error 404','Aim an invisible stun trap.'],['Ctrl + Z','Return to where you were 3s ago.'],['System Crash','Aim a zone that slows and disables skills.']]},
-{n:'Quiver',c:'#9bd13a',wn:'Longbow',spin:4.5,mass:.9,sp:400,bl:[0],a:4,b:42,w:11,dmg:5,
-p:'Precision',pd:'Arrows that land in a row grow stronger. A miss resets it.',charge:'accurate hits, more for full draws',
-sk:[['Basic Attack','Hold to draw, drag to aim.'],['Power Shot','Aim a knockback arrow.'],['Backstep','Leap backward and shoot an immobilizing net.']]},
+{n:'Quiver',c:'#9bd13a',wn:'Longbow',spin:4.5,mass:.9,sp:400,bl:[0],a:4,b:56,w:11,dmg:5,
+p:'Precision',pd:'Every hit, arrow or bow, builds Precision (max 5). It fades after 4s. Arrows curve slightly toward the enemy.',charge:'accurate hits, more for full draws',
+sk:[['Basic Attack','Hold to draw. Point blank: 3 knockback arrows.'],['Power Shot','Aim a knockback arrow. Point blank it stuns.'],['Backstep','Leap back and net the enemy. No aim needed.']]},
 {n:'Nostalgia',c:'#d9a679',wn:'Clock Hand',spin:4.6,mass:1.2,sp:370,bl:[0],a:8,b:88,w:8,dmg:8,
 p:'Attachment',pd:'Drifts toward the enemy far more strongly than other balls.',charge:'staying close and landing hits',
 sk:[['Flashback','Return to your latest spot that was far from the enemy.'],['Overwhelm','Aim a link. If they stay close, they sink and stun.'],['Memories Circle','Aura that slows nearby enemies.']]},
@@ -393,7 +394,7 @@ sk:[['Fire Potion','Throw a burning patch.'],['Water Potion','Throw a slowing pu
 T.push(...R2);
 CD.push([13,8,11],[8,7,12],[10,12,13],[.55,8,8],[8,11,13],[11,9,10],[5,6,5],[11,12,13],[6,9,5],[5,6,7]);
 CD[4]=[9,14,12];CD[5]=[8,11,13];CD[8]=[.35,4.5,.35];
-AIM.push([0,1,0],[1,1,0],[1,0,1],[1,1,1],[0,1,0],[0,1,1],[1,1,1],[0,0,1],[1,1,1],[1,1,1]);
+AIM.push([0,1,0],[1,1,0],[1,0,1],[1,1,1],[0,1,0],[0,1,1],[1,1,1],[0,0,1],[1,1,1],[1,1,1]);AIM[13]=[1,1,0];AIM[2]=[1,0,1];GROUND[6]=105;RNG[2]=[420,220,450];
 RNG.push([600,420,300],[190,600,600],[600,600,600],[600,500,300],[240,330,200],[130,300,420],[600,330,600],[280,260,400],[600,600,600],[420,380,430]);
 AW.push(
 {n:'Financial Crisis',d:'Bigger loans, lifesteal, more damage and double Debt. Unpaid loans hit you when it ends.',dmg:1.2},
@@ -412,11 +413,11 @@ const gain=(m,v)=>{if(m.k>9&&!(m.lock>0)&&!(m.aw>0))m.ch=Math.min(100,m.ch+v*CR[
 const decoyOf=(g,m)=>g.zn.find(z=>z.type=='decoy'&&z.o==m.i&&!z.dead);
 function cooldown(m,s){let c=CD[m.k][s];if(m.k==13&&s==0&&m.aw>0)c=.32;if(m.k==16&&m.aw>0)c*=.6;if(m.k==18&&m.aw>0)c*=.65;if(m.k==19&&m.aw>0)c*=.7;return c}
 // damage modifiers that depend on both fighters
-function matchup(src,v){let d=1;if(src.pact>0)d*=1.4;if(src.k==4&&src.teth>0)d*=1.15;if(v.k==4&&v.teth>0)d*=.8;if(src.poor>0)d*=.75;if(src.rich>0)d*=1.25;if(src.k==10&&v.overdue>0)d*=1.25;
+function matchup(src,v){let d=1;if(src.pact>0)d*=1.4;if(src.k==4&&src.teth>0)d*=1.15;if(v.k==4&&v.teth>0)d*=.8;if(src.poor>0)d*=.75;if(src.rich>0)d*=1.25;if(src.k==10&&v.overdue>0)d*=1.25;if(src.k==10)d*=.85+src.cash*.004;
 if(v.k==15&&Math.hypot(src.x-v.x,src.y-v.y)<180)d*=.82;if(v.walk>0)d*=.55;return d}
 // reactions to a direct (not over time) hit
 function afterHit(g,src,v,d){if(d<=0||src==v)return;
-if(v.k==10){gain(v,d*.25);if((v.debtCd||0)<=0){v.debtCd=.35;src.debt=Math.min(5,src.debt+(v.aw>0?2:1));if(src.debt>=5&&src.overdue<=0){src.overdue=5;emit(g,'tag',{x:src.x,y:src.y-30,txt:'OVERDUE',c:'#f5b800'})}}}
+if(v.k==10){gain(v,d*.25);if((v.debtCd||0)<=0){v.debtCd=.35;const sp=Math.min(v.cash,Math.max(4,d*.5));if(sp>=4){v.cash-=sp;const q=Math.random()*TAU;g.zn.push({o:v.i,type:'cash',x:clamp(v.x+Math.cos(q)*85,30,570),y:clamp(v.y+Math.sin(q)*85,30,570),r:18,dur:7,t:0,val:sp})}src.debt=Math.min(5,src.debt+(v.aw>0?2:1));if(src.debt>=5&&src.overdue<=0){src.overdue=5;emit(g,'tag',{x:src.x,y:src.y-30,txt:'OVERDUE',c:'#f5b800'})}}}
 // Blood Tether sends part of every hit back along the line
 if(v.k==4&&v.teth>0){const back=Math.min(src.hp,d*.35);src.hp-=back;feed(v,back*.12);emit(g,'num',{x:src.x,y:src.y-src.r,d:back,c:'#ff4f8b',small:1})}
 if(src.k==10&&src.aw>0)heal(g,src,d*.3)}
@@ -428,7 +429,8 @@ function skull(g,m,a,dmg){shot(g,m,'skull',a,300,13,dmg*(m.aw>0?1.4:1))}
 function newHit(g,m,e){
 if(m.k==11&&g.zn.some(z=>z.type=='mark'&&z.o==m.i))summon(g,m);
 if(m.k==12){spawnBug(g,m,e.x,e.y);if(m.aw>0)spawnBug(g,m,e.x,e.y)}
-if(m.k==13){m.streak=Math.min(5,m.streak+1);gain(m,5)}
+if(m.k==13){m.streak=Math.min(5,m.streak+1);m.qT=4;gain(m,5)}
+if(m.k==10)m.cash=Math.min(100,m.cash+10);
 if(m.k==14)gain(m,6)}
 // ---- Requiem: one mark, and minions rise from it
 const minions=(g,m)=>g.pr.filter(p=>p.type=='skull'&&p.o==m.i&&!p.dead);
@@ -447,7 +449,7 @@ function bloomStep(g,m,e,dt){m.bloomT-=dt;m.psnT=Math.max(m.psnT,1);
 if((m.trailT-=dt)<=0){m.trailT=.24;zone(g,e,{type:'trail',x:m.x,y:m.y,r:34,dur:3.2})}
 if((m.fadeT-=dt)<=0){m.fadeT=1.2;m.psn=Math.max(0,m.psn-1)}if(!m.psn||m.bloomT<=0)m.bloomT=0}
 // ---- Midas
-function collect(g,m,e,heals){const owed=e.loan;if(!(owed>0))return 0;const d=Math.min(owed,e.hp);e.hp-=d;e.loan=0;e.loanT=0;heal(g,m,d*heals);gain(m,14);
+function collect(g,m,e,heals){const owed=e.loan;if(!(owed>0))return 0;const d=Math.min(owed,e.hp);e.hp-=d;e.loan=0;e.loanT=0;heal(g,m,d*heals);gain(m,14);if(m.k==10)m.cash=Math.min(100,m.cash+d*.3);
 emit(g,'num',{x:e.x,y:e.y-e.r,d,c:'#f5b800'});emit(g,'tag',{x:e.x,y:e.y-45,txt:'COLLECTED',c:'#f5b800'});return d}
 function bankrupt(g,m,e){const had=collect(g,m,e,1);if(e.debt){const d=hurt(g,m,e,7*e.debt,false,'#f5b800');heal(g,m,d*.5);emit(g,'tag',{x:e.x,y:e.y-20,txt:'BANKRUPT ×'+e.debt,c:'#f5b800'});e.debt=0;e.overdue=0}else if(!had)hurt(g,m,e,6,false,'#f5b800')}
 // ---- Echo
@@ -481,7 +483,8 @@ case 15:{const q=clamp(o.pow??0,0,1);m.charging=0;for(let j=0;j<11;j++)shot(g,m,
 case 16:for(const side of[-1,1]){shot(g,m,'vine',an,560,16,10);const p=g.pr[g.pr.length-1];p.x+=-Math.sin(an)*side*44;p.y+=Math.cos(an)*side*44}return true;
 case 25:{const sh=riffShape(m);zone(g,m,Object.assign({type:'riff',x:m.x,y:m.y,a:an,shape:m.shape,chord:m.chord,delay:.38,dur:.62},sh));return true}
 case 30:{const v=up2?85:60;heal(g,m,v);m.owe+=v*.6;m.oweT=6;gain(m,16);return true}
-case 31:shot(g,m,'coin',an,620,18,3);return true;
+case 31:m.cash-=20;shot(g,m,'coin',an,620,18,3);return true;
+case 6:{const[x,y]=spot(g,m,an,o.pow);strike('quake',x,y,.7,105,26);m.root=Math.max(m.root,.35);return true}
 case 32:zone(g,m,{type:'ring',x:m.x,y:m.y,follow:true,max:320,dur:.35,dmg:0,fx:'bank',t:-.4});return true;
 case 33:{const x=m.x+Math.cos(an)*95,y=m.y+Math.sin(an)*95;strike('smash',x,y,.3,92,24);m.a=an-1.6*m.dir;placeMark(g,m,x,y);return true}
 case 34:{let best,score=1e9;for(const p of minions(g,m)){const q=Math.atan2(p.y-m.y,p.x-m.x)-an,v=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));if(v<score){score=v;best=p}}
@@ -505,7 +508,7 @@ switch(m.k*3+s){
 case 36:{const mine=g.zn.filter(z=>z.type=='trap'&&z.o==m.i);if(mine.length>=2)mine[0].dead=1;zone(g,m,{type:'trap',x:tx,y:ty,r:up2?52:36,dur:up2?16:11});break}
 case 37:{const h=m.hist[0];if(h){emit(g,'blink',{x:m.x,y:m.y,c:T[12].c});m.x=h[0];m.y=h[1];m.ds=null;m.root=0;m.inv=.3;heal(g,m,up2?30:18);emit(g,'blink',{x:m.x,y:m.y,c:T[12].c})}break}
 case 38:zone(g,m,{type:'crash',x:tx,y:ty,r:up2?180:135,dur:up2?4.5:3.2,next:.3});break;
-case 39:{const q=clamp(o.pow??.3,0,1);shot(g,m,'arrow',an,720+q*420,10+q*4,(8+q*18)*(1+.08*m.streak),{full:q>.9,pierce:up2});break}
+case 39:{const q=clamp(o.pow??.3,0,1);if(Math.hypot(e.x-m.x,e.y-m.y)<135){for(const off of[-.24,0,.24])shot(g,m,'arrow',an+off,780,9,7*(1+.08*m.streak),{sc:1,kb:1,pierce:up2});m.cd[s]=.9}else shot(g,m,'arrow',an,720+q*420,10+q*4,(8+q*18)*(1+.08*m.streak),{full:q>.9,pierce:up2});break}
 case 40:shot(g,m,'power',an,900,16,20*(1+.08*m.streak),{pierce:up2});break;
 case 43:shot(g,m,'link',an,640,17,6);break;
 case 44:zone(g,m,{type:'circle',x:m.x,y:m.y,r:170,dur:4.2,next:.4});break;
@@ -520,19 +523,22 @@ function release_hold(m){m.hold=0}
 function startHold(g,m,e,t){if(unstoppable(e)||safe(e))return;m.hold=t;m.holdTick=.3;m.ha=Math.atan2(e.y-m.y,e.x-m.x);e.ds=null;e.ride=null;emit(g,'tag',{x:e.x,y:e.y-30,txt:'HUGGED',c:'#ff9db8'})}
 function newStep(g,m,e,dt){for(const f of['poor','rich','overdue','debtCd','walk','sil'])m[f]-=dt;
 // loans on this fighter come due
+if(m.loan>0)m.loan=Math.min(120,m.loan+5*dt);
 if(m.loan>0&&(m.loanT-=dt)<=0&&!safe(m))collect(g,e,m,.5);
-if(m.k==10&&m.owe>0){m.oweT-=dt;if(m.oweT<=0||m.wasUp&&!(m.aw>0)){const d=Math.min(m.owe,m.hp-1);m.hp-=d;m.owe=0;emit(g,'num',{x:m.x,y:m.y-m.r,d,c:'#f5b800'});emit(g,'tag',{x:m.x,y:m.y-45,txt:'REPAID',c:'#f5b800'})}}
+if(m.k==10&&m.owe>0){m.oweT-=dt;if(m.oweT<=0||m.wasUp&&!(m.aw>0)){const c=Math.min(m.cash,m.owe/1.5),d=Math.min(m.owe-c*1.5,m.hp-1);m.cash-=c;m.hp-=d;m.owe=0;emit(g,'num',{x:m.x,y:m.y-m.r,d,c:'#f5b800'});emit(g,'tag',{x:m.x,y:m.y-45,txt:'REPAID',c:'#f5b800'})}}
 if((m.k==12||m.k==14)&&(m.histT-=dt)<=0){m.histT=.25;m.hist.push([m.x,m.y]);if(m.hist.length>(m.k==14?22:12))m.hist.shift()}
 if(m.k==14&&Math.hypot(e.x-m.x,e.y-m.y)<175)gain(m,4*dt);
 if(m.k==15&&m.aw>0&&!m.wasUp){m.shield=60;m.shieldT=DUR}
 if(m.k==17){const diff=Math.atan2(Math.sin(e.a-Math.atan2(m.y-e.y,m.x-e.x)),Math.cos(e.a-Math.atan2(m.y-e.y,m.x-e.x)));m.seen=Math.abs(diff)<.55&&Math.hypot(e.x-m.x,e.y-m.y)<320;if(m.seen)gain(m,10*dt)}
+if(m.k==13){m.cq=Math.hypot(e.x-m.x,e.y-m.y)<125?1:0;if(m.streak>0&&(m.qT-=dt)<=0){m.streak--;m.qT=1.2}}
+if(m.k==10){m.cash=Math.min(100,m.cash+1.5*dt);if(m.aw>0&&!m.wasUp)m.cash=Math.min(100,m.cash+40)}
 m.wasUp=m.aw>0;
 if(m.link>0){m.link-=dt;if(Math.hypot(e.x-m.x,e.y-m.y)>270){m.link=0;emit(g,'snap',{x:(m.x+e.x)/2,y:(m.y+e.y)/2})}else if(m.link<=0&&!safe(e)){hurt(g,m,e,22,false,'#d9a679');if(!unstoppable(e)){e.stun=e.root=1.4}emit(g,'splash',{x:e.x,y:e.y});emit(g,'tag',{x:e.x,y:e.y-30,txt:'SUBMERGED',c:'#d9a679'})}}
 if(m.hold>0){m.hold-=dt;if(unstoppable(e)||safe(e)||m.frz>0||m.stun>0)m.hold=0;else{const d=m.r+e.r+2;e.x=clamp(m.x+Math.cos(m.ha)*d,e.r,S-e.r);e.y=clamp(m.y+Math.sin(m.ha)*d,e.r,S-e.r);e.vx=e.vy=0;e.stun=e.root=Math.max(.06,Math.min(e.stun,.06));gain(m,22*dt);if((m.holdTick-=dt)<=0){m.holdTick=.3;hurt(g,m,e,6,false,'#ff9db8');e.flash=.1}}}}
 function newProj(g,p,m,e,d){const u=unstoppable(e);
 if(p.type=='coin'){const give=m.aw>0?28:20;heal(g,e,give);e.loan=Math.min(120,(e.loan||0)+give*2);e.loanT=5;gain(m,16);emit(g,'tag',{x:e.x,y:e.y-30,txt:'LOAN +'+give,c:'#f5b800'})}
 if(p.type=='skull'&&m.k==11)gain(m,8);
-if(p.type=='arrow'||p.type=='power'){m.streak=Math.min(5,m.streak+1);gain(m,p.full?14:7);if(p.type=='power')push(e,p.vx,p.vy,950)}
+if(p.type=='arrow'||p.type=='power'){if(p.sc)gain(m,3);else{m.streak=Math.min(5,m.streak+1);m.qT=4;gain(m,p.full?14:7)}if(p.kb)push(e,p.vx,p.vy,520);if(p.type=='power'){const cl=Math.hypot(m.x-e.x,m.y-e.y)<150;push(e,p.vx,p.vy,cl?1500:950);if(cl&&!u){e.stun=Math.max(e.stun,.45);e.ds=null}}}
 if(p.type=='net'){gain(m,10);if(!u){e.root=1.4;e.vx*=.05;e.vy*=.05;e.ds=null}emit(g,'tag',{x:e.x,y:e.y-30,txt:'NETTED',c:'#d6f08a'})}
 if(p.type=='link')m.link=2.4;
 if(p.type=='hand'&&!u){push(e,m.x-e.x,m.y-e.y,1000);e.stun=.35;gain(m,16)}}
@@ -570,6 +576,7 @@ if(!has('pair')){tag('STEAM','#dfeaff');zone(g,m,{type:'steam',x,y,r:118*q,dur:2
 else if(has('pfire')){tag('BLAST','#ffb03a');zone(g,m,{type:'strike',fx:'rblast',x,y,delay:.3,r:135*q,dmg:32})}
 else{tag('FREEZE','#bdf3ff');zone(g,m,{type:'strike',fx:'rfrost',x,y,delay:.35,r:122*q,dmg:16})}}
 function strikeFx(g,z,m,e,landed){
+if(z.fx=='quake'&&landed){push(e,e.x-z.x,e.y-z.y,700);if(!unstoppable(e)){e.stun=1.1;e.ds=null}}
 if(z.fx=='smash'&&landed){gain(m,12);if(!unstoppable(e)){e.stun=1;e.ds=null;e.vx*=.15;e.vy*=.15}}
 if(z.fx=='pot'&&landed)gain(m,6);
 if(z.fx=='rblast'&&landed){gain(m,14);push(e,e.x-z.x,e.y-z.y,800)}
@@ -577,7 +584,8 @@ if(z.fx=='rfrost'&&landed){gain(m,14);if(!unstoppable(e)){e.frz=1.2;e.ds=null}}}
 function newAI(g,i,s,d){const m=g.b[i],e=g.b[1-i],o={};let a;
 const aimAt=(x,y)=>Math.atan2(y-m.y,x-m.x),lead=t=>[clamp(e.x+e.vx*t,30,570),clamp(e.y+e.vy*t,30,570)],noise=()=>(Math.random()-.5)*.2;
 const lob=(t)=>{const[x,y]=lead(t);a=aimAt(x,y)+noise();o.pow=clamp((Math.hypot(x-m.x,y-m.y)-60)/400+(Math.random()-.5)*.1,0,1)};
-if(m.k==10){if(s==0&&(m.hp>HP-70||m.owe>0))return 0;if(s==2&&e.debt<2&&!(e.loan>0))return 0}
+if(m.k==2&&s==0){if(d>340)return 0;lob(.7)}
+if(m.k==10){if(s==1&&m.cash<20)return 0;if(s==0&&(m.hp>HP-70||m.owe>0))return 0;if(s==2&&e.debt<2&&!(e.loan>0))return 0}
 if(m.k==11){const n=minions(g,m).length;if(s==1&&(n<1||!threatened(g,m)&&Math.random()<.6))return 0;if(s==2&&(n<2||n>=skullCap(m)))return 0}
 if(m.k==12&&s==1&&!threatened(g,m))return 0;
 if(m.k==13&&s==0)o.pow=Math.random();
@@ -854,6 +862,7 @@ case'pfire':glow(z.x,z.y,z.r*1.15,'#ff6a1a',.45*fade);x.globalAlpha=fade;x.strok
 case'pwater':glow(z.x,z.y,z.r*1.1,'#2f9dff',.3*fade);x.globalAlpha=.5*fade;x.fillStyle='#2478d0';circ(z.x,z.y,z.r);x.fill();x.globalAlpha=fade;x.strokeStyle='#a8dcff';x.lineWidth=3;x.stroke();for(let i=0;i<3;i++){const q=(clock*.6+i/3)%1;x.globalAlpha=fade*(1-q);circ(z.x,z.y,z.r*q);x.stroke()}break;
 case'steam':for(let i=0;i<13;i++){const q=i*2.4+clock*(i%2?.8:-.6),d=z.r*(.1+(i%6)*.14);glow(z.x+Math.cos(q)*d,z.y+Math.sin(q)*d,z.r*.5,'#e8f0ff',.35*fade)}x.globalAlpha=fade;x.strokeStyle='#dfeaff88';x.lineWidth=2;circ(z.x,z.y,z.r);x.stroke();break;
 case'pair':glow(z.x,z.y,z.r*1.4,'#bff5dc',.35*fade);x.globalAlpha=fade;x.strokeStyle='#d9fff0';for(let i=0;i<5;i++){x.lineWidth=5-i*.7;x.beginPath();const r=z.r*(1-i*.17),a=clock*(11+i*2)+i;x.arc(z.x,z.y,r,a,a+3.6);x.stroke()}break;
+case'cash':{const b=Math.sin(clock*8+z.x)*2;glow(z.x,z.y,z.r*1.7,'#ffd23f',.5*fade);x.globalAlpha=fade;x.fillStyle='#ffd23f';x.strokeStyle='#8a6400';x.lineWidth=3;circ(z.x,z.y+b,z.r*.6);x.fill();x.stroke();break}
 default:return false}return true}
 function zone2(z){const o=g.b[z.o],fade=z.dur?clamp(Math.min(z.t*5,(z.dur-z.t)*3),0,1):1;x.save();x.globalAlpha=fade;
 if(zone8(z,fade)){x.restore();return}
@@ -911,7 +920,7 @@ for(const z of g.zn){if(z.type=='field'){const a=clamp(Math.min(z.t*6,(z.dur-z.t
 if(z.type=='debris'){const a=clamp((z.dur-z.t)*2,0,1);x.globalAlpha=a;x.fillStyle='#8a552733';circ(z.x,z.y,z.r);x.fill();x.strokeStyle='#e0a56688';x.setLineDash([6,8]);x.lineWidth=3;x.stroke();x.setLineDash([]);for(let i=0;i<16;i++){const q=i*2.4,d=z.r*(.18+((i*37)%75)/100),X=z.x+Math.cos(q)*d,Y=z.y+Math.sin(q)*d,c=Math.cos(i*1.9)*14,n=Math.sin(i*1.9)*14;poly([[X+c,Y+n],[X-n*.35,Y+c*.35],[X-c,Y-n],[X+n*.35,Y-c*.35]],i%3?'#8a5527':'#c98d52','#3d220c')}x.globalAlpha=1}
 if(z.type=='ring'&&z.t<0){x.strokeStyle={quake:'#e8c99a',chord:'#c89bff',lull:'#8f9bff'}[z.fx]||'#fff';x.globalAlpha=.55;x.lineWidth=2.5;x.setLineDash([9,11]);circ(z.x,z.y,z.max);x.stroke();x.setLineDash([]);x.globalAlpha=1}
 if(z.type=='pool'){const a=Math.min(1,z.t*4,(z.dur-z.t)*3);if(a>0){glow(z.x,z.y,z.r,'#2f7dff',.5*a);x.globalAlpha=a;x.strokeStyle='#8fc4ff';x.lineWidth=5;for(let i=0;i<9;i++){const q=z.r*(1-(i%3)*.26),s=-z.t*(5+(i%3)*2)+i*2.1;x.beginPath();x.arc(z.x,z.y,q,s,s+1.3);x.stroke()}x.globalAlpha=1}}
-if(z.type=='strike'){if(z.delay-z.t>.7)continue;const u=clamp(1-(z.delay-z.t)/.7,0,1),c={bolt:'#ffe74c',icicle:'#5bd1ff',root:'#73c05a',timber:'#e0a566',smash:'#ff5a70',grave:'#a8324a',land:'#e8e8ff',pot:['#ff7a3a','#5bb8ff'][z.el],rblast:'#ffb03a',rfrost:'#bdf3ff'}[z.fx];x.strokeStyle=c;x.lineWidth=3;circ(z.x,z.y,z.r);x.stroke();x.fillStyle=c+'33';circ(z.x,z.y,z.r*u);x.fill();
+if(z.type=='strike'){if(z.delay-z.t>.7)continue;const u=clamp(1-(z.delay-z.t)/.7,0,1),c={bolt:'#ffe74c',icicle:'#5bd1ff',root:'#73c05a',timber:'#e0a566',smash:'#ff5a70',grave:'#a8324a',land:'#e8e8ff',pot:['#ff7a3a','#5bb8ff'][z.el],rblast:'#ffb03a',rfrost:'#bdf3ff',quake:'#c9ad82'}[z.fx];x.strokeStyle=c;x.lineWidth=3;circ(z.x,z.y,z.r);x.stroke();x.fillStyle=c+'33';circ(z.x,z.y,z.r*u);x.fill();
 if(z.fx=='pot'){const k=clamp(z.t/z.delay,0,1),X=z.sx+(z.x-z.sx)*k,Y=z.sy+(z.y-z.sy)*k-Math.sin(k*Math.PI)*90;x.save();x.translate(X,Y);x.rotate(k*9);glow(0,0,26,c,.8);poly([[-4,-16],[4,-16],[4,-8],[11,6],[7,12],[-7,12],[-11,6],[-4,-8]],c,'#fff');x.restore()}
 if(z.fx=='timber'){const y=z.y-(1-u*u)*520;poly([[z.x-85,y-24],[z.x+85,y-24],[z.x+85,y+24],[z.x-85,y+24]],'#8a5527','#3d220c');x.fillStyle='#d8a86a';x.beginPath();x.ellipse(z.x+85,y,10,24,0,0,TAU);x.fill()}
 if(z.fx=='icicle'){const y=z.y-(1-u)*320;poly([[z.x-10,y-46],[z.x+10,y-46],[z.x,y]],'#e8fbff','#2f8fd0')}}}
@@ -958,14 +967,14 @@ const big=(s,y,z=44,c='#ffd23f')=>{x.font=`${z}px Bungee,sans-serif`;x.lineWidth
 if(phase=='aim'){big('AIM YOUR LAUNCH',120,30);big(waiting?'waiting for opponent':'drag on the arena, then press Launch',155,16,'#fff')}else if(!running){}else if(intro>0){const n=Math.ceil(intro/.5);big(n>1?String(n-1):'FIGHT!',320,70+((intro/.5)%1)*40)}
 if(g.over&&ko<=0){x.fillStyle='#0007';x.fillRect(0,240,S,120);big(g.win<0?'DRAW!':T[g.b[g.win].k].n.toUpperCase()+' WINS!',300,46);if(g.win>=0&&g.b[0].k==g.b[1].k)big(g.win?'(right side)':'(left side)',340,22,'#fff');else big('K.O.',344,26,'#fff')}
 if(g.t>60&&!g.over)big('RAGE x'+rage(g).toFixed(1),30,20,'#ff6b6b')}
-function status(m){const a=[];if(m.burn)a.push('Burn '+m.burn);if(m.chill)a.push('Chill '+m.chill);if(m.frz>0)a.push('Frozen');if(m.stat)a.push('Static '+m.stat);if(m.psn)a.push('Poison '+m.psn);if(m.stun>0)a.push('Stunned');if(m.root>0)a.push('Rooted');if(m.soak)a.push('Soak '+m.soak);if(m.tail)a.push('Tailwind '+m.tail);if(m.k==8)a.push('Beat '+m.beat+'/3');if(m.spl)a.push('Splinter '+m.spl);if(m.armor>0)a.push('Bark Armor');if(m.pact>0)a.push('Pact');if(m.giant>0)a.push('Colossus');if(m.over>0)a.push('Overdrive');if(m.debt)a.push('Debt '+m.debt+'/5');if(m.overdue>0)a.push('Overdue');if(m.owe>0)a.push('Owes '+Math.round(m.owe)+' in '+Math.max(0,m.oweT).toFixed(0)+'s');if(m.rich>0)a.push('Stolen power');if(m.poor>0)a.push('Weakened');if(m.skulls)a.push('Skulls '+m.skulls+'/5');if(m.k==13)a.push('Precision '+m.streak);if(m.mem)a.push('Memory '+m.mem);if(m.walk>0)a.push('Model Walk');if(m.sil>0)a.push('Skills disabled');if(m.acid>0)a.push('Acid');if(m.check)a.push('Check '+m.check+'/3');if(m.pactC>0)a.push('Blood Pact');if(m.teth>0)a.push('Tension '+Math.round(m.tens)+'%');if(m.loan>0)a.push('Loan '+Math.round(m.loan));if(m.bloomT>0)a.push('Blooming');if(m.surge>0)a.push('On trail');if(m.slowT>0)a.push('Slowed');if(m.k==8)a.push(CHORDS[m.chord]+' · '+SHAPES[m.shape]);if(m.k==16)a.push(m.mode?'Attack mode':'Move mode');if(m.k==11)a.push('Minions '+minions(g,m).length);if(m.k==18)a.push('Points '+g.zn.filter(z=>z.type=='vertex'&&z.o==m.i).length+'/3');if(m.hold>0)a.push('Holding');return a.join(' · ')}
+function status(m){const a=[];if(m.burn)a.push('Burn '+m.burn);if(m.chill)a.push('Chill '+m.chill);if(m.frz>0)a.push('Frozen');if(m.stat)a.push('Static '+m.stat);if(m.psn)a.push('Poison '+m.psn);if(m.stun>0)a.push('Stunned');if(m.root>0)a.push('Rooted');if(m.soak)a.push('Soak '+m.soak);if(m.tail)a.push('Tailwind '+m.tail);if(m.k==8)a.push('Beat '+m.beat+'/3');if(m.spl)a.push('Splinter '+m.spl);if(m.armor>0)a.push('Bark Armor');if(m.pact>0)a.push('Pact');if(m.giant>0)a.push('Colossus');if(m.over>0)a.push('Overdrive');if(m.debt)a.push('Debt '+m.debt+'/5');if(m.overdue>0)a.push('Overdue');if(m.owe>0)a.push('Owes '+Math.round(m.owe)+' in '+Math.max(0,m.oweT).toFixed(0)+'s');if(m.rich>0)a.push('Stolen power');if(m.poor>0)a.push('Weakened');if(m.skulls)a.push('Skulls '+m.skulls+'/5');if(m.k==10)a.push('Cash '+Math.round(m.cash)+'/100');if(m.rec>0)a.push('Recovering');if(m.k==13)a.push('Precision '+m.streak+(m.cq?' · Close Quarters':''));if(m.mem)a.push('Memory '+m.mem);if(m.walk>0)a.push('Model Walk');if(m.sil>0)a.push('Skills disabled');if(m.acid>0)a.push('Acid');if(m.check)a.push('Check '+m.check+'/3');if(m.pactC>0)a.push('Blood Pact');if(m.teth>0)a.push('Tension '+Math.round(m.tens)+'%');if(m.loan>0)a.push('Loan '+Math.round(m.loan));if(m.bloomT>0)a.push('Blooming');if(m.surge>0)a.push('On trail');if(m.slowT>0)a.push('Slowed');if(m.k==8)a.push(CHORDS[m.chord]+' · '+SHAPES[m.shape]);if(m.k==16)a.push(m.mode?'Attack mode':'Move mode');if(m.k==11)a.push('Minions '+minions(g,m).length);if(m.k==18)a.push('Points '+g.zn.filter(z=>z.type=='vertex'&&z.o==m.i).length+'/3');if(m.hold>0)a.push('Holding');return a.join(' · ')}
 const set=(el,v,p='textContent')=>{if(el['_'+p]!==v){el['_'+p]=v;el[p]=v}};
 
 // library text: [passive, skill 1, skill 2, skill 3, ultimate, how to play]
 const DETAIL=[
 ['Every sword hit adds a burn stack that lasts 5s, up to 3. Burn ticks over time and powers Flame Charge.','Launches a fire crescent along your aim with a good chance to add a stack.','After a short wind-up, rams in a straight line. Damage rises per burn stack. Missing into a wall dazes you.','For 1.3s the sword whirls and throws embers. Blaze takes 55% less damage and burns incoming small shots.','Hits add 2 stacks and a heat aura burns anyone close.','Build stacks with the sword or waves, then land Flame Charge.'],
 ['Spear hits chill and slow. The third chill shatters for bonus damage and freezes.','A fast shard that adds 2 chill.','Freezes the ground around Frost for 2.5s. Enemies inside move and spin slower while Frost gets faster.','Marks an area where icicles fall.','Hits add 2 chill and an icy field slows nearby enemies.','Fight inside your own ice and use the long spear to stay out of reach.'],
-['Fast impacts hit harder, and a knocked enemy that slams into a wall takes more damage.','After a visible wind-up, a wide shockwave stuns.','Grows for 5s with a longer hammer, taking less damage and ignoring all disables.','Jumps to the marked spot. Titan cannot be hit while airborne.','Takes half damage and cannot be disabled.','Use Colossus or Leap Slam to walk through the enemy burst, then punish.'],
+['Fast impacts hit harder, and a knocked enemy that slams into a wall takes more damage. Every hammer hit leaves Titan slow to recover for about a second.','Aim the marker. After a 0.7s warning the ground erupts and stuns whatever is inside, but Titan is rooted briefly while casting.','Grows for 5s with a longer hammer, taking less damage and ignoring all disables, but moves slower.','Jumps to the marked spot. Titan cannot be hit while airborne.','Takes half damage and cannot be disabled.','Quake is easy to dodge, so bait the dodge with Leap Slam, then land the hammer. Do not swing carelessly: every hit slows your spin.'],
 ['Daggers add static. The fourth stack discharges for damage and a short stun.','A straight lightning charge that adds 2 static.','Slides through the enemy, untouchable for a moment, then keeps a shield. If it hits a target with static, it removes 1 and resets.','Faster movement and spin for 3.5s.','Faster, and static builds twice as quickly.','Thunderstrike first, then chain Blink Slash while stacks last.'],
 ["Hits deal bonus blood damage and heal Leech. The ultimate charges from blood damage, healing and stats stolen through Blood Tether.", "A returning scythe that pulls on contact and heals.", "Stands completely still and invincible for 2 seconds while losing about 30 health. Afterwards deals 40% more damage for 4 seconds.", "A hook that links to the enemy. While linked, the enemy is slower and weaker, Leech is faster and stronger, and 35% of damage Leech takes is sent back. Going far apart builds tension and drags both closer; at 100% the line snaps.", "Blood Moon doubles healing and makes Pact's buff and the Tether last longer. It adds no damage by itself.", "Hook first, then stay close enough to keep tension low. Time Blood Pact to dodge a big attack."],
 ["Flail hits add poison, up to 5 stacks. The ultimate charges from poison damage and from time spent on bloom trails.", "Hold to power up, then release a ring of spikes. Longer holds fly faster and hit harder, but Thorn is slowed while holding. The spike along your aim is strongest.", "Two vines travel side by side. Touching either one roots and poisons.", "A bulb that makes a poisoned enemy bloom (it adds 2 poison to a clean one). The enemy leaks a poison trail while the stacks fade away one at a time. On the trail Thorn gains speed, spin, healing and damage reduction.", "Overgrowth gives a longer flail that adds 2 poison per hit.", "Stack poison, bloom it, then ride the trail to chase."],
@@ -973,10 +982,10 @@ const DETAIL=[
 ['Each hit speeds up Gale and adds wind damage, up to 5 stacks.','Three wind blades in a fan.','Gale becomes a tornado that drags enemies in and cuts them.','A light blast, then a veil that reduces damage and reflects shots.','Much faster with stronger knockback and double Tailwind.','Time the veil to send projectiles back.'],
 ["Hits ring with sound damage. Every third hit is a loud blast.", "Switches the chord used by Note Barrage. Lullaby: slight damage and a very heavy slow. Ballad: damage and a slow. Rock: great damage and knockback.", "After a short wind-up, strikes the whole selected range with the selected chord.", "Switches the range of Note Barrage. Circle: around Echo, medium size. Fan: aimed, a little longer. Line: aimed, narrow and very long.", "Encore strengthens every chord and makes every range larger.", "Set the chord and range for the moment: Line and Rock from far away, Circle and Lullaby when they are on top of you."],
 ['Staff hits leave splinters that hurt over time.','A line of roots along your aim that holds targets.','Halves damage and regrows health for 5s.','A falling log that stuns and leaves slowing debris.','Fast healing, a longer staff and double splinters.','Hold them with roots so the log connects.'],
-["Whenever Midas is hit, the attacker gains Debt (max 5). At 5 they are Overdue for 5s and take bonus damage from Midas.", "Heals right away. After 6 seconds only 60% of it has to be repaid, so Midas keeps the rest.", "Throws money. The enemy gains 20 health, and after 5 seconds loses 40, with Midas healing 20. Loans stack up to 120.", "A burst around Midas that collects every outstanding loan at once (healing Midas the full amount) and cashes in Debt for extra damage and healing.", "Financial Crisis gives bigger loans, lifesteal, more damage and double Debt. Unpaid borrowed health hits Midas when it ends.", "Lend first, then bankrupt before the loan matures to get the biggest return."],
+["Midas carries a Wallet of 0 to 100 cash. Cane hits, collected loans and a slow trickle fill it, and more cash means more damage. Hits taken spill coins nearby that Midas must touch to recover within 7s. The attacker also gains Debt (max 5); at 5 they are Overdue for 5s.", "Heals right away. After 6 seconds 60% must be repaid, taken from cash first and then from health.", "Costs 20 cash. Throws money: the enemy gains health, and the debt grows with interest until it is collected or comes due. Loans stack up to 120.", "A burst around Midas that collects every outstanding loan at once (healing Midas the full amount) and cashes in Debt for extra damage and healing.", "Financial Crisis gives bigger loans, lifesteal, more damage and double Debt. Unpaid borrowed health hits Midas when it ends.", "Spend cash only on loans that pay back. Pick up spilled coins, lend, let interest build, then bankrupt for the biggest return."],
 ["Each skill leaves a single Skull Mark, moving it each time. Hitting with the guitar, or moving the mark, raises a slow skull minion from it. Minions chase the enemy and can be destroyed by weapons.", "A smash in the aimed direction that damages and stuns. Leaves the mark where it lands.", "Swaps places with the minion closest to your aim. Needs a minion. The mark moves to where you left.", "Doubles your current minions and moves the mark to you. Needs a minion.", "Deathcore doubles every minion spawn and raises the limit.", "Land Skull Crusher near the enemy so the mark sits beside them, then grow the swarm before doubling it."],
 ['Every hit leaves a Debug bug wandering the arena. An enemy that touches one is hurt and flung in a random direction.','An invisible trap that stuns. Two can be set.','Returns to your position from 3s ago and heals a little.','A glitch zone that slows and stops the enemy using skills.','Twice the bugs, bigger traps and crash zones.','Fill the arena, then silence them inside it.'],
-["Each arrow or bow hit in a row adds damage, up to 5. A miss resets it.", "Hold to draw for more damage and speed. Drag to aim.", "A fast arrow that knocks the enemy back.", "Leaps backward and shoots a net that stops the enemy from moving for a moment.", "Perfect Aim shoots and draws faster, hits harder, and arrows cannot be blocked.", "Net them, then land a full draw."],
+["Each arrow or bow hit adds damage, up to 5. It fades after 4 seconds without a hit. Arrows curve slightly toward the enemy, and up close the bow spins faster and knocks back.", "Hold to draw for more damage and speed. Drag to aim. At point blank it fires three knockback arrows instead.", "A fast arrow that knocks the enemy back. At point blank it also stuns.", "Leaps backward and shoots a net that stops the enemy from moving for a moment. No aiming needed.", "Perfect Aim shoots and draws faster, hits harder, and arrows cannot be blocked.", "Net them, then land a full draw."],
 ["Nostalgia is pulled toward the enemy much more strongly than other balls, so it clings to them. The ultimate charges from staying close and from landing hits.", "Teleports back to the most recent spot it passed that is well away from the enemy (the farthest recent spot if none is). Briefly invincible.", "Aim a link. If the enemy stays close until it ends, they sink and are stunned.", "An aura that follows Nostalgia, slowing and wearing down enemies inside.", "Relapse pulls toward the enemy much harder.", "Let the pull keep you on them; use Flashback to escape a trap."],
 ['Enemies close to Embrace deal less damage.','Grabs an enemy in short range, holding them while squeezing.','A dash that carries the enemy along.','A long arm that yanks the target in.','Longer holds, wider grab, a shield and damage reduction.','Pull, then hug. Every held second fills the ultimate.'],
 ["Every skill cast flips Gambit between Move and Attack. In Move mode the piece carries Gambit. In Attack mode the area lights up, then is struck.", "Straight up, down, left or right.", "An L shape: two squares one way and one the other.", "Along a diagonal.", "Grandmaster widens the areas, lengthens the moves and shortens cooldowns.", "Plan two casts ahead: move into a position where your next attack lines up."],
@@ -1190,7 +1199,7 @@ function send(o){if(NET)NET.nr.presence(o).catch(()=>{})}
 function leaveLobby(){lobbyGen++;if(!NET)return;const n=NET;NET=null;try{n.nr.leave().catch(()=>{})}catch{}}
 function netFail(msg){leaveLobby();running=false;showOnline(msg)}
 // snapshot of a fight, small enough for one presence message
-const FIELDS='x y vx vy a dir hp ch aw lock r burn chill stat psn soak tail beat spl armor frz stun root flash sq inv veil shield spinT cyc giant over pact leap lx ly teth gcd dcd fcd debt overdue poor rich owe oweT mem walk sil acid skulls streak emp qMul qDiv check hold ha link seen launch chord shape mode charging pactC tens loan loanT bloomT surge slowT slowF'.split(' ');
+const FIELDS='x y vx vy a dir hp ch aw lock r burn chill stat psn soak tail beat spl armor frz stun root flash sq inv veil shield spinT cyc giant over pact leap lx ly teth gcd dcd fcd debt overdue poor rich owe oweT mem walk sil acid skulls streak emp qMul qDiv check hold ha link seen launch chord shape mode charging pactC tens loan loanT bloomT surge slowT slowF cash rec cq'.split(' ');
 const SIGNED=new Set('x y vx vy a dir lx ly ha launch'.split(' '));
 const rd=v=>Math.round(v*100)/100;
 function packBall(m){return[FIELDS.map(f=>{let v=+m[f]||0;if(f=='a')v%=TAU;return rd(SIGNED.has(f)?v:Math.max(0,v))}),m.cd.map(v=>rd(Math.max(0,v))),m.ds?[rd(m.ds.delay),Math.round(m.ds.vx),Math.round(m.ds.vy),m.ds.kind]:0,m.ride?1:0]}
