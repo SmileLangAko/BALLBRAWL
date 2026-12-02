@@ -75,6 +75,9 @@ canvas#c{position:absolute;background:var(--arena);border:2px solid var(--line);
 <div id="end" hidden><button class="primary" id="again">Rematch</button><button id="change">Change fighters</button></div></div>
 </div></div>
 <script>
+let RS=Math.random()*4294967296>>>0;
+// seeded generator: online fights replay the same sequence on both devices
+const srand=()=>{RS=RS+0x6D2B79F5|0;let t=Math.imul(RS^RS>>>15,1|RS);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const S=600,R=32,HP=400,TAU=Math.PI*2;
 // weapons: blades at angle offsets; hit segment runs from r+a to r+b with half-width w
 const T=[
@@ -126,8 +129,8 @@ const AW=[
 const DUR=6,mod=(m,key)=>m.aw>0&&AW[m.k][key]||1,up=m=>m.aw>0?2:1;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function newBall(k,i){return Object.assign(ball0(k,i),{chord:1,shape:0,mode:0,charging:0,pactC:0,tens:0,loan:0,loanT:0,bloomT:0,trailT:0,fadeT:0,surge:0,slowT:0,slowF:1,vineT:0,hold5:null,goal5:0})}
-function ball0(k,i){const an=(i?Math.PI:0)+(Math.random()-.5)*1.4,sp=T[k].sp;return{k,i,x:i?470:130,y:300,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,r:R,hp:HP,ch:0,a:i?0:Math.PI,dir:i?-1:1,
-hit:0,rec:0,cq:0,qT:0,cash:k==10?40:0,clash:0,burn:0,burnT:0,chill:0,chillT:0,stat:0,psn:0,psnT:0,tick:0,frz:0,stun:0,root:0,kb:0,giant:0,over:0,pact:0,dash:0,leap:0,spinT:0,emit:0,teth:0,casts:0,lock:0,poor:0,rich:0,overdue:0,debt:0,debtCd:0,owe:0,oweT:0,mem:0,memT:0,memCd:0,walk:0,sil:0,acid:0,chem:null,chemT:0,react2:0,skulls:0,combo:0,lastHit:-9,streak:0,eq:0,emp:0,qMul:0,qDiv:0,check:0,hold:0,holdTick:0,ha:0,link:0,hist:[],histT:0,seen:false,wasUp:false,last:-1,inv:0,veil:0,shield:0,shieldT:0,flipT:0,dcd:1,fcd:0,ds:null,ride:null,cyc:0,react:.5,aw:0,awN:0,gcd:0,cd:CD[k].map(v=>v*.45),soak:0,soakT:0,tail:0,tailT:0,beat:0,spl:0,splT:0,armor:0,wait:.3+Math.random()*.6,flash:0,sq:0}}
+function ball0(k,i){const an=(i?Math.PI:0)+(srand()-.5)*1.4,sp=T[k].sp;return{k,i,x:i?470:130,y:300,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,r:R,hp:HP,ch:0,a:i?0:Math.PI,dir:i?-1:1,
+hit:0,rec:0,cq:0,qT:0,cash:k==10?40:0,clash:0,burn:0,burnT:0,chill:0,chillT:0,stat:0,psn:0,psnT:0,tick:0,frz:0,stun:0,root:0,kb:0,giant:0,over:0,pact:0,dash:0,leap:0,spinT:0,emit:0,teth:0,casts:0,lock:0,poor:0,rich:0,overdue:0,debt:0,debtCd:0,owe:0,oweT:0,mem:0,memT:0,memCd:0,walk:0,sil:0,acid:0,chem:null,chemT:0,react2:0,skulls:0,combo:0,lastHit:-9,streak:0,eq:0,emp:0,qMul:0,qDiv:0,check:0,hold:0,holdTick:0,ha:0,link:0,hist:[],histT:0,seen:false,wasUp:false,last:-1,inv:0,veil:0,shield:0,shieldT:0,flipT:0,dcd:1,fcd:0,ds:null,ride:null,cyc:0,react:.5,aw:0,awN:0,gcd:0,cd:CD[k].map(v=>v*.45),soak:0,soakT:0,tail:0,tailT:0,beat:0,spl:0,splT:0,armor:0,wait:.3+srand()*.6,flash:0,sq:0}}
 function newGame(a,b){return{b:[newBall(a,0),newBall(b,1)],t:0,pr:[],zn:[],ev:[],stop:0,over:false,win:-1}}
 const rage=g=>1+Math.max(0,g.t-60)/15;
 const foe=(g,m)=>g.b[1-m.i];
@@ -176,7 +179,7 @@ const AIM=[[1,1,0],[1,0,1],[0,0,1],[1,1,0],[1,0,1],[1,1,1],[1,1,1],[1,0,0],[0,1,
 const GROUND={5:100,8:150,19:130,27:70,29:95};
 const BLOCKABLE={ember:1,spike:1,note:1,air:1,lance:1,seed:1,bloom:1,bubble:1,hook:1};
 function target(g,m,a){const e=foe(g,m),d=clamp(Math.hypot(e.x-m.x,e.y-m.y),70,430);return[clamp(m.x+Math.cos(a)*d,30,570),clamp(m.y+Math.sin(a)*d,30,570)]}
-function autoAim(g,i,s){const m=g.b[i],e=Math.random()<.65&&g.zn.find(z=>z.type=='decoy'&&z.o!=i)||g.b[1-i],d=Math.hypot(e.x-m.x,e.y-m.y),lead=GROUND[m.k*3+s]?.45:d/750;return Math.atan2(e.y+e.vy*lead-m.y,e.x+e.vx*lead-m.x)+(Math.random()-.5)*.34}
+function autoAim(g,i,s){const m=g.b[i],e=srand()<.65&&g.zn.find(z=>z.type=='decoy'&&z.o!=i)||g.b[1-i],d=Math.hypot(e.x-m.x,e.y-m.y),lead=GROUND[m.k*3+s]?.45:d/750;return Math.atan2(e.y+e.vy*lead-m.y,e.x+e.vx*lead-m.x)+(srand()-.5)*.34}
 const able=m=>!(m.frz>0||m.stun>0||m.leap>0||m.pactC>0||m.hp<=0);
 function leaveWave(m){const p=m.ride;if(!p)return;m.ride=null;const l=Math.hypot(p.vx,p.vy)||1;m.vx=p.vx/l*T[m.k].sp;m.vy=p.vy/l*T[m.k].sp}
 function startDash(m,kind,a,sp,t,delay=0){m.ride=null;m.ds={kind,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t,delay,hit:false}}
@@ -201,7 +204,7 @@ case 1:startDash(m,'charge',an,900,.55,.15);break;
 case 2:m.spinT=1.3;m.emit=0;break;
 case 3:shot(g,m,'lance',an,860,13,24);break;
 case 4:zone(g,m,{type:'field',x:m.x,y:m.y,r:190,dur:2.5});emit(g,'shatter',{x:m.x,y:m.y});break;
-case 5:for(let j=0;j<11;j++){const q=j?Math.random()*TAU:0,d=j?Math.sqrt(Math.random())*100:0;strike('icicle',tx+Math.cos(q)*d,ty+Math.sin(q)*d,.5+j*.17,46,9)}break;
+case 5:for(let j=0;j<11;j++){const q=j?srand()*TAU:0,d=j?Math.sqrt(srand())*100:0;strike('icicle',tx+Math.cos(q)*d,ty+Math.sin(q)*d,.5+j*.17,46,9)}break;
 case 6:wave({max:320,dur:.55,dmg:24,fx:'quake',t:-.35});break;
 case 7:m.giant=5;m.stun=m.root=0;break;
 case 8:m.leap=.85;m.lx=tx;m.ly=ty;m.sx=m.x;m.sy=m.y;break;
@@ -307,8 +310,8 @@ if(e.veil>0&&(BLOCKABLE[p.type]||p.type=='wave')&&dist<e.r+p.r+30){p.o=e.i;p.vx*
 if(BLOCKABLE[p.type]&&!p.pierce){let blocked=e.spinT>0&&dist<110;if(!blocked&&able(e))for(const off of T[e.k].bl){const B=blade(e,off);if(segD(p.x,p.y,B[0],B[1],B[2],B[3])<p.r*.35+B[4]*.8){blocked=true;break}}
 if(blocked){p.dead=1;emit(g,'block',{x:p.x,y:p.y});continue}}
 if(dist<e.r+p.r){p.done=true;if(p.type!='reap'&&p.type!='tidal')p.dead=1;e.flash=.15;const d=hurt(g,m,e,p.dmg,false,T[m.k].c);emit(g,'hit',{x:p.x,y:p.y,c:T[m.k].c,k:m.k,a:Math.atan2(p.vy,p.vx)});
-if(p.type=='wave'){if(Math.random()<.7)burn(e);push(e,p.vx,p.vy,500)}
-if(p.type=='ember'&&Math.random()<.25)burn(e);
+if(p.type=='wave'){if(srand()<.7)burn(e);push(e,p.vx,p.vy,500)}
+if(p.type=='ember'&&srand()<.25)burn(e);
 if(p.type=='lance')chill(g,m,e,2);
 if(p.type=='reap'){heal(g,m,d*.5);push(e,m.x-e.x,m.y-e.y,430)}
 if(p.type=='hook'){m.teth=m.aw>0?6:4;m.tens=0;feed(m,1);emit(g,'tag',{x:e.x,y:e.y-30,txt:'STATS STOLEN',c:'#ff4f8b'})}
@@ -334,30 +337,30 @@ else if(z.type=='cash'){if(m.k==10&&Math.hypot(m.x-z.x,m.y-z.y)<m.r+z.r){m.cash=
 else if(z.type!='strike')newZone(g,z,m,e,dt);
 else if(z.t>=z.delay){z.dead=1;emit(g,z.fx,{x:z.x,y:z.y,r:z.r});if(z.fx=='timber')added.push({o:z.o,type:'debris',x:z.x,y:z.y,r:95,dur:5,t:0,next:.6});
 if(z.fx=='pot')added.push({o:z.o,type:z.el?'pwater':'pfire',x:z.x,y:z.y,r:z.r2,dur:z.el?6:4.5,t:0,next:.2});
-if(!safe(e)&&Math.hypot(e.x-z.x,e.y-z.y)<z.r+e.r*.7){e.flash=.15;hurt(g,m,e,z.dmg,false,T[m.k].c);const u=unstoppable(e);if(z.fx=='icicle'&&Math.random()<.35)chill(g,m,e,1);if(z.fx=='root'){if(!u){e.root=.9;e.vx*=.1;e.vy*=.1;e.ds=null}splinter(e)}if(z.fx=='timber'){if(!u)e.stun=1;splinter(e,2)}strikeFx(g,z,m,e,true)}}}
+if(!safe(e)&&Math.hypot(e.x-z.x,e.y-z.y)<z.r+e.r*.7){e.flash=.15;hurt(g,m,e,z.dmg,false,T[m.k].c);const u=unstoppable(e);if(z.fx=='icicle'&&srand()<.35)chill(g,m,e,1);if(z.fx=='root'){if(!u){e.root=.9;e.vx*=.1;e.vy*=.1;e.ds=null}splinter(e)}if(z.fx=='timber'){if(!u)e.stun=1;splinter(e,2)}strikeFx(g,z,m,e,true)}}}
 g.zn=g.zn.concat(added).filter(z=>!z.dead);
 for(const m of g.b){m.x=clamp(m.x,m.r,S-m.r);m.y=clamp(m.y,m.r,S-m.r)}
 if(a.hp<=0||b.hp<=0){g.over=true;g.win=a.hp>b.hp?0:b.hp>a.hp?1:-1;for(const m of g.b)if(m.hp<=0)emit(g,'ko',{x:m.x,y:m.y,c:T[m.k].c})}}
 // damage over time and beams: accumulate so numbers show in readable chunks
 function quiet(g,src,v,d){if(safe(v))return 0;d=Math.min(v.hp,absorb(v,d*K[src.k]*rage(g)*defence(v)));v.hp-=d;return d}
-function hurtDot(g,src,v,d,key){const x=quiet(g,src,v,d);if(!(src.lock>0)&&!(src.aw>0))src.ch=Math.min(100,src.ch+x*CR[src.k]);v[key+'N']=(v[key+'N']||0)+x;if(v[key+'N']>=3){emit(g,'num',{x:v.x+(Math.random()-.5)*40,y:v.y-v.r,d:v[key+'N'],c:key=='acid'?'#d8ff5a':key=='burn'?'#ff9a3c':key=='spl'?'#e0a566':'#73e06f',small:1});v[key+'N']=0}}
+function hurtDot(g,src,v,d,key){const x=quiet(g,src,v,d);if(!(src.lock>0)&&!(src.aw>0))src.ch=Math.min(100,src.ch+x*CR[src.k]);v[key+'N']=(v[key+'N']||0)+x;if(v[key+'N']>=3){emit(g,'num',{x:v.x+(srand()-.5)*40,y:v.y-v.r,d:v[key+'N'],c:key=='acid'?'#d8ff5a':key=='burn'?'#ff9a3c':key=='spl'?'#e0a566':'#73e06f',small:1});v[key+'N']=0}}
 function threatened(g,m){const e=foe(g,m);return g.pr.some(p=>p.o!=m.i&&!p.done&&Math.hypot(m.x-p.x,m.y-p.y)<190&&(m.x-p.x)*p.vx+(m.y-p.y)*p.vy>0)||g.zn.some(z=>z.o!=m.i&&(z.type=='strike'&&z.delay-z.t<.5&&Math.hypot(m.x-z.x,m.y-z.y)<z.r+m.r||z.type=='ring'&&z.t<0&&Math.hypot(m.x-z.x,m.y-z.y)<z.max))||e.ds&&e.ds.kind!='dash'&&Math.hypot(m.x-e.x,m.y-e.y)<260||e.leap>0&&Math.hypot(m.x-e.lx,m.y-e.ly)<170}
 // how close the enemy must be before the computer uses each skill
 const RNG=[[600,420,200],[600,200,600],[270,220,450],[420,300,600],[600,260,330],[300,520,600],[600,600,600],[600,210,200],[600,600,600],[600,600,600]];
 function ai(g,i,dt){const m=g.b[i],e=g.b[1-i],d=Math.hypot(e.x-m.x,e.y-m.y);
 // the computer also has to hold Spike Burst, slowed, before letting go
 if(m.k==5&&m.hold5!=null){if(!able(m)){m.hold5=null;return}m.charging=.1;if((m.hold5+=dt)>=m.goal5){const q=m.hold5/1.2;m.hold5=null;m.charging=0;cast(g,i,0,undefined,{pow:q});m.wait=.4}return}
-if((m.react-=dt)<=0){m.react=.22;if(threatened(g,m)&&Math.random()<.3){const a=Math.atan2(m.y-e.y,m.x-e.x)+(Math.random()<.5?1.3:-1.3);dash(g,i,a)}
-if(d<m.r+e.r+75&&Math.random()<.1)flip(g,i);if(m.ride&&(d<115||Math.random()<.08))leaveWave(m)}
+if((m.react-=dt)<=0){m.react=.22;if(threatened(g,m)&&srand()<.3){const a=Math.atan2(m.y-e.y,m.x-e.x)+(srand()<.5?1.3:-1.3);dash(g,i,a)}
+if(d<m.r+e.r+75&&srand()<.1)flip(g,i);if(m.ride&&(d<115||srand()<.08))leaveWave(m)}
 if((m.wait-=dt)>0||m.gcd>0||m.ride)return;
-if(m.sil>0)return;const ok=[0,1,2].filter(s=>m.cd[s]<=0&&d<RNG[m.k][s]);if(!ok.length)return;let s=ok[Math.random()*ok.length|0];const has=j=>ok.includes(j);
+if(m.sil>0)return;const ok=[0,1,2].filter(s=>m.cd[s]<=0&&d<RNG[m.k][s]);if(!ok.length)return;let s=ok[srand()*ok.length|0];const has=j=>ok.includes(j);
 if(m.k==0){if(has(1)&&e.burn>=2)s=1;if(has(2)&&threatened(g,m))s=2}
 if(m.k==3&&has(1)&&e.stat>0)s=1;
-if(m.k==5){if(has(2)&&e.psn>=2&&!(e.bloomT>0))s=2;if(s==0){m.hold5=0;m.goal5=.2+Math.random()*1.1;return}}
-if(m.k==8){const want=d<160?0:d<250?1:2;if(!has(1))return;if(m.shape!=want&&m.cd[2]<=0){cast(g,i,2);m.wait=.1;return}if(Math.random()<(m.chord==2?.12:.45)&&m.cd[0]<=0){cast(g,i,0);m.wait=.1;return}s=1}
+if(m.k==5){if(has(2)&&e.psn>=2&&!(e.bloomT>0))s=2;if(s==0){m.hold5=0;m.goal5=.2+srand()*1.1;return}}
+if(m.k==8){const want=d<160?0:d<250?1:2;if(!has(1))return;if(m.shape!=want&&m.cd[2]<=0){cast(g,i,2);m.wait=.1;return}if(srand()<(m.chord==2?.12:.45)&&m.cd[0]<=0){cast(g,i,0);m.wait=.1;return}s=1}
 if(m.k==7&&has(2)&&threatened(g,m))s=2;
 if(m.k==4&&s==1&&(m.hp<60||d>260))return;
-if(m.k>9?newAI(g,i,s,d):cast(g,i,s))m.wait=m.k==13&&s==0?.5+Math.random()*.7:.35+Math.random()*1}
+if(m.k>9?newAI(g,i,s,d):cast(g,i,s))m.wait=m.k==13&&s==0?.5+srand()*.7:.35+srand()*1}
 
 // ---------------- the second roster ----------------
 const R2=[
@@ -417,13 +420,13 @@ function matchup(src,v){let d=1;if(src.pact>0)d*=1.4;if(src.k==4&&src.teth>0)d*=
 if(v.k==15&&Math.hypot(src.x-v.x,src.y-v.y)<180)d*=.82;if(v.walk>0)d*=.55;return d}
 // reactions to a direct (not over time) hit
 function afterHit(g,src,v,d){if(d<=0||src==v)return;
-if(v.k==10){gain(v,d*.25);if((v.debtCd||0)<=0){v.debtCd=.35;const sp=Math.min(v.cash,Math.max(4,d*.5));if(sp>=4){v.cash-=sp;const q=Math.random()*TAU;g.zn.push({o:v.i,type:'cash',x:clamp(v.x+Math.cos(q)*85,30,570),y:clamp(v.y+Math.sin(q)*85,30,570),r:18,dur:7,t:0,val:sp})}src.debt=Math.min(5,src.debt+(v.aw>0?2:1));if(src.debt>=5&&src.overdue<=0){src.overdue=5;emit(g,'tag',{x:src.x,y:src.y-30,txt:'OVERDUE',c:'#f5b800'})}}}
+if(v.k==10){gain(v,d*.25);if((v.debtCd||0)<=0){v.debtCd=.35;const sp=Math.min(v.cash,Math.max(4,d*.5));if(sp>=4){v.cash-=sp;const q=srand()*TAU;g.zn.push({o:v.i,type:'cash',x:clamp(v.x+Math.cos(q)*85,30,570),y:clamp(v.y+Math.sin(q)*85,30,570),r:18,dur:7,t:0,val:sp})}src.debt=Math.min(5,src.debt+(v.aw>0?2:1));if(src.debt>=5&&src.overdue<=0){src.overdue=5;emit(g,'tag',{x:src.x,y:src.y-30,txt:'OVERDUE',c:'#f5b800'})}}}
 // Blood Tether sends part of every hit back along the line
 if(v.k==4&&v.teth>0){const back=Math.min(src.hp,d*.35);src.hp-=back;feed(v,back*.12);emit(g,'num',{x:src.x,y:src.y-src.r,d:back,c:'#ff4f8b',small:1})}
 if(src.k==10&&src.aw>0)heal(g,src,d*.3)}
 function addCheck(g,m,e){if(++e.check>=3){e.check=0;if(!unstoppable(e))e.stun=1.1;emit(g,'tag',{x:e.x,y:e.y-30,txt:'CHECKMATE',c:'#fff'})}}
 function chem(g,m,e,type){if(e.chem&&e.chem!=type&&e.chemT>0&&m.react2<=0){m.react2=m.aw>0?.8:1.6;hurt(g,m,e,14,false,'#d8ff5a');gain(m,14);emit(g,'react',{x:e.x,y:e.y});e.chem=null}else{e.chem=type;e.chemT=5}}
-function spawnBug(g,m,x,y){const mine=g.zn.filter(z=>z.type=='bug'&&z.o==m.i);if(mine.length>=(m.aw>0?8:5))mine[0].dead=1;const a=Math.random()*TAU,q=Math.random()*TAU,d=60+Math.random()*110;
+function spawnBug(g,m,x,y){const mine=g.zn.filter(z=>z.type=='bug'&&z.o==m.i);if(mine.length>=(m.aw>0?8:5))mine[0].dead=1;const a=srand()*TAU,q=srand()*TAU,d=60+srand()*110;
 zone(g,m,{type:'bug',x:clamp(x+Math.cos(q)*d,20,580),y:clamp(y+Math.sin(q)*d,20,580),vx:Math.cos(a)*35,vy:Math.sin(a)*35,r:13,dur:14})}
 function skull(g,m,a,dmg){shot(g,m,'skull',a,300,13,dmg*(m.aw>0?1.4:1))}
 function newHit(g,m,e){
@@ -546,7 +549,7 @@ if(p.type=='hand'&&!u){push(e,m.x-e.x,m.y-e.y,1000);e.stun=.35;gain(m,16)}}
 function newZone(g,z,m,e,dt){const hit=(r)=>!safe(e)&&Math.hypot(e.x-z.x,e.y-z.y)<r+e.r*.6;
 if(z.type=='bug'){z.x+=z.vx*dt;z.y+=z.vy*dt;if(z.x<14||z.x>586)z.vx*=-1;if(z.y<14||z.y>586)z.vy*=-1;
 if(z.t>.5&&!safe(e)){let touch=Math.hypot(e.x-z.x,e.y-z.y)<e.r+z.r;for(const off of T[e.k].bl){const B=blade(e,off);if(segD(z.x,z.y,B[0],B[1],B[2],B[3])<z.r+B[4]*.5)touch=true}
-if(touch){z.dead=1;e.flash=.15;hurt(g,m,e,m.aw>0?14:9,false,'#00e5c0');gain(m,12);if(!unstoppable(e)){const a=Math.random()*TAU,v=Math.max(320,Math.hypot(e.vx,e.vy));e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v;e.kb=.25;e.ds=null}emit(g,'glitch',{x:z.x,y:z.y})}}}
+if(touch){z.dead=1;e.flash=.15;hurt(g,m,e,m.aw>0?14:9,false,'#00e5c0');gain(m,12);if(!unstoppable(e)){const a=srand()*TAU,v=Math.max(320,Math.hypot(e.vx,e.vy));e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v;e.kb=.25;e.ds=null}emit(g,'glitch',{x:z.x,y:z.y})}}}
 else if(z.type=='trap'){if(z.t>.6&&hit(z.r)){z.dead=1;hurt(g,m,e,15,false,'#00e5c0');if(!unstoppable(e)){e.stun=e.root=1.3;e.ds=null;e.vx*=.1;e.vy*=.1}gain(m,16);emit(g,'glitch',{x:z.x,y:z.y,big:1});emit(g,'tag',{x:e.x,y:e.y-30,txt:'ERROR 404',c:'#00e5c0'})}}
 else if(z.type=='crash'){if(hit(z.r)){if(!unstoppable(e))e.sil=.15;if((z.next-=dt)<=0){z.next=.5;hurt(g,m,e,5,false,'#00e5c0');gain(m,5);emit(g,'glitch',{x:e.x,y:e.y})}}}
 else if(z.type=='circle'){z.x=m.x;z.y=m.y;if(hit(z.r)&&(z.next-=dt)<=0){z.next=.5;hurt(g,m,e,4,false,'#d9a679')}}
@@ -582,22 +585,90 @@ if(z.fx=='pot'&&landed)gain(m,6);
 if(z.fx=='rblast'&&landed){gain(m,14);push(e,e.x-z.x,e.y-z.y,800)}
 if(z.fx=='rfrost'&&landed){gain(m,14);if(!unstoppable(e)){e.frz=1.2;e.ds=null}}}
 function newAI(g,i,s,d){const m=g.b[i],e=g.b[1-i],o={};let a;
-const aimAt=(x,y)=>Math.atan2(y-m.y,x-m.x),lead=t=>[clamp(e.x+e.vx*t,30,570),clamp(e.y+e.vy*t,30,570)],noise=()=>(Math.random()-.5)*.2;
-const lob=(t)=>{const[x,y]=lead(t);a=aimAt(x,y)+noise();o.pow=clamp((Math.hypot(x-m.x,y-m.y)-60)/400+(Math.random()-.5)*.1,0,1)};
+const aimAt=(x,y)=>Math.atan2(y-m.y,x-m.x),lead=t=>[clamp(e.x+e.vx*t,30,570),clamp(e.y+e.vy*t,30,570)],noise=()=>(srand()-.5)*.2;
+const lob=(t)=>{const[x,y]=lead(t);a=aimAt(x,y)+noise();o.pow=clamp((Math.hypot(x-m.x,y-m.y)-60)/400+(srand()-.5)*.1,0,1)};
 if(m.k==2&&s==0){if(d>340)return 0;lob(.7)}
 if(m.k==10){if(s==1&&m.cash<20)return 0;if(s==0&&(m.hp>HP-70||m.owe>0))return 0;if(s==2&&e.debt<2&&!(e.loan>0))return 0}
-if(m.k==11){const n=minions(g,m).length;if(s==1&&(n<1||!threatened(g,m)&&Math.random()<.6))return 0;if(s==2&&(n<2||n>=skullCap(m)))return 0}
+if(m.k==11){const n=minions(g,m).length;if(s==1&&(n<1||!threatened(g,m)&&srand()<.6))return 0;if(s==2&&(n<2||n>=skullCap(m)))return 0}
 if(m.k==12&&s==1&&!threatened(g,m))return 0;
-if(m.k==13&&s==0)o.pow=Math.random();
+if(m.k==13&&s==0)o.pow=srand();
 if(m.k==14){if(s==0&&!(threatened(g,m)||m.hp<e.hp&&d<130))return 0;if(s==2&&d>230)return 0}
 if(m.k==15&&s==0&&d>(m.aw>0?170:135))return 0;
 if(m.k==16){if(m.mode==1){const[x,y]=lead(.4),v={x,y,r:e.r};const good=[0,1,2].filter(j=>m.cd[j]<=0).flatMap(j=>[...Array(8)].map((_,n)=>[j,n*Math.PI/4+(j==1?.4636:0)])).find(([j,q])=>inPath(chessPath(m,j,q),v));if(!good)return 0;return cast(g,i,good[0],good[1])}
-const want=threatened(g,m)||m.hp<e.hp*.7?330:150;let best=0,score=1e9;for(let n=0;n<8;n++){const q=n*Math.PI/4+(s==1?.4636:0),P=chessPath(m,s,q),end=P.pts[P.pts.length-1],v=Math.abs(Math.hypot(clamp(end[0],32,568)-e.x,clamp(end[1],32,568)-e.y)-want)+Math.random()*60;if(v<score){score=v;best=q}}a=best}
+const want=threatened(g,m)||m.hp<e.hp*.7?330:150;let best=0,score=1e9;for(let n=0;n<8;n++){const q=n*Math.PI/4+(s==1?.4636:0),P=chessPath(m,s,q),end=P.pts[P.pts.length-1],v=Math.abs(Math.hypot(clamp(end[0],32,568)-e.x,clamp(end[1],32,568)-e.y)-want)+srand()*60;if(v<score){score=v;best=q}}a=best}
 if(m.k==17&&s==1&&!threatened(g,m)&&d>200)return 0;
 if(m.k==18){const pts=g.zn.filter(z=>z.type=='vertex'&&z.o==i);if(s==2){const[x,y]=lead(.3);a=aimAt(x,y)+noise();o.pow=clamp((d-60)/400,0,1)}else lob(.45);
-if(pts.length==2){for(let n=0;n<40;n++){const x=40+Math.random()*520,y=40+Math.random()*520;if(inTri([[pts[0].x,pts[0].y],[pts[1].x,pts[1].y],[x,y]],{x:lead(.55)[0],y:lead(.55)[1],r:0})&&Math.hypot(x-m.x,y-m.y)<460&&(s==2||Math.hypot(x-e.x,y-e.y)<200)){a=aimAt(x,y);o.pow=clamp((Math.hypot(x-m.x,y-m.y)-60)/400,0,1);break}}}}
-if(m.k==19){lob(s==2?d/260:.42);if(s==2){const z=g.zn.find(z=>(z.type=='pfire'||z.type=='pwater')&&z.o==i&&Math.hypot(z.x-e.x,z.y-e.y)<z.r+90);if(z)a=aimAt(z.x,z.y);else if(Math.random()<.7)return 0}}
+if(pts.length==2){for(let n=0;n<40;n++){const x=40+srand()*520,y=40+srand()*520;if(inTri([[pts[0].x,pts[0].y],[pts[1].x,pts[1].y],[x,y]],{x:lead(.55)[0],y:lead(.55)[1],r:0})&&Math.hypot(x-m.x,y-m.y)<460&&(s==2||Math.hypot(x-e.x,y-e.y)<200)){a=aimAt(x,y);o.pow=clamp((Math.hypot(x-m.x,y-m.y)-60)/400,0,1);break}}}}
+if(m.k==19){lob(s==2?d/260:.42);if(s==2){const z=g.zn.find(z=>(z.type=='pfire'||z.type=='pwater')&&z.o==i&&Math.hypot(z.x-e.x,z.y-e.y)<z.r+90);if(z)a=aimAt(z.x,z.y);else if(srand()<.7)return 0}}
 return cast(g,i,s,a,o)}
+
+// ---------------- rollback netcode ----------------
+// Both devices run the whole fight. Every press is stamped with a tick (1/60 s) and sent to the other side. A press shows on
+// the device that made it almost at once; the opponent's presses are guessed as "nothing" until they arrive, and when one
+// turns out to be different the fight is rewound to that tick and replayed with the real input. Because the fight is
+// deterministic (seeded random numbers), both devices end up with the same result without waiting for each other.
+const RB_CAP=64,RB_DT=1/60,RB_MAXLEAD=24,RB_HASH=30,RB_KEEP=420,RB_CHUNK=5500;
+const rbR3=v=>v==null?null:Math.round(v*1000)/1000;
+function rbClone(G){return structuredClone(G)}
+function rbNew(o){RS=o.seed>>>0;const G=newGame(o.picks[0],o.picks[1]);
+for(let i=0;i<2;i++){const m=G.b[i];m.launch=o.launch[i];const v=T[m.k].sp;m.vx=Math.cos(m.launch)*v;m.vy=Math.sin(m.launch)*v}G.rs=RS;
+const delay=o.delay??2;
+return{side:o.side,g:G,N:0,intro:o.intro??120,delay,dr:o.delay??2,lat:o.lat??3,states:new Array(RB_CAP),inp:new Map(),remoteUp:-1,localUp:delay-1,pend:[],acked:-1,out:[],shown:-1,acc:0,
+hashes:new Map(),rh:new Map(),hashTo:0,mism:null,want:null,xfer:null,got:null,lastRs:-1e9,corr:[[0,0],[0,0]],stalls:0,rbs:0,resyncs:0,sendAt:0,now:0}}
+function rbSlot(R,t){let s=R.inp.get(t);if(!s){s=[[],[]];R.inp.set(t,s)}return s}
+function rbApply(G,i,a){if(a.t=='d')dash(G,i,a.a);else if(a.t=='f')flip(G,i);else if(a.t=='h')G.b[i].charging=a.on?3.2:0;else cast(G,i,a.s,a.a??undefined,{pow:a.p??undefined})}
+// a local press: stamped a couple of ticks ahead so the other side can have it before it is needed
+function rbLocal(R,a){const t=Math.max(R.N+R.delay,R.localUp+1),ev={t:a.t,s:a.s|0,a:rbR3(a.a),p:rbR3(a.p),on:a.on?1:0};rbSlot(R,t)[R.side].push(ev);R.pend.push(t);R.pendEv=1}
+function rbTick(R){const G=R.g,n=R.N,slot=R.inp.get(n);R.states[n%RB_CAP]={t:n,s:rbClone(G)};RS=G.rs;
+if(slot)for(const i of[0,1])for(const a of slot[i])rbApply(G,i,a);
+if(n>=R.intro){step(G,1/120);step(G,1/120)}
+G.rs=RS;const ev=G.ev.splice(0);if(n>R.shown){R.shown=n;for(const e of ev)R.out.push(e)}R.N=n+1}
+function rbSet(G,s){for(const k of Object.keys(G))if(!(k in s))delete G[k];for(const k in s)G[k]=s[k];G.ev=[]}
+// go back to the state before tick t and play forward again to where we were
+function rbRewind(R,t){const st=R.states[t%RB_CAP];if(!st||st.t!==t)return false
+const target=R.N,before=R.g.b.map(m=>[m.x,m.y]);rbSet(R.g,st.s);R.N=t;while(R.N<target)rbTick(R);R.rbs++;
+R.g.b.forEach((m,i)=>{const dx=before[i][0]-m.x,dy=before[i][1]-m.y;if(Math.hypot(dx,dy)>.5){R.corr[i][0]+=dx;R.corr[i][1]+=dy}});return true}
+function rbHash(G){let h=2166136261;const mix=v=>{h=Math.imul(h^(Math.round(v*100)|0),16777619)};
+for(const m of G.b){mix(m.x);mix(m.y);mix(m.vx);mix(m.vy);mix(m.a);mix(m.hp);mix(m.ch);mix(m.cd[0]);mix(m.cd[1]);mix(m.cd[2]);mix(m.stun);mix(m.burn)}
+mix(G.pr.length);mix(G.zn.length);mix(G.t);return h>>>0}
+const rbValid=a=>Array.isArray(a)&&['c','d','f','h'].includes(a[0])&&(a[0]!='c'||[0,1,2].includes(a[1]))&&(a[2]==null||isFinite(a[2]))&&(a[3]==null||isFinite(a[3]));
+function rbMsg(R){const e=[],seen=new Set();for(const t of R.pend){if(t<=R.acked||seen.has(t))continue;seen.add(t);e.push([t,R.inp.get(t)[R.side].map(x=>[x.t,x.s,x.a,x.p,x.on])])}
+const m={u:R.localUp,a:R.remoteUp,e,d:R.delay,h:[...R.hashes].slice(-4)};
+if(R.want!=null)m.q=R.want;
+if(R.xfer){const x=R.xfer;m.x=[x.c,x.i,x.chunks.length,x.chunks[x.i]]}
+if(R.got)m.y=[R.got.c,R.got.n];
+return m}
+function rbRecv(R,m){if(!m||typeof m!='object')return;const rs=1-R.side;let back=null;
+if(Array.isArray(m.e))for(const g of m.e){if(!Array.isArray(g)||!Number.isInteger(g[0])||g[0]<0||!Array.isArray(g[1])||g[1].length>8)continue;const t=g[0];
+const list=g[1].filter(rbValid).map(x=>({t:x[0],s:x[1]|0,a:x[2]??null,p:x[3]??null,on:x[4]?1:0})),slot=rbSlot(R,t);
+if(JSON.stringify(slot[rs])!=JSON.stringify(list)){slot[rs]=list;if(t<R.N)back=back==null?t:Math.min(back,t)}}
+if(Number.isInteger(m.u)&&m.u>R.remoteUp&&m.u<R.N+400)R.remoteUp=m.u;
+if(Number.isInteger(m.a)&&m.a>R.acked){R.acked=m.a;R.pend=R.pend.filter(t=>t>R.acked)}
+if(Number.isInteger(m.d))R.dr=clamp(m.d,0,6);
+if(Array.isArray(m.h))for(const x of m.h)if(Array.isArray(x)&&Number.isInteger(x[0])&&Number.isInteger(x[1]))R.rh.set(x[0],x[1]);
+// the joining side asks for a full copy of the fight when the two have drifted apart (host answers)
+if(R.side==0&&Number.isInteger(m.q)&&!R.xfer&&R.now-R.lastRs>3000){const st=R.states[m.q%RB_CAP];if(st&&st.t===m.q){const str=JSON.stringify(st.s),chunks=[];for(let i=0;i<str.length;i+=RB_CHUNK)chunks.push(str.slice(i,i+RB_CHUNK));R.xfer={c:m.q,i:0,chunks};R.lastRs=R.now}}
+if(R.side==0&&R.xfer&&Array.isArray(m.y)&&m.y[0]===R.xfer.c&&m.y[1]>R.xfer.i-1){R.xfer.i=m.y[1];if(R.xfer.i>=R.xfer.chunks.length)R.xfer=null}
+if(R.side==1&&Array.isArray(m.x)&&Number.isInteger(m.x[0])&&Number.isInteger(m.x[1])&&Number.isInteger(m.x[2])&&typeof m.x[3]=='string'&&R.want===m.x[0]){const[c,i,n,d]=m.x;
+if(!R.got||R.got.c!==c)R.got={c,n:0,parts:[]};if(i===R.got.n&&n<=40){R.got.parts.push(d);R.got.n++;if(R.got.n>=n){let s=null;try{s=JSON.parse(R.got.parts.join(''))}catch{}
+if(s&&Array.isArray(s.b)&&R.N>c){R.states[c%RB_CAP]={t:c,s};R.resyncs++;R.lastRs=R.now;R.hashes.clear();R.rh.clear();R.got.done=1;R.want=null;rbRewind(R,c)}else R.want=null}}}
+if(R.got&&R.got.done&&!m.x)R.got=null;
+if(back!=null)rbRewind(R,back);
+rbCheck(R)}
+function rbCheck(R){if(R.side!=1||R.want!=null||R.now-R.lastRs<3000)return;for(const[c,h]of R.rh){const mine=R.hashes.get(c);if(mine!==undefined&&mine!==h){R.want=c;R.got=null;return}}}
+// advance the fight by the time that has passed
+function rbFrame(R,dt){R.now+=dt*1000;R.acc=Math.min(R.acc+dt,.25);let n=0;
+while(R.acc>=RB_DT&&n++<4){R.acc-=RB_DT;const lead=R.N-(R.remoteUp+1);
+if(lead>=RB_MAXLEAD){R.stalls++;R.acc=0;break}
+const tgt=Math.max(0,R.lat-R.dr);
+if(lead>tgt+4&&lead>=2)continue;
+rbTick(R);if(lead<tgt-4)rbTick(R)}
+R.localUp=Math.max(R.localUp,R.N+R.delay-1);
+// fingerprints of ticks both sides have everything for
+const conf=Math.min(R.N,R.remoteUp+1);for(let c=R.hashTo;c<=conf;c+=RB_HASH){const st=R.states[c%RB_CAP];if(st&&st.t===c){R.hashes.set(c,rbHash(st.s));R.hashTo=c+RB_HASH}else if(c<R.N-RB_CAP+2)R.hashTo=c+RB_HASH;else break}
+for(const c of R.hashes.keys())if(c<R.N-300)R.hashes.delete(c);for(const c of R.rh.keys())if(c<R.N-300)R.rh.delete(c);
+for(const t of R.inp.keys())if(t<R.N-RB_KEEP)R.inp.delete(t);
+rbCheck(R)}
 
 // sound: everything is synthesised with Web Audio, no files
 const opt={sfx:true,music:true,vol:60};try{Object.assign(opt,JSON.parse(localStorage.getItem('brawl-audio')))}catch{}
@@ -1025,7 +1096,7 @@ T[k].sk.forEach(([n],s)=>{const b=circle2(slots[s],`<i></i><b>${n}</b><em></em><
 const d=circle2(k==13?'s1':'main','<i></i><b>Dash</b><em></em><kbd>W</kbd>');d.dataset.s='d';bind(d,'d');pad.append(d);
 const f=circle2('flip','<i></i><b>Flip</b><em></em><kbd>Q</kbd>');f.dataset.s='f';bind(f,'f');pad.append(f);
 const l=document.createElement('button');l.id='launch';l.textContent='Launch!';l.onclick=pressLaunch;pad.append(l)}
-function act(i,a){if(NET&&NET.role=='guest')netInput(a);else apply(i,a)}
+function act(i,a){if(NET&&NET.rb){rbLocal(NET.rb,a);return}if(NET&&NET.role=='guest')netInput(a);else apply(i,a)}
 function apply(i,a){if(a.t=='d')dash(g,i,a.a);else if(a.t=='f')flip(g,i);else if(a.t=='h')g.b[i].charging=a.on?3.2:0;else cast(g,i,a.s,a.a??undefined,{pow:a.p})}
 const live=i=>running&&intro<=0&&!g.over&&human(i)&&able(g.b[i]);
 function press(i,s,ev){if(!live(i)||held[i])return;const m=g.b[i];
@@ -1089,10 +1160,27 @@ if(m.k==8&&sk&&s!='1')set(b.querySelector('b'),s=='0'?'Chord\n'+CHORDS[m.chord]:
 if(m.k==16&&sk)set(b.querySelector('b'),T[16].sk[+s][0]+'\n'+(m.mode?'Attack':'Move'));
 if(total<=1){b.style.setProperty('--p',0);set(b.querySelector('em'),'')}}}
 let acc=0;
+// online fights run on rollback netcode (rb.src.js): this advances them and shows what happened
+function rbStep(dt){const n=NET,R=n.rb;const p=n.nr.ping&&n.nr.ping();if(p!=null&&isFinite(p))R.lat=clamp(Math.round(p/2/16.7),1,12);
+rbFrame(R,dt);g=R.g;intro=Math.max(0,(R.intro-R.N)/60);
+if(intro>0){const c=Math.ceil(intro/.5);if(c<lastCount){lastCount=c;play(c>1?'count':'fight')}}
+for(const i of[0,1]){const c=R.corr[i];if(c[0]||c[1]){vp.o[i][0]+=c[0];vp.o[i][1]+=c[1];c[0]=c[1]=0}}
+for(const e of R.out.splice(0))handle(e);
+if(!g.over)ambient(dt);
+if(++n.rsend%((n.lan||n.nr.fast&&n.nr.fast())?1:3)==0||R.pendEv){R.pendEv=0;send({rb:Object.assign(rbMsg(R),{m:n.m})})}}
+// Instant moves (blink, swap, knight, flashback) and network corrections are shown as a quick slide instead of a pop.
+// Only what is drawn is shifted; the fight itself is untouched.
+const vp={g:null,p:null,o:[[0,0],[0,0]]};
+function visDraw(dt,slow){if(vp.g!==g){vp.g=g;vp.p=null;vp.o=[[0,0],[0,0]]}
+const k=Math.exp(-dt*13),real=g.b.map(m=>[m.x,m.y]);
+g.b.forEach((m,i)=>{const o=vp.o[i];if(vp.p){const dx=real[i][0]-vp.p[i][0],dy=real[i][1]-vp.p[i][1];if(Math.hypot(dx,dy)>55){o[0]-=dx;o[1]-=dy}}o[0]*=k;o[1]*=k;if(Math.hypot(o[0],o[1])<.5)o[0]=o[1]=0;m.x+=o[0];m.y+=o[1]});
+vp.p=real;
+try{draw(dt*slow)}finally{g.b.forEach((m,i)=>{m.x=real[i][0];m.y=real[i][1]})}}
 function matchFrame(dt){holding(dt);const slow=ko>0?.3:!NET&&held[me]&&hasPad()?.4:1;ko-=dt;
 const guest=NET&&NET.role=='guest';
-if(running){if(intro>0){const n=Math.ceil(intro/.5);if(n<lastCount){lastCount=n;play(n>1?'count':'fight')}intro-=dt}else{if(guest)predict(dt);else{acc+=dt*slow;while(acc>=1/120){acc-=1/120;for(const i of[0,1])if(control[i]=='cpu')ai(g,i,1/120);step(g,1/120)}}const ev=g.ev.splice(0);if(!guest&&NET)netEvents(ev);ev.forEach(handle)}if(!g.over)ambient(dt)}
-music(running&&!g.over&&intro<=0,g.t>60||g.b.some(m=>m.aw>0));draw(dt*slow);hud();
+if(running&&NET&&NET.rb)rbStep(dt);
+else if(running){if(intro>0){const n=Math.ceil(intro/.5);if(n<lastCount){lastCount=n;play(n>1?'count':'fight')}intro-=dt}else{if(guest)predict(dt);else{acc+=dt*slow;while(acc>=1/120){acc-=1/120;for(const i of[0,1])if(control[i]=='cpu')ai(g,i,1/120);step(g,1/120)}}const ev=g.ev.splice(0);if(!guest&&NET)netEvents(ev);ev.forEach(handle)}if(!g.over)ambient(dt)}
+music(running&&!g.over&&intro<=0,g.t>60||g.b.some(m=>m.aw>0));visDraw(dt,slow);hud();
 const over=g.over&&ko<=0;if($('end').hidden==over){$('end').hidden=!over;if(over){set($('again'),'Rematch');$('again').disabled=false}}}
 
 // ---------------- app build: lobbies through a public MQTT relay (stands in for the page's live room) ----------------
@@ -1192,7 +1280,7 @@ let lobbyGen=0;
 async function openLobby(role,code){leaveLobby();const gen=++lobbyGen,lan=LAN,room=lan?window.__lan(role):(await roomReady,window.__online(role));if(!room||navigator.onLine===false)throw new Error('Online play needs an internet connection.');
 let nr;try{nr=await room.join('bb-'+code.toLowerCase())}catch(e){if(gen!==lobbyGen)throw new Error('');throw new Error(lan?e.message:'Could not reach the online server. Check your internet and try again.')}
 if(gen!==lobbyGen){nr.leave();throw new Error('')}
-const n=NET={lan,role,code,nr,peer:null,st:role=='host'?'wait':'joining',sel:0,m:0,picks:[null,null],inp:[],seq:0,done:0,evs:[],evId:0,seen:0,sq:0,sent:0,since:performance.now(),lost:0};
+const n=NET={lan,role,code,nr,peer:null,st:role=='host'?'wait':'joining',sel:0,m:0,picks:[null,null],inp:[],seq:0,done:0,evs:[],evId:0,seen:0,sq:0,sent:0,rb:null,rsend:0,lastRb:null,since:performance.now(),lost:0};
 send(role=='host'?{r:'h',st:'wait',g:null,sel:0,m:0,picks:null,s:null,again:0}:{r:'g',sel:-1,pick:null,m:0,ang:null,ready:0,inp:null,again:0,change:0});
 nr.onPeers(()=>{},()=>{if(NET===n)netFail('The connection to the lobby ended.')});return n}
 function send(o){if(NET)NET.nr.presence(o).catch(()=>{})}
@@ -1206,18 +1294,18 @@ function packBall(m){return[FIELDS.map(f=>{let v=+m[f]||0;if(f=='a')v%=TAU;retur
 function unpackBall(m,d){FIELDS.forEach((f,j)=>m[f]=d[0][j]);m.cd=d[1].slice();m.ds=d[2]?{delay:d[2][0],vx:d[2][1],vy:d[2][2],kind:d[2][3]}:null;m.ride=!!d[3]}
 const slim=o=>{const r={};for(const k in o){const v=o[k];if(k=='next'||v==null||v===false)continue;r[k]=typeof v=='number'?rd(v):v}return r};
 function snapshot(){const n=NET,now=performance.now();n.evs=n.evs.filter(e=>now-e.at<450);
-const s={t:rd(g.t),o:g.over?1:0,w:g.win,i:rd(Math.max(0,intro)),b:g.b.map(packBall),p:g.pr.filter(p=>!p.dead).map(p=>[p.type,p.o,Math.round(p.x),Math.round(p.y),Math.round(p.vx),Math.round(p.vy),rd(p.t),Math.round(p.r),p.digit??0,p.full?1:0]),z:g.zn.map(slim),e:n.evs.map(e=>e.d)};
+const s={t:rd(g.t),k:rd(Math.max(0,g.stop||0)),o:g.over?1:0,w:g.win,i:rd(Math.max(0,intro)),b:g.b.map(packBall),p:g.pr.filter(p=>!p.dead).map(p=>[p.type,p.o,Math.round(p.x),Math.round(p.y),Math.round(p.vx),Math.round(p.vy),rd(p.t),Math.round(p.r),p.digit??0,p.full?1:0]),z:g.zn.map(slim),e:n.evs.map(e=>e.d)};
 const size=()=>new TextEncoder().encode(JSON.stringify(s)).length;
-while(size()>3500){const j=s.e.findIndex(e=>e.type=='num');if(j>=0)s.e.splice(j,1);else if(s.p.length>14)s.p.shift();else if(s.e.length>4)s.e.shift();else if(s.z.length>6)s.z.shift();else if(s.p.length)s.p.shift();else break}return s}
+while(s.p.length+s.z.length+s.e.length>8&&size()>3500){const j=s.e.findIndex(e=>e.type=='num');if(j>=0)s.e.splice(j,1);else if(s.p.length>14)s.p.shift();else if(s.e.length>4)s.e.shift();else if(s.z.length>6)s.z.shift();else if(s.p.length)s.p.shift();else break}return s}
 function netEvents(list){const at=performance.now();for(const e of list)NET.evs.push({at,d:Object.assign(slim(e),{id:++NET.evId})})}
 // The joining player draws a prediction of the host's fight. Each snapshot is already a little old, so it is
 // moved forward by the travel time, and any difference from what is on screen is faded out instead of jumping.
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function advance(m,dt){if(m.frz>0||m.hold>0||m.pactC>0)return;if(m.stun<=0)m.a+=m.dir*T[m.k].spin*dt;if(m.root>0||m.leap>0||m.ds&&m.ds.delay>0)return;const v=m.ds||m;m.x=clamp(m.x+v.vx*dt,m.r,S-m.r);m.y=clamp(m.y+v.vy*dt,m.r,S-m.r)}
 function applySnapshot(s){const was=g.b.map(m=>[m.x,m.y,m.a]),fresh=!NET.synced;NET.synced=true;
-g.t=s.t;g.over=!!s.o;g.win=s.w;s.b.forEach((d,i)=>{const own=g.b[i].launch;unpackBall(g.b[i],d);if(i==me&&phase=='aim')g.b[i].launch=own});
+g.t=s.t;g.stop=s.k||0;g.over=!!s.o;g.win=s.w;s.b.forEach((d,i)=>{const own=g.b[i].launch;unpackBall(g.b[i],d);if(i==me&&phase=='aim')g.b[i].launch=own});
 g.pr=s.p.map(a=>({type:a[0],o:a[1],x:a[2],y:a[3],vx:a[4],vy:a[5],t:a[6],r:a[7],digit:a[8],full:a[9]}));g.zn=s.z;
-const moving=!g.over&&phase!='aim'&&!(s.i>0),lead=moving?Math.min(.15,(NET.nr.ping&&NET.nr.ping()||0)/2000):0;
+const moving=!g.over&&phase!='aim'&&!(s.i>0)&&!(s.k>0),lead=moving?Math.min(.15,(NET.nr.ping&&NET.nr.ping()||0)/2000):0;
 g.b.forEach((m,i)=>{advance(m,lead);let ex=was[i][0]-m.x,ey=was[i][1]-m.y,ea=wrap(was[i][2]-m.a);
 // teleports and the first snapshot are shown at once
 if(fresh||!moving||Math.hypot(ex,ey)>70)ex=ey=0;if(fresh||!moving||Math.abs(ea)>1.2)ea=0;m.ex=ex;m.ey=ey;m.ea=ea;m.x+=ex;m.y+=ey;m.a+=ea});
@@ -1225,10 +1313,14 @@ for(const p of g.pr){p.x+=p.vx*lead;p.y+=p.vy*lead}
 for(const e of s.e)if(e.id>NET.seen){NET.seen=e.id;handle(e)}
 if(phase=='aim'&&(s.i>0||s.t>0)){phase='idle';waiting=false;running=true;intro=s.i;lastCount=9}}
 // between snapshots the guest keeps things moving
-function predict(dt){if(g.over)return;g.t+=dt;const fade=Math.exp(-dt*14);
+function predict(dt){if(g.over)return;if(g.stop>0){g.stop-=dt;return}g.t+=dt;const fade=Math.exp(-dt*14);
 for(const m of g.b){for(const f of['aw','lock','gcd','dcd','fcd','flash','sq'])m[f]=Math.max(0,m[f]-dt);m.cd=m.cd.map(v=>Math.max(0,v-dt));
 const ex=m.ex||0,ey=m.ey||0,ea=m.ea||0;m.x-=ex;m.y-=ey;m.a-=ea;advance(m,dt);m.ex=ex*fade;m.ey=ey*fade;m.ea=ea*fade;m.x+=m.ex;m.y+=m.ey;m.a+=m.ea}
 for(const p of g.pr){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t+=dt}for(const z of g.zn){z.t+=dt;if(z.type=='ring'&&z.t>=0)z.cur=z.max*Math.min(1,z.t/z.dur)}}
+// both sides start the shared fight: the host picks the seed and launch angles, the joiner copies them
+function rbGo(n,l,go){l=l.map(v=>Math.round(v*1000)/1000);const seed=go?go.seed>>>0:(Math.random()*4294967296)>>>0,p=n.nr.ping&&n.nr.ping(),lat=p!=null&&isFinite(p)?clamp(Math.round(p/2/16.7),1,12):n.lan?2:3,delay=clamp(Math.round(lat*.5),1,3),side=n.role=='host'?0:1;
+n.rb=rbNew({side,seed,picks:[g.b[0].k,g.b[1].k],launch:l,delay,lat,intro:120});if(side==0)send({go:{m:n.m,seed,l}});
+phase='idle';waiting=false;setting.clear();running=true;intro=2;lastCount=9;g=n.rb.g}
 function netInput(a){NET.inp.push(Object.assign({n:++NET.seq},slim(a)));NET.inp=NET.inp.slice(-6);send({inp:NET.inp})}
 function netLaunchAngle(a){if(NET.role=='guest')send({ang:rd(a)})}
 function netReady(){if(NET.role=='guest')send({ang:rd(g.b[1].launch),ready:NET.m});else NET.hostReady=true}
@@ -1236,21 +1328,23 @@ function netPick(k){if(NET.role=='host'){NET.picks[0]=k}else send({pick:k,sel:NE
 function netAgain(){if(NET.role=='host'){NET.hostAgain=true}else send({again:NET.m})}
 function netChange(){if(NET.role=='host')hostSelect();else send({change:NET.m})}
 function hostSelect(){NET.sel++;NET.st='select';NET.picks=[null,null];running=false;send({st:'select',sel:NET.sel,s:null,picks:null});openSelect('online')}
-function hostMatch(){const n=NET;n.m++;n.st='match';n.hostReady=false;n.hostAgain=false;n.evs=[];send({st:'match',m:n.m,picks:n.picks,s:null});startMatch({picks:n.picks.slice(),control:['you','net'],me:0})}
+function hostMatch(){const n=NET;n.m++;n.st='match';n.hostReady=false;n.hostAgain=false;n.evs=[];n.rb=null;n.lastRb=null;send({st:'match',m:n.m,picks:n.picks,s:null,go:null,rb:null});startMatch({picks:n.picks.slice(),control:['you','net'],me:0})}
 // called after the host has simulated the frame, so the newest state goes out
-function netSend(){const n=NET;if(!n||n.role!='host'||n.st!='match'||!n.peer)return;const now=performance.now();if(now-n.sent>(n.lan||n.nr.fast&&n.nr.fast()?28:70)){n.sent=now;send({s:snapshot(),sq:++n.sq})}}
+function netSend(){const n=NET;if(!n||n.rb||n.role!='host'||n.st!='match'||!n.peer)return;const now=performance.now();if(now-n.sent>(n.lan?10:n.nr.fast&&n.nr.fast()?22:55)){n.sent=now;send({s:snapshot(),sq:++n.sq})}}
 function netTick(){const n=NET;if(!n)return;const now=performance.now(),peers=n.nr.peers(),mine=peers.find(p=>p.sameTab);
 const other=peers.find(p=>!p.sameTab&&p.presence.r==(n.role=='host'?'g':'h')&&(!n.peer||p.peer==n.peer));
 if(!other){if(n.peer){if(!n.lost)n.lost=now;else if(now-n.lost>5000)netFail('Your opponent left the lobby.')}else if(n.role=='guest'&&now-n.since>9000)netFail('No lobby found with code '+n.code+'.');return}n.lost=0;const o=other.presence;
+if(n.rb&&o.rb&&o.rb!==n.lastRb&&o.rb.m===n.m){n.lastRb=o.rb;rbRecv(n.rb,o.rb)}
 if(n.role=='host'){if(!n.peer){n.peer=other.peer;send({g:other.peer});hostSelect();return}
 if(n.st=='select'){const guest=o.sel===n.sel?o.pick:null;if(Number.isInteger(guest)&&T[guest])n.picks[1]=guest;if(n.picks[0]!=null&&n.picks[1]!=null)hostMatch();return}
 if(o.m!==undefined&&o.change===n.m){hostSelect();return}if(g.over&&n.hostAgain&&o.again===n.m){hostMatch();return}
-if(phase=='aim'){if(typeof o.ang=='number'&&isFinite(o.ang))g.b[1].launch=o.ang;if(n.hostReady&&o.ready===n.m)launch()}
-if(Array.isArray(o.inp))for(const a of o.inp)if(a&&a.n>n.done){n.done=a.n;if(running&&intro<=0&&['c','d','f','h'].includes(a.t)&&(a.t!='c'||[0,1,2].includes(a.s))&&(a.a==null||isFinite(a.a))){apply(1,{t:a.t,s:a.s,a:a.a,p:isFinite(a.p)?a.p:undefined,on:a.on===1})}}}
+if(phase=='aim'){if(typeof o.ang=='number'&&isFinite(o.ang))g.b[1].launch=o.ang;if(n.hostReady&&o.ready===n.m)rbGo(n,[g.b[0].launch,g.b[1].launch])}
+}
 else{const id=mine&&mine.peer;if(o.g&&id&&o.g!=id){netFail('That lobby is already full.');return}if(!o.g)return;n.peer=other.peer;
 if(o.st=='select'&&o.sel!==n.sel){n.sel=o.sel;n.st='select';running=false;send({pick:null,sel:o.sel});openSelect('online')}
-if(o.st=='match'&&Array.isArray(o.picks)&&o.picks.every(k=>T[k])){if(o.m!==n.m){n.m=o.m;n.st='match';n.sq=0;n.seen=0;n.synced=false;startMatch({picks:o.picks.slice(),control:['net','you'],me:1});send({m:o.m,ang:rd(Math.PI),ready:0})}
-if(o.s&&o.sq>n.sq){n.sq=o.sq;try{applySnapshot(o.s)}catch(e){console.error(e)}}}}}
+if(o.st=='match'&&Array.isArray(o.picks)&&o.picks.every(k=>T[k])){if(o.m!==n.m){n.m=o.m;n.st='match';n.sq=0;n.seen=0;n.synced=false;startMatch({picks:o.picks.slice(),control:['net','you'],me:1});send({m:o.m,ang:rd(Math.PI),ready:0,rb:null});n.rb=null;n.lastRb=null}
+if(o.go&&o.go.m===n.m&&!n.rb&&phase=='aim'&&Array.isArray(o.go.l)&&o.go.l.every(isFinite)&&isFinite(o.go.seed))rbGo(n,o.go.l,o.go);
+if(o.s&&o.sq>n.sq&&!n.rb){n.sq=o.sq;try{applySnapshot(o.s)}catch(e){console.error(e)}}}}}
 
 // ---------------- menus ----------------
 const SCREENS=['home','modes','online','lobby','select','library','detail','match'];
