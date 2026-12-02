@@ -108,7 +108,7 @@ const T=[
 {n:'Oak',c:'#b9793f',wn:'Wooden Staff',spin:5,mass:1.4,sp:370,bl:[0,Math.PI],a:6,b:68,w:7,dmg:6,
  p:'Splinter',pd:'Hits lodge splinters that hurt for 6s, up to 5 stacks.',charge:'splinter damage',
  sk:[['Root Eruption','Aim a line of roots that hold.'],['Bark Armor','Halves damage taken and regrows health for 5s.'],['Timber','Aim a falling log. Leaves slowing debris.']]}];
-const K=[1.53,2.24,1.45,1.16,2.20,2.44,1.59,1.35,2.87,0.95,0.97,2.08,1.79,0.68,4.95,2.12,1.82,3.93,1.26,1.97],CR=[3.87,8.61,3.87,124.97,7.58,3.16,5.46,14.24,2.50,3.41,1.79,2.25,2.46,1.65,4.34,6.07,1.61,2.58,1.33,1.57];
+const K=[1.53,2.10,1.42,1.15,2.21,2.37,1.58,1.36,2.67,0.88,0.98,2.07,1.86,0.68,4.94,2.04,2.31,3.73,1.27,2.00],CR=[3.84,8.91,3.94,162.12,7.74,3.03,5.73,13.71,2.05,3.36,1.81,2.13,2.45,1.64,4.29,5.79,2.22,2.61,1.34,1.58];
 // per-skill cooldowns in seconds
 const CD=[[8,11,13],[8,11,14],[10,14,12],[10,10,13],[9,14,12],[11,11,9],[10,12,13],[8,11,10],[11,9,14],[11,15,13]];
 // power-up granted by a full charge meter
@@ -381,7 +381,7 @@ p:'Warmth',pd:'Nearby enemies deal less damage to Embrace.',charge:'time spent h
 sk:[['Tight Embrace','Hug a close enemy so they cannot move.'],['Closer','Aim a dash that drags the enemy.'],['Get Over Here!','Aim a long arm that pulls them in.']]},
 {n:'Gambit',c:'#d8d8e8',wn:'Royal Scepter',spin:5,mass:1,sp:380,bl:[0],a:8,b:78,w:10,dmg:7,
 p:'Tactics',pd:'Each skill flips between Move (travel) and Attack (strike the lit area).',charge:'area strikes landed and moves made',
-sk:[['Rook','Straight: up, down, left or right.'],['Knight','An L-shaped move or strike.'],['Bishop','Along a diagonal.']]},
+sk:[['Rook','Heavy. Straight line, wide and slow, huge knockback and stun.'],['Knight','Fast. L-shape, near-instant strike, short cooldown, light damage.'],['Bishop','Sharp. Thin diagonal beam, quick glide, high damage.']]},
 {n:'Vanity',c:'#ff5fd2',wn:'Golden Comb',spin:6,mass:.9,sp:410,bl:[0],a:8,b:70,w:12,dmg:7,
 p:'Confidence',pd:'Moves faster while the enemy weapon points at Vanity.',charge:'attention and charm effects',
 sk:[['Hair Flip','Immobilizes. Closer means longer.'],['Model Walk','Takes less damage and ignores slows.'],['Mirror Pose','Aim a sidestep and leave a decoy.']]},
@@ -394,7 +394,7 @@ sk:[['Fire Potion','Throw a burning patch.'],['Water Potion','Throw a slowing pu
 T.push(...R2);
 CD.push([13,8,11],[8,7,12],[10,12,13],[.55,8,8],[8,11,13],[11,9,10],[5,6,5],[11,12,13],[6,9,5],[5,6,7]);
 CD[4]=[9,14,12];CD[5]=[8,11,13];CD[8]=[.35,4.5,.35];
-AIM.push([0,1,0],[1,1,0],[1,0,1],[1,1,1],[0,1,0],[0,1,1],[1,1,1],[0,0,1],[1,1,1],[1,1,1]);AIM[13]=[1,1,0];AIM[2]=[1,0,1];GROUND[6]=105;RNG[2]=[420,220,450];
+AIM.push([0,1,0],[1,1,0],[1,0,1],[1,1,1],[0,1,0],[0,1,1],[1,1,1],[0,0,1],[1,1,1],[1,1,1]);AIM[13]=[1,1,0];CD[16]=[7.5,3.5,5];AIM[2]=[1,0,1];GROUND[6]=105;RNG[2]=[420,220,450];
 RNG.push([600,420,300],[190,600,600],[600,600,600],[600,500,300],[240,330,200],[130,300,420],[600,330,600],[280,260,400],[600,600,600],[420,380,430]);
 AW.push(
 {n:'Financial Crisis',d:'Bigger loans, lifesteal, more damage and double Debt. Unpaid loans hit you when it ends.',dmg:1.2},
@@ -465,7 +465,7 @@ function chessPath(m,s,an){const up2=m.aw>0;
 if(s==1){const u=up2?100:84;let best,score=9;for(const[i,j]of[[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]]){const q=Math.atan2(j,i)-an,v=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));if(v<score){score=v;best=[i,j]}}
 const[i,j]=best,long=Math.abs(i)==2,c=[m.x+(long?i*u:0),m.y+(long?0:j*u)],end=[m.x+i*u,m.y+j*u];return{pts:[[m.x,m.y],c,end],w:up2?42:30,a:Math.atan2(j,i)}}
 const a=s==0?ortho(an):diag(an),full=wallDist(m,a),len=m.mode==0?Math.min(full,up2?380:280):full+m.r;
-return{pts:[[m.x,m.y],[m.x+Math.cos(a)*len,m.y+Math.sin(a)*len]],w:up2?48:34,a,len}}
+return{pts:[[m.x,m.y],[m.x+Math.cos(a)*len,m.y+Math.sin(a)*len]],w:s==0?(up2?60:46):(up2?28:17),a,len}}
 const inPath=(z,v)=>{for(let j=1;j<z.pts.length;j++)if(segD(v.x,v.y,...z.pts[j-1],...z.pts[j])<z.w+v.r*.55)return true;return false};
 // ---- Theorem: shapes and points
 const spot=(g,m,a,pow)=>pow==null?target(g,m,a):[clamp(m.x+Math.cos(a)*(60+pow*400),30,570),clamp(m.y+Math.sin(a)*(60+pow*400),30,570)];
@@ -494,8 +494,8 @@ case 41:shot(g,m,'net',an,660,24,6);startDash(m,'dash',an+Math.PI,820,.24);m.inv
 case 42:{let h=null,far=null,best=0;for(let j=m.hist.length-1;j>=0;j--){const p=m.hist[j],d=Math.hypot(p[0]-e.x,p[1]-e.y);if(d>=230){h=p;break}if(d>best){best=d;far=p}}h=h||far;
 emit(g,'blink',{x:m.x,y:m.y,c:T[14].c});if(h){m.x=h[0];m.y=h[1]}m.ds=null;m.inv=.4;const q=Math.atan2(e.y-m.y,e.x-m.x);m.vx=Math.cos(q)*T[14].sp;m.vy=Math.sin(q)*T[14].sp;emit(g,'blink',{x:m.x,y:m.y,c:T[14].c});return true}
 case 48:case 49:case 50:{const s=id-48,P=chessPath(m,s,an),end=P.pts[P.pts.length-1];
-if(m.mode==0){if(s==1){emit(g,'blink',{x:m.x,y:m.y,c:T[16].c});m.x=clamp(end[0],m.r,S-m.r);m.y=clamp(end[1],m.r,S-m.r);m.ds=null;m.inv=.3;emit(g,'blink',{x:m.x,y:m.y,c:T[16].c})}else{startDash(m,'glide',P.a,1150,Math.max(.05,P.len/1150));m.inv=.2}gain(m,7)}
-else zone(g,m,{type:'area',x:m.x,y:m.y,pts:P.pts,w:P.w,piece:s,delay:.45,dur:.7,dmg:s==1?32:26});
+if(m.mode==0){if(s==1){emit(g,'blink',{x:m.x,y:m.y,c:T[16].c});m.x=clamp(end[0],m.r,S-m.r);m.y=clamp(end[1],m.r,S-m.r);m.ds=null;m.inv=.3;emit(g,'blink',{x:m.x,y:m.y,c:T[16].c})}else{{const gs=s==0?850:1600;startDash(m,'glide',P.a,gs,Math.max(.05,P.len/gs))}m.inv=.2}gain(m,7)}
+else zone(g,m,{type:'area',x:m.x,y:m.y,pts:P.pts,w:P.w,piece:s,delay:[.62,.22,.34][s],dur:.7,dmg:[36,22,40][s]});
 m.mode=1-m.mode;return true}
 case 54:{const[x,y]=spot(g,m,an,o.pow);zone(g,m,{type:'ringshape',x,y,r:up2?112:86,delay:.45,dur:.7});point(g,m,x,y);return true}
 case 55:{const[x,y]=spot(g,m,an,o.pow);zone(g,m,{type:'square',x,y,r:up2?95:72,delay:.45,dur:1.9});point(g,m,x,y);return true}
@@ -553,7 +553,7 @@ else if(z.type=='circle'){z.x=m.x;z.y=m.y;if(hit(z.r)&&(z.next-=dt)<=0){z.next=.
 else if(z.type=='trail'||z.type=='vertex'||z.type=='mark'){}
 else if(z.type=='riff'){if(z.t<z.delay){z.x=m.x;z.y=m.y}else if(!z.done){z.done=1;emit(g,'riff',{x:z.x,y:z.y,a:z.a,shape:z.shape,chord:z.chord,r:z.r});
 if(!safe(e)&&riffHit(z,e)){const q=m.aw>0?1.3:1;e.flash=.15;hurt(g,m,e,[8,17,33][z.chord]*q,true,['#8f9bff','#c89bff','#ff6ad5'][z.chord]);if(z.chord==0)slowed(e,m.aw>0?.2:.3,2.2*q);if(z.chord==1)slowed(e,m.aw>0?.5:.62,2*q);if(z.chord==2){push(e,e.x-z.x,e.y-z.y,520);g.stop=.1}}}}
-else if(z.type=='area'){if(z.t>=z.delay&&!z.done){z.done=1;emit(g,'chess',{x:z.x,y:z.y,pts:z.pts,w:z.w});if(!safe(e)&&inPath(z,e)){e.flash=.15;hurt(g,m,e,z.dmg,false,'#fff');push(e,e.x-z.x,e.y-z.y,480);gain(m,24)}}}
+else if(z.type=='area'){if(z.t>=z.delay&&!z.done){z.done=1;emit(g,'chess',{x:z.x,y:z.y,pts:z.pts,w:z.w});if(!safe(e)&&inPath(z,e)){e.flash=.15;hurt(g,m,e,z.dmg,false,'#fff');push(e,e.x-z.x,e.y-z.y,[950,300,620][z.piece]);if(z.piece==0&&!unstoppable(e)){e.stun=Math.max(e.stun,.5);e.ds=null}gain(m,24)}}}
 else if(z.type=='ringshape'){if(z.t>=z.delay&&!z.done){z.done=1;emit(g,'shape',{x:z.x,y:z.y,r:z.r});const d=Math.hypot(e.x-z.x,e.y-z.y);if(!safe(e)&&d<z.r+e.r){const edge=d>z.r-e.r-8;e.flash=.15;hurt(g,m,e,edge?25:11,false,'#9fb2ff');gain(m,edge?18:9);if(edge){push(e,e.x-z.x,e.y-z.y,560);emit(g,'tag',{x:e.x,y:e.y-30,txt:'ON THE EDGE',c:'#9fb2ff'})}}}}
 else if(z.type=='square'){const R2s=z.r;if(z.t>=z.delay){const within=Math.abs(e.x-z.x)<R2s&&Math.abs(e.y-z.y)<R2s;if(!z.done){z.done=1;emit(g,'shape',{x:z.x,y:z.y,r:R2s});if(!safe(e)&&within&&!unstoppable(e)){z.cage=1;e.flash=.15;e.ds=null;hurt(g,m,e,10,false,'#9fb2ff');gain(m,16)}}
 if(z.cage){const q=Math.max(0,R2s-e.r);if(e.x<z.x-q||e.x>z.x+q)e.vx=-e.vx;if(e.y<z.y-q||e.y>z.y+q)e.vy=-e.vy;e.x=clamp(e.x,z.x-q,z.x+q);e.y=clamp(e.y,z.y-q,z.y+q)}}}
@@ -988,7 +988,7 @@ const DETAIL=[
 ["Each arrow or bow hit adds damage, up to 5. It fades after 4 seconds without a hit. Arrows curve slightly toward the enemy, and up close the bow spins faster and knocks back.", "Hold to draw for more damage and speed. Drag to aim. At point blank it fires three knockback arrows instead.", "A fast arrow that knocks the enemy back. At point blank it also stuns.", "Leaps backward and shoots a net that stops the enemy from moving for a moment. No aiming needed.", "Perfect Aim shoots and draws faster, hits harder, and arrows cannot be blocked.", "Net them, then land a full draw."],
 ["Nostalgia is pulled toward the enemy much more strongly than other balls, so it clings to them. The ultimate charges from staying close and from landing hits.", "Teleports back to the most recent spot it passed that is well away from the enemy (the farthest recent spot if none is). Briefly invincible.", "Aim a link. If the enemy stays close until it ends, they sink and are stunned.", "An aura that follows Nostalgia, slowing and wearing down enemies inside.", "Relapse pulls toward the enemy much harder.", "Let the pull keep you on them; use Flashback to escape a trap."],
 ['Enemies close to Embrace deal less damage.','Grabs an enemy in short range, holding them while squeezing.','A dash that carries the enemy along.','A long arm that yanks the target in.','Longer holds, wider grab, a shield and damage reduction.','Pull, then hug. Every held second fills the ultimate.'],
-["Every skill cast flips Gambit between Move and Attack. In Move mode the piece carries Gambit. In Attack mode the area lights up, then is struck.", "Straight up, down, left or right.", "An L shape: two squares one way and one the other.", "Along a diagonal.", "Grandmaster widens the areas, lengthens the moves and shortens cooldowns.", "Plan two casts ahead: move into a position where your next attack lines up."],
+["Every skill cast flips Gambit between Move and Attack. In Move mode the piece carries Gambit. In Attack mode the area lights up, then is struck.", "Heavy. A wide line up, down, left or right. Slow to move and slow to strike, with a long warning, but it hits hard, knocks far and stuns.", "Fast. An L shape that lands almost instantly with a short cooldown, but only for light damage. Use it to chip and to reposition.", "Sharp. A thin diagonal that is easy to sidestep but cuts for the highest damage, and the Move glide is the quickest.", "Grandmaster widens the areas, lengthens the moves and shortens cooldowns.", "Plan two casts ahead: move into a position where your next attack lines up."],
 ['Moves faster while the enemy weapon points at Vanity.','A flip that holds the enemy. Point blank holds longest.','Strides for 3.5s with less damage taken and no slows.','Dashes aside and leaves a lookalike. Striking it traps the attacker.','Faster, stronger charm and two lookalikes.','Let them hit the decoy, then close in for Hair Flip.'],
 ["Every shape plants a point where you aim it. The third point closes a triangle that strikes everything inside and slows it. Drag further to place shapes farther away.", "A ring that appears after a moment. Its outer edge hits much harder than its middle.", "A box that appears after a moment. An enemy inside takes damage and is trapped bouncing in it.", "A long beam from Theorem along your aim. Its point is placed at your aimed distance.", "Perfect Form enlarges shapes, shortens cooldowns and makes each triangle strike twice.", "Trap with the Square, then plant points so the triangle closes around them."],
 ["Potions interact when their areas overlap, and each potion area can react only once. Fire and Water make scalding steam. Fire and Air explode. Water and Air freeze. Drag further to throw farther.", "Throws a burning patch.", "Throws a puddle that slows.", "Sends a whirlwind along your aim that pushes the enemy and bounces off walls. Steer it into your other potions.", "Chemical Overload makes potions stronger and wider with shorter cooldowns.", "Lay a patch under their path, then send the whirlwind through it."]
@@ -1257,23 +1257,26 @@ const SCREENS=['home','modes','online','lobby','select','library','detail','matc
 let screen='home',pickMode='ai',picks=[],zoomK=null,libK=0,locked=false;
 function show(id){screen=id;for(const s of SCREENS)$(s).hidden=s!=id;if(id!='match'){running=false;held=[null,null]}}
 // draws a fighter and its weapon onto any small canvas
-function paintChar(c,k,ang,scale){const keep=[x,g,menuArt];const fake=newGame(k,k),m=fake.b[0],o=fake.b[1];Object.assign(m,{x:0,y:0,vx:0,vy:0,a:ang});Object.assign(o,{x:200,y:60});
+function paintRand(c,ang){const x2=c.getContext('2d'),w=c.width,r=w*.3;x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,w,c.height);x2.save();x2.translate(w/2,c.height/2);x2.rotate(Math.sin(ang||0)*.12);x2.beginPath();x2.arc(0,0,r,0,6.2832);x2.fillStyle='#2a2f48';x2.fill();x2.lineWidth=w*.03;x2.strokeStyle='#9aa4c4';x2.stroke();x2.fillStyle='#d8def5';x2.font=Math.round(r*1.3)+'px Bungee,Rubik,sans-serif';x2.textAlign='center';x2.textBaseline='middle';x2.fillText('?',0,r*.06);x2.restore()}
+const RND=T.length,rollK=()=>Math.random()*T.length|0;
+function paintChar(c,k,ang,scale){if(k>=T.length)return paintRand(c,ang);const keep=[x,g,menuArt];const fake=newGame(k,k),m=fake.b[0],o=fake.b[1];Object.assign(m,{x:0,y:0,vx:0,vy:0,a:ang});Object.assign(o,{x:200,y:60});
 x=c.getContext('2d');g=fake;menuArt=true;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const s=c.width/scale;x.setTransform(s,0,0,s,c.width/2,c.height/2);
 for(const off of T[k].bl)weapon(m,off);ball(m);[x,g,menuArt]=keep}
-function buildGrid(el,fn){T.forEach((t,k)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--c',t.c);const c=document.createElement('canvas');c.width=c.height=150;const n=document.createElement('span');n.textContent=t.n;b.append(c,n);b.onclick=()=>{audio();play('click');fn(k)};el.append(b)})}
+function buildGrid(el,fn,rand){(rand?T.concat([{n:'Random',c:'#9aa4c4'}]):T).forEach((t,k)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--c',t.c);const c=document.createElement('canvas');c.width=c.height=150;const n=document.createElement('span');n.textContent=t.n;b.append(c,n);b.onclick=()=>{audio();play('click');fn(k)};el.append(b)})}
 function paintGrid(el){[...el.children].forEach((b,k)=>paintChar(b.firstChild,k,-.75,196))}
+function rematch(){const i=matchInfo;return i.sel?Object.assign({},i,{picks:i.sel.map(k=>k==RND?rollK():k)}):i}
 function openSelect(mode){pickMode=mode;picks=[];locked=false;zoomK=null;$('zoom').hidden=true;show('select');selectTitle();paintGrid($('sgrid'))}
-function selectTitle(){$('stitle').textContent=pickMode=='sim'?(picks.length?'Choose fighter 2':'Choose fighter 1'):'Choose your fighter';$('ssub').textContent=pickMode=='ai'?'VS AI':pickMode=='sim'?'Simulation':(NET&&NET.lan?'LAN':'Online')+' · lobby '+(NET?NET.code:'')}
-function zoom(k){const first=$('zoom').hidden;zoomK=(k+T.length)%T.length;const t=T[zoomK],a=AW[zoomK];$('zoom').hidden=false;$('zoom').style.setProperty('--c',t.c);if(first){const z=$('zcard');z.classList.remove('in');void z.offsetWidth;z.classList.add('in')}
+function selectTitle(){$('stitle').textContent=pickMode=='sim'?(picks.length?'Choose fighter 2':'Choose fighter 1'):pickMode=='ai'&&picks.length?'Choose the enemy':'Choose your fighter';$('ssub').textContent=pickMode=='ai'?'VS AI':pickMode=='sim'?'Simulation':(NET&&NET.lan?'LAN':'Online')+' · lobby '+(NET?NET.code:'')}
+function zoom(k){const first=$('zoom').hidden;zoomK=(k+RND+1)%(RND+1);if(zoomK==RND){$('zoom').hidden=false;$('zoom').style.setProperty('--c','#9aa4c4');if(first){const z=$('zcard');z.classList.remove('in');void z.offsetWidth;z.classList.add('in')}$('zname').textContent='Random';$('zweapon').textContent='???';const l=$('zinfo');l.innerHTML='';const p=document.createElement('p');p.textContent='A surprise fighter. If you pick this, a new random fighter is drawn every time the fight restarts.';l.append(p);lockButton();return}const t=T[zoomK],a=AW[zoomK];$('zoom').hidden=false;$('zoom').style.setProperty('--c',t.c);if(first){const z=$('zcard');z.classList.remove('in');void z.offsetWidth;z.classList.add('in')}
 $('zname').textContent=t.n;$('zweapon').textContent=t.wn;const l=$('zinfo');l.innerHTML='';
 const row=(tag,n,d)=>{const p=document.createElement('p'),s=document.createElement('span'),b=document.createElement('b');s.textContent=tag;b.textContent=n+' ';p.append(s,b,d);l.append(p)};
 row('Passive',t.p,t.pd);t.sk.forEach(([n,d],s)=>row('Skill '+(s+1),n,d));row('Ultimate',a.n,a.d);lockButton()}
 function lockButton(){const b=$('lock');b.disabled=locked;b.textContent=locked?'Locked · waiting for opponent':'Lock in';$('zl').disabled=$('zr').disabled=$('zx').disabled=locked}
 function lock(){if(zoomK==null||locked||$('zoom').hidden)return;audio();play('fight');
-if(pickMode=='online'){locked=true;lockButton();netPick(zoomK);return}
+if(pickMode=='online'){locked=true;lockButton();netPick(zoomK==RND?rollK():zoomK);return}
 picks.push(zoomK);$('zoom').hidden=true;
-if(pickMode=='ai'){let r=Math.random()*(T.length-1)|0;if(r>=picks[0])r++;startMatch({picks:[picks[0],r],control:['you','cpu'],me:0})}
-else if(picks.length==2)startMatch({picks:picks.slice(),control:['cpu','cpu'],me:0});else selectTitle()}
+if(picks.length<2){selectTitle();return}
+const sel=picks.slice();startMatch({picks:sel.map(k=>k==RND?rollK():k),sel,control:pickMode=='ai'?['you','cpu']:['cpu','cpu'],me:0})}
 function detail(k){libK=(k+T.length)%T.length;const t=T[libK],a=AW[libK],d=DETAIL[libK];show('detail');$('detail').style.setProperty('--c',t.c);$('dname').textContent=t.n;$('dweapon').textContent=t.wn;
 const l=$('dinfo');l.innerHTML='';const sec=(tag,n,meta,text)=>{const s=document.createElement('section'),h=document.createElement('h3'),sm=document.createElement('small'),p=document.createElement('p');sm.textContent=tag+(meta?' · '+meta:'');h.textContent=n;p.textContent=text;s.append(sm,h,p);l.append(s)};
 sec('Passive',t.p,'',d[0]);t.sk.forEach(([n],s)=>sec('Skill '+(s+1),n,(libK==8&&s!=1?'instant switch':CD[libK][s]+'s cooldown')+(AIM[libK][s]?' · aimed':'')+(libK==5&&s==0?' · hold':''),d[s+1]));
@@ -1285,7 +1288,7 @@ const tap=(id,fn)=>$(id).addEventListener('click',()=>{audio();play('click');fn(
 tap('play',()=>show('modes'));tap('lib',()=>{show('library');paintGrid($('lgrid'))});
 tap('vsai',()=>openSelect('ai'));tap('sim',()=>openSelect('sim'));tap('lanb',()=>{LAN=true;lobbyText();showOnline()});tap('onl',()=>{LAN=false;lobbyText();showOnline();roomReady.then(r=>{if(!r&&screen=='online')$('omsg').textContent='Online play is not available in this view. Open the published page while signed in.'})});
 tap('mback',goHome);tap('lback',goHome);tap('dback',()=>{show('library');paintGrid($('lgrid'))});tap('dl',()=>detail(libK-1));tap('dr',()=>detail(libK+1));
-tap('oback',()=>{leaveLobby();show('modes')});tap('sback',()=>{if(pickMode=='online'){leaveLobby();showOnline()}else show('modes')});
+tap('oback',()=>{leaveLobby();show('modes')});tap('sback',()=>{if(pickMode=='online'){leaveLobby();showOnline()}else if(picks.length){picks.pop();selectTitle()}else show('modes')});
 tap('zl',()=>zoom(zoomK-1));tap('zr',()=>zoom(zoomK+1));tap('zx',()=>$('zoom').hidden=true);$('lock').onclick=lock;
 tap('make',async()=>{$('make').disabled=true;$('omsg').textContent='Opening a lobby…';try{const code=Array.from({length:5},()=>CODECHARS[Math.random()*CODECHARS.length|0]).join('');await openLobby('host',code);$('code').textContent=code;$('lmsg').textContent='Waiting for someone to join…';show('lobby')}catch(e){if(e.message)showOnline(e.message)}});
 tap('join',()=>{$('joinrow').hidden=false;$('codein').focus()});
@@ -1294,8 +1297,8 @@ $('joinform').addEventListener('submit',ev=>{ev.preventDefault();audio();join()}
 tap('copy',()=>{const c=$('code').textContent,sel=()=>{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r)};try{navigator.clipboard.writeText(c).then(()=>$('lmsg').textContent='Code copied. Waiting for someone to join…',sel)}catch{sel()}});
 tap('cancel',()=>{leaveLobby();showOnline()});
 tap('quit',()=>{if(NET){leaveLobby();show('modes')}else show('modes')});
-tap('restart',()=>startMatch(matchInfo));
-tap('again',()=>{if(NET){$('again').disabled=true;$('again').textContent='Waiting for opponent…';netAgain()}else startMatch(matchInfo)});
+tap('restart',()=>startMatch(rematch()));
+tap('again',()=>{if(NET){$('again').disabled=true;$('again').textContent='Waiting for opponent…';netAgain()}else startMatch(rematch())});
 tap('change',()=>{if(NET)netChange();else openSelect(control.includes('you')?'ai':'sim')});
 tap('mute',()=>{const off=!(opt.sfx||opt.music);opt.sfx=opt.music=off;mix();soundUI();$('mute').textContent=off?'Sound on':'Sound off'});
 addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.target.tagName=='INPUT')return;const key=ev.key.toLowerCase();
@@ -1310,7 +1313,7 @@ if(screen=='detail')paintChar($('dart'),libK,clock*2.4,230);
 if(screen=='home'){const a=Math.floor(clock/3)%T.length;paintChar($('hero0'),a,clock*2.4,230);paintChar($('hero1'),(a+10)%T.length,-clock*2.4+3,230)}}
 requestAnimationFrame(frame)}
 setInterval(()=>{const on=!!NET,p=on?NET.nr.ping():null,kind=!on?'':NET.lan?'LAN':NET.nr.fast()?'Direct':'Server';$('ping').hidden=!on;if(on)$('ping').textContent=p==null?kind:kind+' · '+Math.max(1,Math.round(p))+' ms'},500);
-buildGrid($('sgrid'),zoom);buildGrid($('lgrid'),detail);soundUI();layout();addEventListener('resize',layout);g=newGame(0,1);show('home');requestAnimationFrame(frame);
+buildGrid($('sgrid'),zoom,true);buildGrid($('lgrid'),detail);soundUI();layout();addEventListener('resize',layout);g=newGame(0,1);show('home');requestAnimationFrame(frame);
 if(document.fonts)document.fonts.ready.then(()=>{if(screen=='select')paintGrid($('sgrid'));if(screen=='library')paintGrid($('lgrid'))});
 
 </script>
