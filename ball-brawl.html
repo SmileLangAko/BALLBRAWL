@@ -18,7 +18,7 @@ h1,h2,.big{font-family:var(--display);font-weight:400;margin:0;color:var(--gold)
 .top{position:absolute;top:10px;left:14px;right:14px;display:flex;align-items:center;gap:12px}.top h2{flex:1;text-align:center}.top .spacer{width:78px;font-size:11px;color:var(--dim);text-align:right}.back{width:78px}
 .hero{position:absolute;width:210px;height:210px;top:50%;margin-top:-105px}#hero0{left:30px}#hero1{right:30px}
 .sound{display:flex;gap:8px;align-items:center}.sound button{font-size:12px;padding:6px 10px}.sound button[aria-pressed=false]{opacity:.55}.sound input{width:110px;padding:0;accent-color:var(--gold)}
-.bseg{display:flex;gap:8px}.bseg button.on{border-color:var(--gold);color:var(--gold)}#bslots{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;min-width:min(520px,92%)}.bslot{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);text-align:left}.bslot select{font:600 14px var(--body);background:var(--arena);color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}.hud.mini .st,.hud.mini .ulttext{display:none}.hud.mini .hp{font-size:10px;flex-direction:row;gap:4px}.hud.mini{text-align:left}#brawl{gap:10px}
+.bseg{display:flex;gap:8px}.bseg button.on{border-color:var(--gold);color:var(--gold)}#bslots{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;min-width:min(520px,92%)}.bslot{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);text-align:left}.bslot select{font:600 14px var(--body);background:var(--arena);color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}.hud.mini .st,.hud.mini .ulttext{display:none}.hud.mini .hp{font-size:10px;flex-direction:row;gap:4px}.hud.mini{text-align:left}#brawl{gap:8px;overflow-y:auto;justify-content:flex-start;padding:62px 12px 16px}#brawl .bseg button,#brawl .brow button{padding:7px 12px;font-size:13px;min-height:0}#brawl .big{padding:10px 40px}#bslots{margin:0}.bnet{display:flex;flex-direction:column;gap:6px;align-items:center}.bnet h3{margin:4px 0 0;font-size:14px;color:var(--gold)}.brow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#bcode{width:96px;text-align:center;letter-spacing:3px;font:600 15px var(--body);background:var(--arena);color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;text-transform:uppercase}
 .modes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:760px}.mode{width:170px;height:118px;display:flex;flex-direction:column;justify-content:center;gap:10px}.mode b{font:400 21px var(--display);color:var(--gold)}.mode span{font-weight:400;color:var(--dim);font-size:12.5px}
 .grid{display:grid;grid-template-columns:repeat(10,minmax(0,72px));gap:6px;justify-content:center;width:100%;margin-top:34px}
 .card{padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.card canvas{width:100%;aspect-ratio:1}.card span{font-size:11px}.card:hover{border-color:var(--c);box-shadow:0 0 14px var(--c)}
@@ -63,11 +63,11 @@ canvas#c{position:absolute;background:var(--arena);border:2px solid var(--line);
 <h1>Ball Brawl</h1><button class="big primary" id="play">Play</button><button class="big" id="lib">Library</button>
 <div class="sound" role="group" aria-label="Sound"><button id="sf">Effects</button><button id="mu">Music</button><input type="range" id="vol" min="0" max="100" aria-label="Volume"></div></div>
 <div class="screen" id="modes" hidden><div class="top"><button class="back" id="mback">Back</button><h2>Play</h2><div class="spacer"></div></div><div class="modes"><button class="mode" id="vsai"><b>VS AI</b><span>Pick a fighter and battle the computer.</span></button><button class="mode" id="onl"><b>Online Play</b><span>Make a lobby or join one with a code.</span></button><button class="mode" id="lanb"><b>LAN Play</b><span>Same Wi-Fi or hotspot. Less lag.</span></button><button class="mode" id="sim"><b>Simulation</b><span>Pick two fighters and watch them fight.</span></button><button class="mode" id="brawlb"><b>Brawl 3-4</b><span>Free-for-all or 2v2 with 3-4 fighters. Play or watch.</span></button></div></div>
-<div class="screen" id="brawl" hidden><div class="top"><button class="back" id="bback">Back</button><h2>Brawl</h2><div class="spacer"></div></div><div class="bseg" id="bn"><button data-v="3">3 players</button><button data-v="4">4 players</button></div><div class="bseg" id="bf"><button data-v="ffa">Free-for-all</button><button data-v="team">2v2 teams</button></div><div class="bseg" id="bc"><button data-v="you">You play</button><button data-v="sim">Watch (simulation)</button></div><div id="bslots"></div><button class="big primary" id="bgo">Start</button><p class="note">Online and LAN brawls are coming next.</p></div>
+<div class="screen" id="brawl" hidden><div class="top"><button class="back" id="bback">Back</button><h2>Brawl</h2><div class="spacer"></div></div><div class="bseg" id="bn"><button data-v="3">3 players</button><button data-v="4">4 players</button></div><div class="bseg" id="bf"><button data-v="ffa">Free-for-all</button><button data-v="team">2v2 teams</button></div><div class="bseg" id="bc"><button data-v="you">You play</button><button data-v="sim">Watch (simulation)</button></div><div id="bslots"></div><button class="big primary" id="bgo">Start</button><div class="bnet"><h3>Play with friends</h3><div class="brow"><button id="bhostO">Host online</button><button id="bhostL">Host on LAN</button></div><div class="brow"><input id="bcode" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Lobby code"><button id="bjoinO">Join online</button><button id="bjoinL">Join LAN</button></div><p class="note" id="bmsg" role="status"></p><p class="note">Set players and format above first if you host. Empty slots are played by the computer.</p></div></div>
 <div class="screen" id="online" hidden><div class="top"><button class="back" id="oback">Back</button><h2>Online Play</h2><div class="spacer"></div></div><button class="big primary" id="make">Make Lobby</button><button class="big" id="join">Join Lobby</button>
 <div id="joinrow" hidden><form class="row" id="joinform"><input id="codein" maxlength="5" autocomplete="off" aria-label="Lobby code" placeholder="CODE"><button class="primary" id="joingo">Join</button></form></div>
 <p class="note" id="omsg" role="status"></p><p class="note">Both players need internet. One makes a lobby and shares the code, the other joins with it.</p></div>
-<div class="screen" id="lobby" hidden><h2>Lobby code</h2><div id="code"></div><button id="copy">Copy code</button><p class="note" id="lmsg" role="status"></p><button id="cancel">Close lobby</button></div>
+<div class="screen" id="lobby" hidden><h2>Lobby code</h2><div id="code"></div><button id="copy">Copy code</button><p class="note" id="lmsg" role="status"></p><button class="big primary" id="nbstart" hidden>Start</button><button id="cancel">Close lobby</button></div>
 <div class="screen" id="select" hidden><div class="top"><button class="back" id="sback">Back</button><h2 id="stitle"></h2><div class="spacer" id="ssub"></div></div><div class="grid" id="sgrid"></div>
 <div id="zoom" hidden><button id="zx">Close</button><button class="arrow" id="zl" aria-label="Previous fighter">&lt;</button><div id="zcard"><div class="who"><canvas id="zart" width="400" height="400"></canvas><h2 id="zname"></h2><small id="zweapon"></small><button class="primary" id="lock">Lock in</button></div><div id="zinfo"></div></div><button class="arrow" id="zr" aria-label="Next fighter">&gt;</button></div></div>
 <div class="screen" id="library" hidden><div class="top"><button class="back" id="lback">Back</button><h2>Library</h2><div class="spacer"></div></div><div class="grid" id="lgrid"></div></div>
@@ -1131,25 +1131,32 @@ if(m.k==19){lob(s==2?d/260:.42);if(s==2){const z=g.zn.find(z=>(z.type=='pfire'||
 return cast(g,i,s,a,o)}
 
 // ---------------- rollback netcode ----------------
-// Both devices run the whole fight. Every press is stamped with a tick (1/60 s) and sent to the other side. A press shows on
-// the device that made it almost at once; the opponent's presses are guessed as "nothing" until they arrive, and when one
+// Every device runs the whole fight. Each press is stamped with a tick (1/60 s) and sent to the other players. A press shows
+// on the device that made it almost at once; other players' presses are guessed as "nothing" until they arrive, and when one
 // turns out to be different the fight is rewound to that tick and replayed with the real input. Because the fight is
-// deterministic (seeded random numbers), both devices end up with the same result without waiting for each other.
+// deterministic (seeded random numbers), every device ends up with the same result without waiting for the others.
+// Works for 2 to 4 sides. Sides run by the computer (R.cpu) are simulated identically on every device.
 const RB_CAP=64,RB_DT=1/60,RB_MAXLEAD=24,RB_HASH=30,RB_KEEP=420,RB_CHUNK=5500;
 const rbR3=v=>v==null?null:Math.round(v*1000)/1000;
 function rbClone(G){return structuredClone(G)}
-function rbNew(o){RS=o.seed>>>0;const G=newGame(o.picks[0],o.picks[1]);
-for(let i=0;i<2;i++){const m=G.b[i];m.launch=o.launch[i];const v=T[m.k].sp;m.vx=Math.cos(m.launch)*v;m.vy=Math.sin(m.launch)*v}G.rs=RS;
-const delay=o.delay??2;
-return{side:o.side,g:G,N:0,intro:o.intro??120,delay,dr:o.delay??2,lat:o.lat??3,states:new Array(RB_CAP),inp:new Map(),remoteUp:-1,localUp:delay-1,pend:[],acked:-1,out:[],shown:-1,acc:0,
-hashes:new Map(),rh:new Map(),hashTo:0,mism:null,want:null,xfer:null,got:null,lastRs:-1e9,corr:[[0,0],[0,0]],stalls:0,rbs:0,resyncs:0,sendAt:0,now:0}}
-function rbSlot(R,t){let s=R.inp.get(t);if(!s){s=[[],[]];R.inp.set(t,s)}return s}
+function rbNew(o){RS=o.seed>>>0;const n=o.picks.length,G=n>2?newGame(o.picks,null,{teams:o.teams}):newGame(o.picks[0],o.picks[1]);
+for(let i=0;i<n;i++){const m=G.b[i];m.launch=o.launch[i];const v=T[m.k].sp;m.vx=Math.cos(m.launch)*v;m.vy=Math.sin(m.launch)*v}G.rs=RS;
+const delay=o.delay??2,cpu=o.cpu||[],humans=[...Array(n).keys()].filter(i=>!cpu.includes(i));
+return{n,side:o.side,cpu,humans,g:G,N:0,intro:o.intro??120,delay,dr:o.delay??2,lat:o.lat??3,states:new Array(RB_CAP),inp:new Map(),remoteUp:Array(n).fill(-1),peerRu:Array(n).fill(null),drs:Array(n).fill(o.delay??2),localUp:delay-1,pend:[],out:[],shown:-1,acc:0,
+hashes:new Map(),rh:new Map(),hashTo:0,mism:null,want:null,xfer:null,got:null,lastRs:-1e9,corr:Array.from({length:n},()=>[0,0]),stalls:0,rbs:0,resyncs:0,sendAt:0,now:0}}
+function rbSlot(R,t){let s=R.inp.get(t);if(!s){s=Array.from({length:R.n},()=>[]);R.inp.set(t,s)}return s}
 function rbApply(G,i,a){if(a.t=='d')dash(G,i,a.a);else if(a.t=='f')flip(G,i);else if(a.t=='h')G.b[i].charging=a.on?3.2:0;else cast(G,i,a.s,a.a??undefined,{pow:a.p??undefined})}
-// a local press: stamped a couple of ticks ahead so the other side can have it before it is needed
+// the other human sides
+const rbOthers=R=>R.humans.filter(i=>i!=R.side);
+// lowest tick that every other human has sent us everything up to
+const rbMinUp=R=>{const o=rbOthers(R);return o.length?Math.min(...o.map(i=>R.remoteUp[i])):R.N+RB_MAXLEAD};
+// highest tick that every other human has confirmed receiving from us
+const rbAcked=R=>{const o=rbOthers(R);return o.length?Math.min(...o.map(i=>R.peerRu[i]?R.peerRu[i][R.side]:-1)):1e9};
+// a local press: stamped a couple of ticks ahead so the others can have it before it is needed
 function rbLocal(R,a){const t=Math.max(R.N+R.delay,R.localUp+1),ev={t:a.t,s:a.s|0,a:rbR3(a.a),p:rbR3(a.p),on:a.on?1:0};rbSlot(R,t)[R.side].push(ev);R.pend.push(t);R.pendEv=1}
 function rbTick(R){const G=R.g,n=R.N,slot=R.inp.get(n);R.states[n%RB_CAP]={t:n,s:rbClone(G)};RS=G.rs;
-if(slot)for(const i of[0,1])for(const a of slot[i])rbApply(G,i,a);
-if(n>=R.intro){step(G,1/120);step(G,1/120)}
+if(slot)for(let i=0;i<R.n;i++)for(const a of slot[i])rbApply(G,i,a);
+if(n>=R.intro)for(let r=0;r<2;r++){for(const c of R.cpu)ai(G,c,1/120);step(G,1/120)}
 G.rs=RS;const ev=G.ev.splice(0);if(n>R.shown){R.shown=n;for(const e of ev)R.out.push(e)}R.N=n+1}
 function rbSet(G,s){for(const k of Object.keys(G))if(!(k in s))delete G[k];for(const k in s)G[k]=s[k];G.ev=[]}
 // go back to the state before tick t and play forward again to where we were
@@ -1160,40 +1167,41 @@ function rbHash(G){let h=2166136261;const mix=v=>{h=Math.imul(h^(Math.round(v*10
 for(const m of G.b){mix(m.x);mix(m.y);mix(m.vx);mix(m.vy);mix(m.a);mix(m.hp);mix(m.ch);mix(m.cd[0]);mix(m.cd[1]);mix(m.cd[2]);mix(m.stun);mix(m.burn)}
 mix(G.pr.length);mix(G.zn.length);mix(G.t);return h>>>0}
 const rbValid=a=>Array.isArray(a)&&['c','d','f','h'].includes(a[0])&&(a[0]!='c'||[0,1,2].includes(a[1]))&&(a[2]==null||isFinite(a[2]))&&(a[3]==null||isFinite(a[3]));
-function rbMsg(R){const e=[],seen=new Set();for(const t of R.pend){if(t<=R.acked||seen.has(t))continue;seen.add(t);e.push([t,R.inp.get(t)[R.side].map(x=>[x.t,x.s,x.a,x.p,x.on])])}
-const m={u:R.localUp,a:R.remoteUp,e,d:R.delay,h:[...R.hashes].slice(-4)};
+function rbMsg(R){const e=[],seen=new Set(),ak=rbAcked(R);for(const t of R.pend){if(t<=ak||seen.has(t))continue;seen.add(t);e.push([t,R.inp.get(t)[R.side].map(x=>[x.t,x.s,x.a,x.p,x.on])])}
+const m={u:R.localUp,ru:R.remoteUp.map((v,i)=>i==R.side?R.localUp:v),e,d:R.delay,h:[...R.hashes].slice(-4)};
 if(R.want!=null)m.q=R.want;
 if(R.xfer){const x=R.xfer;m.x=[x.c,x.i,x.chunks.length,x.chunks[x.i]]}
 if(R.got)m.y=[R.got.c,R.got.n];
 return m}
-function rbRecv(R,m){if(!m||typeof m!='object')return;const rs=1-R.side;let back=null;
+// a message from the player on side s
+function rbRecv(R,m,s){if(!m||typeof m!='object'||!Number.isInteger(s)||s<0||s>=R.n||s==R.side||R.cpu.includes(s))return;let back=null;
 if(Array.isArray(m.e))for(const g of m.e){if(!Array.isArray(g)||!Number.isInteger(g[0])||g[0]<0||!Array.isArray(g[1])||g[1].length>8)continue;const t=g[0];
 const list=g[1].filter(rbValid).map(x=>({t:x[0],s:x[1]|0,a:x[2]??null,p:x[3]??null,on:x[4]?1:0})),slot=rbSlot(R,t);
-if(JSON.stringify(slot[rs])!=JSON.stringify(list)){slot[rs]=list;if(t<R.N)back=back==null?t:Math.min(back,t)}}
-if(Number.isInteger(m.u)&&m.u>R.remoteUp&&m.u<R.N+400)R.remoteUp=m.u;
-if(Number.isInteger(m.a)&&m.a>R.acked){R.acked=m.a;R.pend=R.pend.filter(t=>t>R.acked)}
-if(Number.isInteger(m.d))R.dr=clamp(m.d,0,6);
-if(Array.isArray(m.h))for(const x of m.h)if(Array.isArray(x)&&Number.isInteger(x[0])&&Number.isInteger(x[1]))R.rh.set(x[0],x[1]);
-// the joining side asks for a full copy of the fight when the two have drifted apart (host answers)
-if(R.side==0&&Number.isInteger(m.q)&&!R.xfer&&R.now-R.lastRs>3000){const st=R.states[m.q%RB_CAP];if(st&&st.t===m.q){const str=JSON.stringify(st.s),chunks=[];for(let i=0;i<str.length;i+=RB_CHUNK)chunks.push(str.slice(i,i+RB_CHUNK));R.xfer={c:m.q,i:0,chunks};R.lastRs=R.now}}
-if(R.side==0&&R.xfer&&Array.isArray(m.y)&&m.y[0]===R.xfer.c&&m.y[1]>R.xfer.i-1){R.xfer.i=m.y[1];if(R.xfer.i>=R.xfer.chunks.length)R.xfer=null}
-if(R.side==1&&Array.isArray(m.x)&&Number.isInteger(m.x[0])&&Number.isInteger(m.x[1])&&Number.isInteger(m.x[2])&&typeof m.x[3]=='string'&&R.want===m.x[0]){const[c,i,n,d]=m.x;
-if(!R.got||R.got.c!==c)R.got={c,n:0,parts:[]};if(i===R.got.n&&n<=40){R.got.parts.push(d);R.got.n++;if(R.got.n>=n){let s=null;try{s=JSON.parse(R.got.parts.join(''))}catch{}
-if(s&&Array.isArray(s.b)&&R.N>c){R.states[c%RB_CAP]={t:c,s};R.resyncs++;R.lastRs=R.now;R.hashes.clear();R.rh.clear();R.got.done=1;R.want=null;rbRewind(R,c)}else R.want=null}}}
-if(R.got&&R.got.done&&!m.x)R.got=null;
+if(JSON.stringify(slot[s])!=JSON.stringify(list)){slot[s]=list;if(t<R.N)back=back==null?t:Math.min(back,t)}}
+if(Number.isInteger(m.u)&&m.u>R.remoteUp[s]&&m.u<R.N+400)R.remoteUp[s]=m.u;
+if(Array.isArray(m.ru)&&m.ru.length==R.n&&m.ru.every(Number.isInteger))R.peerRu[s]=m.ru;
+if(Number.isInteger(m.d)){R.drs[s]=clamp(m.d,0,6);R.dr=Math.max(...rbOthers(R).map(i=>R.drs[i]))}
+if(s==0&&Array.isArray(m.h))for(const x of m.h)if(Array.isArray(x)&&Number.isInteger(x[0])&&Number.isInteger(x[1]))R.rh.set(x[0],x[1]);
+// a joining side asks the host (side 0) for a full copy of the fight when the two have drifted apart
+if(R.side==0&&Number.isInteger(m.q)&&!R.xfer&&R.now-R.lastRs>3000){const st=R.states[m.q%RB_CAP];if(st&&st.t===m.q){const str=JSON.stringify(st.s),chunks=[];for(let i=0;i<str.length;i+=RB_CHUNK)chunks.push(str.slice(i,i+RB_CHUNK));R.xfer={c:m.q,i:0,chunks,to:s};R.lastRs=R.now}}
+if(R.side==0&&R.xfer&&R.xfer.to==s&&Array.isArray(m.y)&&m.y[0]===R.xfer.c&&m.y[1]>R.xfer.i-1){R.xfer.i=m.y[1];if(R.xfer.i>=R.xfer.chunks.length)R.xfer=null}
+if(R.side!=0&&s==0&&Array.isArray(m.x)&&Number.isInteger(m.x[0])&&Number.isInteger(m.x[1])&&Number.isInteger(m.x[2])&&typeof m.x[3]=='string'&&R.want===m.x[0]){const[c,i,n,d]=m.x;
+if(!R.got||R.got.c!==c)R.got={c,n:0,parts:[]};if(i===R.got.n&&n<=40){R.got.parts.push(d);R.got.n++;if(R.got.n>=n){let st=null;try{st=JSON.parse(R.got.parts.join(''))}catch{}
+if(st&&Array.isArray(st.b)&&R.N>c){R.states[c%RB_CAP]={t:c,s:st};R.resyncs++;R.lastRs=R.now;R.hashes.clear();R.rh.clear();R.got.done=1;R.want=null;rbRewind(R,c)}else R.want=null}}}
+if(R.got&&R.got.done&&!(s==0&&m.x))R.got=null;
 if(back!=null)rbRewind(R,back);
 rbCheck(R)}
-function rbCheck(R){if(R.side!=1||R.want!=null||R.now-R.lastRs<3000)return;for(const[c,h]of R.rh){const mine=R.hashes.get(c);if(mine!==undefined&&mine!==h){R.want=c;R.got=null;return}}}
+function rbCheck(R){if(R.side==0||R.want!=null||R.now-R.lastRs<3000)return;for(const[c,h]of R.rh){const mine=R.hashes.get(c);if(mine!==undefined&&mine!==h){R.want=c;R.got=null;return}}}
 // advance the fight by the time that has passed
 function rbFrame(R,dt){R.now+=dt*1000;R.acc=Math.min(R.acc+dt,.25);let n=0;
-while(R.acc>=RB_DT&&n++<4){R.acc-=RB_DT;const lead=R.N-(R.remoteUp+1);
+while(R.acc>=RB_DT&&n++<4){R.acc-=RB_DT;const lead=R.N-(rbMinUp(R)+1);
 if(lead>=RB_MAXLEAD){R.stalls++;R.acc=0;break}
 const tgt=Math.max(0,R.lat-R.dr);
 if(lead>tgt+4&&lead>=2)continue;
 rbTick(R);if(lead<tgt-4)rbTick(R)}
 R.localUp=Math.max(R.localUp,R.N+R.delay-1);
-// fingerprints of ticks both sides have everything for
-const conf=Math.min(R.N,R.remoteUp+1);for(let c=R.hashTo;c<=conf;c+=RB_HASH){const st=R.states[c%RB_CAP];if(st&&st.t===c){R.hashes.set(c,rbHash(st.s));R.hashTo=c+RB_HASH}else if(c<R.N-RB_CAP+2)R.hashTo=c+RB_HASH;else break}
+// fingerprints of ticks everyone has everything for
+const conf=Math.min(R.N,rbMinUp(R)+1);for(let c=R.hashTo;c<=conf;c+=RB_HASH){const st=R.states[c%RB_CAP];if(st&&st.t===c){R.hashes.set(c,rbHash(st.s));R.hashTo=c+RB_HASH}else if(c<R.N-RB_CAP+2)R.hashTo=c+RB_HASH;else break}
 for(const c of R.hashes.keys())if(c<R.N-300)R.hashes.delete(c);for(const c of R.rh.keys())if(c<R.N-300)R.rh.delete(c);
 for(const t of R.inp.keys())if(t<R.N-RB_KEEP)R.inp.delete(t);
 rbCheck(R)}
@@ -1995,7 +2003,7 @@ if(LBL[m.k]&&sk)set(b.querySelector('b'),LBL[m.k](m,+s));
 if(total<=1){b.style.setProperty('--p',0);set(b.querySelector('em'),'')}}}
 let acc=0;
 // online fights run on rollback netcode (rb.src.js): this advances them and shows what happened
-function rbStep(dt){const n=NET,R=n.rb;const p=n.nr.ping&&n.nr.ping();if(p!=null&&isFinite(p))R.lat=clamp(Math.round(p/2/16.7),1,12);
+function rbStep(dt){const n=NET,R=n.rb;const p=n.nr.ping&&n.nr.ping();if(p!=null&&isFinite(p))R.lat=clamp(Math.round(p/(n.nb&&n.lan&&n.role=='guest'?1:2)/16.7),1,12);
 rbFrame(R,dt);g=R.g;intro=Math.max(0,(R.intro-R.N)/60);
 if(intro>0){const c=Math.ceil(intro/.5);if(c<lastCount){lastCount=c;play(c>1?'count':'fight')}}
 for(const i of ALLI()){const c=R.corr[i];if(c[0]||c[1]){vp.o[i][0]+=c[0];vp.o[i][1]+=c[1];c[0]=c[1]=0}}
@@ -2058,7 +2066,7 @@ open()})}};
 // ---------------- app build: Online Play. The server carries the lobby; a direct link is tried alongside and used whenever it is healthy ----------------
 window.__online=role=>({async join(name){const base=await window.__room.join(name),all={};let direct=null,left=false;
 const live=()=>!!direct&&direct.age()<600;
-window.__lan(role,true).join('on-'+name.slice(3)).then(d=>{if(left)return d.leave();direct=d;d.presence(all)}).catch(()=>{});// no direct route: stay on the server
+if(!name.startsWith('bq-'))window.__lan(role,true).join('on-'+name.slice(3)).then(d=>{if(left)return d.leave();direct=d;d.presence(all)}).catch(()=>{});// no direct route: stay on the server
 return{fast:live,ping:()=>live()?direct.ping():base.ping(),
 presence(patch){Object.assign(all,patch);if(direct)direct.presence(patch);
 // while the direct link works the server only gets its once-a-second copy
@@ -2068,40 +2076,50 @@ return list.map(p=>!p.sameTab&&p.presence.r===d.presence.r?{peer:p.peer,sameTab:
 onPeers:(f,err)=>base.onPeers(f,err),
 leave(){left=true;if(direct)direct.leave();return base.leave()}}}});
 
-// ---------------- app build: LAN play. The lobby code only introduces the two devices; the fight then runs over a direct link ----------------
+// ---------------- app build: LAN play. The lobby code only introduces the devices; the fight then runs over direct links ----------------
+// One host links to up to three guests. A guest only talks to the host, which also passes each guest's state on to the others.
 let LAN=false;
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
 window.__lan=(role,silent)=>({join(name){return new Promise(async(resolve,reject)=>{
-const code=name.slice(3).toUpperCase(),mine={};let sig,pc,dc,other=null,otherAt=0,rtt=null,left=false,done=false,poll,beat,onError=null,tryAt=0,target=null,failed=null,sawHost=false,busy=false;const started=Date.now();
+const code=name.slice(3).toUpperCase(),mine={},MAXG=role=='host'?3:1;let sig,left=false,done=false,poll,beat,onError=null,myId=null,hostId=null,sawHost=false,started=Date.now(),busy=false,beatN=0;
+const links=new Map(),offers={},failed=new Map(); // host: guest id -> link; guest: host id -> link
+const mk=id=>({id,pc:null,dc:null,other:null,otherAt:0,rtt:null,inQ:0,outQ:0,sentAt:0,tryAt:Date.now()});
+const raw=(l,o)=>{if(l.dc&&l.dc.readyState=='open'&&l.dc.bufferedAmount<16000){l.sentAt=Date.now();l.dc.send(JSON.stringify(o))}};
 // Messages are never re-sent or queued behind a lost one: each carries the full current state, so only the newest matters
-let outQ=0,inQ=0,sentAt=0;
-const raw=o=>{if(dc&&dc.readyState=='open'&&dc.bufferedAmount<16000){sentAt=Date.now();dc.send(JSON.stringify(o))}};
-const state=()=>raw(Object.assign({_q:++outQ},mine));
+const stateFor=l=>{const o=Object.assign({_q:++l.outQ},mine);if(role=='host'){o._you=l.id;const fw={};for(const[id,k]of links){if(k===l||!k.other||Date.now()-k.otherAt>4500)continue;const p=Object.assign({},k.other);delete p._q;delete p._fw;delete p._you;fw[id]=p}o._fw=fw}return o};
+const send=l=>raw(l,stateFor(l));
+const sendAll=()=>{for(const l of links.values())send(l)};
 const stopSignal=()=>{clearInterval(poll);if(sig){sig.leave();sig=null}};
-const drop=()=>{const c=pc;pc=dc=null;target=null;tryAt=0;if(c)c.close()};
-const shut=()=>{left=true;clearInterval(beat);stopSignal();const c=pc;pc=dc=null;if(c)setTimeout(()=>c.close(),150)};
+const dropLink=l=>{const c=l.pc;l.pc=l.dc=null;if(c)try{c.close()}catch{}};
+const shut=()=>{left=true;clearInterval(beat);stopSignal();for(const l of links.values()){const c=l.pc;l.pc=l.dc=null;if(c)setTimeout(()=>c.close(),150)}};
 const fail=msg=>{if(left)return;shut();reject(new Error(msg))};
-// wait briefly so the description carries the network addresses
 const gathered=c=>new Promise(r=>{if(c.iceGatheringState=='complete')return r();const t=setTimeout(r,2000);c.addEventListener('icegatheringstatechange',()=>{if(c.iceGatheringState=='complete'){clearTimeout(t);r()}})});
-function wire(ch){dc=ch;ch.onopen=()=>{if(left)return;otherAt=Date.now();stopSignal();inQ=0;state();if(!done){done=true;resolve(api)}};
-ch.onclose=()=>{if(dc===ch)other=null};
-ch.onmessage=e=>{if(left||typeof e.data!='string'||e.data.length>9000)return;let o;try{o=JSON.parse(e.data)}catch{return}if(!o||typeof o!='object')return;otherAt=Date.now();
-if(o._bye){other=null;return}if(o._ping!==undefined){raw({_pong:o._ping});return}if(o._pong!==undefined){const v=performance.now()-o._pong;if(isFinite(v))rtt=rtt==null?v:rtt*.6+v*.4;return}if(o._q>inQ){inQ=o._q;other=o}}}
-async function step(){if(left||!sig||busy)return;busy=true;try{const peers=sig.peers(),me=peers.find(p=>p.sameTab).peer;
-if(role=='host'){if(!pc){const g=peers.find(p=>!p.sameTab&&p.presence.lan=='g'&&p.peer!==failed);if(g){target=g.peer;tryAt=Date.now();const c=pc=new RTCPeerConnection(ICE);wire(c.createDataChannel('bb',{ordered:false,maxRetransmits:0}));await c.setLocalDescription(await c.createOffer());await gathered(c);if(pc===c&&sig)sig.presence({offer:c.localDescription.sdp,to:target})}}
-else{const g=peers.find(p=>p.peer==target);if(g&&g.presence.to==me&&typeof g.presence.answer=='string'&&!pc.remoteDescription&&pc.localDescription)await pc.setRemoteDescription({type:'answer',sdp:g.presence.answer});
-if(dc&&dc.readyState!='open'&&Date.now()-tryAt>15000){failed=target;drop();sig.presence({offer:null,to:null});const el=$('lmsg');if(el&&!silent)el.textContent='Someone tried to join, but the direct link failed. Still waiting…'}}}
-else{const h=peers.find(p=>!p.sameTab&&p.presence.lan=='h');if(h){sawHost=true;if(!pc&&h.presence.to==me&&typeof h.presence.offer=='string'){const c=pc=new RTCPeerConnection(ICE);c.ondatachannel=e=>wire(e.channel);await c.setRemoteDescription({type:'offer',sdp:h.presence.offer});await c.setLocalDescription(await c.createAnswer());await gathered(c);if(pc===c&&sig)sig.presence({answer:c.localDescription.sdp,to:h.peer})}}
-if(!sawHost&&Date.now()-started>9000)fail('No LAN lobby found with code '+code+'.');else if(Date.now()-started>20000)fail('Found the lobby, but could not connect directly. Put both devices on the same Wi-Fi or hotspot, or use Online Play.')}}
-catch(e){console.warn(e);if(role=='guest')fail('Could not set up the direct link on this device. Use Online Play instead.');else{failed=target;drop()}}finally{busy=false}}
-const api={direct:true,ping:()=>rtt,age:()=>other?Date.now()-otherAt:1e9,
-presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}state();
+function wire(l,ch){l.dc=ch;ch.onopen=()=>{if(left)return;l.otherAt=Date.now();l.inQ=0;send(l);if(role=='guest'){stopSignal();if(!done){done=true;resolve(api)}}};
+ch.onclose=()=>{if(l.dc===ch)l.other=null};
+ch.onmessage=e=>{if(left||typeof e.data!='string'||e.data.length>24000)return;let o;try{o=JSON.parse(e.data)}catch{return}if(!o||typeof o!='object')return;l.otherAt=Date.now();
+if(o._bye){l.other=null;return}if(o._ping!==undefined){raw(l,{_pong:o._ping});return}if(o._pong!==undefined){const v=performance.now()-o._pong;if(isFinite(v))l.rtt=l.rtt==null?v:l.rtt*.6+v*.4;return}if(o._q>l.inQ){l.inQ=o._q;l.other=o;if(role=='guest'&&typeof o._you=='string')myId=o._you}}}
+async function step(){if(left||!sig||busy)return;busy=true;try{const peers=sig.peers(),me=peers.find(p=>p.sameTab).peer;myId=myId||me;
+if(role=='host'){for(const p of peers){if(p.sameTab||p.presence.lan!='g')continue;const f=failed.get(p.peer);if(f&&Date.now()-f<20000)continue;
+let l=links.get(p.peer);if(!l){if(links.size>=MAXG)continue;l=mk(p.peer);links.set(p.peer,l);const c=l.pc=new RTCPeerConnection(ICE);wire(l,c.createDataChannel('bb',{ordered:false,maxRetransmits:0}));await c.setLocalDescription(await c.createOffer());await gathered(c);if(l.pc===c&&sig){offers[p.peer]=c.localDescription.sdp;sig.presence({offers:Object.assign({},offers)})}continue}
+if(l.pc&&!l.pc.remoteDescription&&l.pc.localDescription&&p.presence.to==me&&typeof p.presence.answer=='string')await l.pc.setRemoteDescription({type:'answer',sdp:p.presence.answer});
+if(l.dc&&l.dc.readyState!='open'&&Date.now()-l.tryAt>15000){failed.set(p.peer,Date.now());dropLink(l);links.delete(p.peer);delete offers[p.peer];sig.presence({offers:Object.assign({},offers)});const el=$('lmsg');if(el&&!silent)el.textContent='Someone tried to join, but the direct link failed. Still waiting…'}}
+for(const[id,l]of links)if(!peers.some(p=>p.peer==id)&&(!l.dc||l.dc.readyState!='open')){dropLink(l);links.delete(id);delete offers[id]}}
+else{const h=peers.find(p=>!p.sameTab&&p.presence.lan=='h');if(h){sawHost=true;hostId=h.peer;const off=h.presence.offers&&h.presence.offers[me];let l=links.get(h.peer);
+if(!l&&typeof off=='string'){l=mk(h.peer);links.set(h.peer,l);const c=l.pc=new RTCPeerConnection(ICE);c.ondatachannel=e=>wire(l,e.channel);await c.setRemoteDescription({type:'offer',sdp:off});await c.setLocalDescription(await c.createAnswer());await gathered(c);if(l.pc===c&&sig)sig.presence({answer:c.localDescription.sdp,to:h.peer})}}
+if(!sawHost&&Date.now()-started>9000)fail('No LAN lobby found with code '+code+'.');else if(Date.now()-started>20000)fail('Found the lobby, but could not connect directly. Put the devices on the same Wi-Fi or hotspot, or use Online Play.')}}
+catch(e){console.warn(e);if(role=='guest')fail('Could not set up the direct link on this device. Use Online Play instead.')}finally{busy=false}}
+const live=()=>[...links.values()].filter(l=>l.other&&Date.now()-l.otherAt<4500);
+const strip=o=>{const p=Object.assign({},o);delete p._q;delete p._fw;delete p._you;return p};
+const api={direct:true,ping:()=>{const r=[...links.values()].map(l=>l.rtt).filter(v=>v!=null);return r.length?Math.max(...r):null},age:()=>{const a=[...links.values()].filter(l=>l.other).map(l=>Date.now()-l.otherAt);return a.length?Math.min(...a):1e9},
+presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}sendAll();
 // a skill press must not depend on a single packet
-if(patch.inp)for(const t of[15,40,90])setTimeout(()=>{if(!left)state()},t);return Promise.resolve()},
-peers:()=>{const list=[{peer:role,sameTab:true,presence:mine}];if(other&&Date.now()-otherAt<4500)list.push({peer:role=='host'?'guest':'host',sameTab:false,presence:other});return list},
+if(patch.inp)for(const t of[15,40,90])setTimeout(()=>{if(!left)sendAll()},t);return Promise.resolve()},
+peers:()=>{const list=[{peer:myId||role,sameTab:true,presence:mine}];
+if(role=='host'){for(const l of live())list.push({peer:l.id,sameTab:false,presence:strip(l.other)})}
+else{const l=live()[0];if(l){list.push({peer:l.id,sameTab:false,presence:strip(l.other)});const fw=l.other._fw;if(fw)for(const id in fw)if(id!=myId)list.push({peer:id,sameTab:false,presence:fw[id]})}}return list},
 onPeers(_,err){onError=err;return()=>{}},
-leave(){if(!left){for(let j=0;j<3;j++)raw({_bye:1});shut()}return Promise.resolve()}};
-let n=0;beat=setInterval(()=>{if(dc&&dc.readyState=='open'){if(Date.now()-sentAt>90)state();if(n++%10==0)raw({_ping:performance.now()})}},100);
+leave(){if(!left){for(let j=0;j<3;j++)for(const l of links.values())raw(l,{_bye:1});shut()}return Promise.resolve()}};
+beat=setInterval(()=>{for(const l of links.values())if(l.dc&&l.dc.readyState=='open'){if(Date.now()-l.sentAt>90)send(l);if(beatN%10==0)raw(l,{_ping:performance.now()})}beatN++},100);
 try{if(!window.RTCPeerConnection)return fail('This device does not support LAN play. Use Online Play.');
 sig=await window.__room.join('lan-'+name);if(left)return sig.leave();sig.onPeers(null,()=>{if(!done)fail('Lost the connection while setting up. Try again.')});sig.presence({lan:role=='host'?'h':'g'});poll=setInterval(step,150);
 if(role=='host'){done=true;resolve(api)}}catch{fail('LAN play needs internet for a moment to find the other device. Check your connection.')}})}});
@@ -2119,7 +2137,7 @@ send(role=='host'?{r:'h',st:'wait',g:null,sel:0,m:0,picks:null,s:null,again:0}:{
 nr.onPeers(()=>{},()=>{if(NET===n)netFail('The connection to the lobby ended.')});return n}
 function send(o){if(NET)NET.nr.presence(o).catch(()=>{})}
 function leaveLobby(){lobbyGen++;if(!NET)return;const n=NET;NET=null;try{n.nr.leave().catch(()=>{})}catch{}}
-function netFail(msg){leaveLobby();running=false;showOnline(msg)}
+function netFail(msg){const nb=NET&&NET.nb;leaveLobby();running=false;if(nb){brawlOpen();$('bmsg').textContent=msg}else showOnline(msg)}
 // snapshot of a fight, small enough for one presence message
 const FIELDS='x y vx vy a dir hp ch aw lock r burn chill stat psn soak tail beat spl armor frz stun root flash sq inv veil shield spinT cyc giant over pact leap lx ly teth gcd dcd fcd debt overdue poor rich owe oweT mem walk sil acid skulls streak emp qMul qDiv check hold ha link seen launch chord shape mode charging pactC tens loan loanT bloomT surge slowT slowF cash rec cq'.split(' ');
 const SIGNED=new Set('x y vx vy a dir lx ly ha launch'.split(' '));
@@ -2157,10 +2175,10 @@ n.rb=rbNew({side,seed,picks:[g.b[0].k,g.b[1].k],launch:l,delay,lat,intro:120});i
 phase='idle';waiting=false;setting.clear();running=true;intro=2;lastCount=9;g=n.rb.g}
 function netInput(a){NET.inp.push(Object.assign({n:++NET.seq},slim(a)));NET.inp=NET.inp.slice(-6);send({inp:NET.inp})}
 function netLaunchAngle(a){if(NET.role=='guest')send({ang:rd(a)})}
-function netReady(){if(NET.role=='guest')send({ang:rd(g.b[1].launch),ready:NET.m});else NET.hostReady=true}
-function netPick(k){if(NET.role=='host'){NET.picks[0]=k}else send({pick:k,sel:NET.sel})}
+function netReady(){if(NET.nb)return nbReady();if(NET.role=='guest')send({ang:rd(g.b[1].launch),ready:NET.m});else NET.hostReady=true}
+function netPick(k){if(NET.nb)return nbPick(k);if(NET.role=='host'){NET.picks[0]=k}else send({pick:k,sel:NET.sel})}
 function netAgain(){if(NET.role=='host'){NET.hostAgain=true}else send({again:NET.m})}
-function netChange(){if(NET.role=='host')hostSelect();else send({change:NET.m})}
+function netChange(){if(NET.nb&&NET.role=='host')nbBegin();else if(NET.role=='host')hostSelect();else send({change:NET.m})}
 function hostSelect(){NET.sel++;NET.st='select';NET.picks=[null,null];running=false;send({st:'select',sel:NET.sel,s:null,picks:null});openSelect('online')}
 function hostMatch(){const n=NET;n.m++;n.st='match';n.hostReady=false;n.hostAgain=false;n.evs=[];n.rb=null;n.lastRb=null;send({st:'match',m:n.m,picks:n.picks,s:null,go:null,rb:null});startMatch({picks:n.picks.slice(),control:['you','net'],me:0})}
 // called after the host has simulated the frame, so the newest state goes out
@@ -2168,7 +2186,7 @@ function netSend(){const n=NET;if(!n||n.rb||n.role!='host'||n.st!='match'||!n.pe
 function netTick(){const n=NET;if(!n)return;const now=performance.now(),peers=n.nr.peers(),mine=peers.find(p=>p.sameTab);
 const other=peers.find(p=>!p.sameTab&&p.presence.r==(n.role=='host'?'g':'h')&&(!n.peer||p.peer==n.peer));
 if(!other){if(n.peer){if(!n.lost)n.lost=now;else if(now-n.lost>5000)netFail('Your opponent left the lobby.')}else if(n.role=='guest'&&now-n.since>9000)netFail('No lobby found with code '+n.code+'.');return}n.lost=0;const o=other.presence;
-if(n.rb&&o.rb&&o.rb!==n.lastRb&&o.rb.m===n.m){n.lastRb=o.rb;rbRecv(n.rb,o.rb)}
+if(n.rb&&o.rb&&o.rb!==n.lastRb&&o.rb.m===n.m){n.lastRb=o.rb;rbRecv(n.rb,o.rb,1-n.rb.side)}
 if(n.role=='host'){if(!n.peer){n.peer=other.peer;send({g:other.peer});hostSelect();return}
 if(n.st=='select'){const guest=o.sel===n.sel?o.pick:null;if(Number.isInteger(guest)&&T[guest])n.picks[1]=guest;if(n.picks[0]!=null&&n.picks[1]!=null)hostMatch();return}
 if(o.m!==undefined&&o.change===n.m){hostSelect();return}if(g.over&&n.hostAgain&&o.again===n.m){hostMatch();return}
@@ -2181,7 +2199,48 @@ if(o.go&&o.go.m===n.m&&!n.rb&&phase=='aim'&&Array.isArray(o.go.l)&&o.go.l.every(
 if(o.s&&o.sq>n.sq&&!n.rb){n.sq=o.sq;try{applySnapshot(o.s)}catch(e){console.error(e)}}}}}
 
 // ---------------- menus ----------------
-const SCREENS=['home','modes','online','lobby','select','library','detail','match','brawl'];const ALLI=()=>g?g.b.map((_,i)=>i):[0,1];
+const SCREENS=['home','modes','online','lobby','select','library','detail','match','brawl'];// ---- Brawl over the network (2-4 devices): Online through the relay, or LAN through the host. Empty slots are filled by the computer.
+async function nbOpen(role,code,lan){leaveLobby();const gen=++lobbyGen;LAN=lan;const room=lan?window.__lan(role):(await roomReady,window.__online(role));if(!room||navigator.onLine===false)throw new Error('This needs an internet connection.');
+let nr;try{nr=await room.join('bq-'+code.toLowerCase())}catch(e){if(gen!==lobbyGen)throw new Error('');throw new Error(lan?e.message:'Could not reach the online server. Check your internet and try again.')}
+if(gen!==lobbyGen){nr.leave();throw new Error('')}
+const n=NET={lan,role,code,nr,nb:1,cfg:{n:bs.n,f:bs.f},sl:[],cpu:[],st:role=='host'?'wait':'joining',sel:0,m:0,picks:[],hostReady:false,hostAgain:false,rb:null,rsend:0,sq:0,seen:0,sent:0,lastRb:{},lost:{},since:performance.now(),evs:[]};
+send(role=='host'?{r:'h',nb:1,n:bs.n,f:bs.f,sl:[],hn:1,st:'wait',sel:0,m:0,picks:null,go:null}:{r:'g',nb:1,pick:null,sel:-1,m:0,ang:null,ready:0,again:0,change:0,rb:null});
+nr.onPeers(()=>{},()=>{if(NET===n)netFail('The connection to the lobby ended.')});return n}
+async function nbHost(lan){const msg=$('bmsg');msg.textContent='Opening a lobby…';try{const code=Array.from({length:5},()=>CODECHARS[Math.random()*CODECHARS.length|0]).join('');await nbOpen('host',code,lan);$('code').textContent=code;$('copy').hidden=false;show('lobby');nbLobbyText()}catch(e){msg.textContent=e.message||''}}
+async function nbJoin(lan){const msg=$('bmsg'),code=$('bcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!=5){msg.textContent='Enter the 5-character lobby code.';return}msg.textContent='Joining '+code+'…';try{await nbOpen('guest',code,lan);$('code').textContent=code;$('copy').hidden=true;show('lobby');nbLobbyText()}catch(e){msg.textContent=e.message||''}}
+function nbLobbyText(){const n=NET;if(!n||!n.nb||screen!='lobby')return;const h=n.sl.length||1,c=n.cfg.n,b=$('nbstart');
+if(n.role=='host'){$('lmsg').textContent=h<2?'Waiting for players to join… (1/'+c+')':h+'/'+c+' players joined.'+(h<c?' Empty slots are played by the computer.':'');b.hidden=h<2;b.textContent=h>=c?'Start':'Start now ('+h+' players + '+(c-h)+' computer)'}
+else{$('lmsg').textContent=n.sl.length?'You are player '+(Math.max(0,n.sl.indexOf(n.me))+1)+'. Waiting for the host to start…':'Joining…';b.hidden=true}}
+const nbRange=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,i)=>a+i);
+const nbCtrl=(n,hn,me)=>Array.from({length:n},(_,i)=>i==me?'you':i<hn?'net':'cpu');
+function nbBegin(){const n=NET;if(n.st=='wait'){n.hn=n.sl.length;n.cpu=nbRange(n.hn,n.cfg.n)}n.sel++;n.st='select';n.picks=Array(n.cfg.n).fill(null);running=false;send({st:'select',sel:n.sel,sl:n.sl,hn:n.hn,n:n.cfg.n,f:n.cfg.f,picks:null,go:null,s:null});openSelect('online')}
+function nbMatch(){const n=NET;n.m++;n.st='match';n.hostReady=false;n.hostAgain=false;n.rb=null;n.lastRb={};const fin=n.picks.map(k=>k==null?rollK():k),teams=n.cfg.f=='team'&&n.cfg.n==4?[0,0,1,1]:undefined;n.fin=fin;
+send({st:'match',m:n.m,picks:fin,teams:teams||null,go:null,rb:null,ang:null,ready:0});startMatch({picks:fin,teams,control:nbCtrl(n.cfg.n,n.hn,0),me:0})}
+function nbGo(l,go){const n=NET,me=n.slot,seed=go?go.seed>>>0:(Math.random()*4294967296)>>>0,p=n.nr.ping&&n.nr.ping(),lat=p!=null&&isFinite(p)?clamp(Math.round(p/(n.lan&&n.role=='guest'?1:2)/16.7),1,12):n.lan?2:3,delay=clamp(Math.round(lat*.5),1,3);
+l=l.map(v=>Math.round(v*1000)/1000);n.rb=rbNew({side:me,seed,picks:g.b.map(m=>m.k),teams:matchInfo.teams,launch:l,delay,lat,intro:120,cpu:n.cpu});if(me==0)send({go:{m:n.m,seed,l}});
+phase='idle';waiting=false;setting.clear();running=true;intro=2;lastCount=9;g=n.rb.g}
+function nbReady(){const n=NET;if(n.role=='guest')send({ang:rd(g.b[n.slot].launch),ready:n.m});else n.hostReady=true}
+function nbPick(k){const n=NET;if(n.role=='host')n.picks[0]=k;else send({pick:k,sel:n.sel})}
+function nbTick(){const n=NET,now=performance.now(),peers=n.nr.peers(),mine=peers.find(p=>p.sameTab),others=peers.filter(p=>!p.sameTab&&p.presence.nb);n.me=mine.peer;
+const byId=id=>others.find(p=>p.peer==id);
+if(n.role=='host'){n.slot=0;const guests=others.filter(p=>p.presence.r=='g');
+if(n.st=='wait'){n.sl=[mine.peer,...n.sl.slice(1).filter(id=>byId(id))];for(const p of guests)if(n.sl.length<n.cfg.n&&!n.sl.includes(p.peer))n.sl.push(p.peer);
+if(n.sl.length!=n.lastSl){n.lastSl=n.sl.length;send({sl:n.sl,hn:n.sl.length});nbLobbyText()}if(n.sl.length>=n.cfg.n&&screen=='lobby')nbBegin();return}
+for(const id of n.sl.slice(1)){if(byId(id))delete n.lost[id];else{n.lost[id]=n.lost[id]||now;if(now-n.lost[id]>5000){netFail('A player left the lobby.');return}}}
+if(n.st=='select'){for(let s=1;s<n.hn;s++){const o=byId(n.sl[s]);if(o&&o.presence.sel===n.sel&&Number.isInteger(o.presence.pick)&&T[o.presence.pick])n.picks[s]=o.presence.pick}
+for(const c of n.cpu)n.picks[c]=rollK();if(n.picks.every(k=>k!=null))nbMatch();return}
+const gs=nbRange(1,n.hn).map(s=>byId(n.sl[s])).filter(Boolean);
+if(gs.some(p=>p.presence.change===n.m)){nbBegin();return}
+if(g.over&&n.hostAgain&&gs.length==n.hn-1&&gs.every(p=>p.presence.again===n.m)){nbMatch();return}
+if(phase=='aim'){const l=g.b.map(m=>m.launch);let ok=n.hostReady;for(let s=1;s<n.hn;s++){const o=byId(n.sl[s]);if(o&&typeof o.presence.ang=='number'&&isFinite(o.presence.ang))l[s]=o.presence.ang;if(!o||o.presence.ready!==n.m)ok=false}if(ok)nbGo(l)}}
+else{const h=others.find(p=>p.presence.r=='h');if(!h){if(n.sl.length||now-n.since>9000)netFail(n.sl.length?'The host left the lobby.':'No lobby found with code '+n.code+'.');return}const o=h.presence;n.sl=Array.isArray(o.sl)?o.sl:[];n.cfg={n:o.n|0||3,f:o.f};n.hn=o.hn|0;n.cpu=nbRange(n.hn,n.cfg.n);n.slot=n.sl.indexOf(mine.peer);
+if(n.slot<0){if(now-n.since>8000)netFail('That lobby is full or already started.');else nbLobbyText();return}
+if(n.st=='joining'){n.st='wait';nbLobbyText()}if(n.st=='wait')nbLobbyText();
+if(o.st=='select'&&o.sel!==n.sel){n.sel=o.sel;n.st='select';running=false;send({pick:null,sel:o.sel});openSelect('online')}
+if(o.st=='match'&&Array.isArray(o.picks)&&o.picks.length==n.cfg.n&&o.picks.every(k=>T[k])){if(o.m!==n.m){n.m=o.m;n.st='match';n.rb=null;n.lastRb={};startMatch({picks:o.picks.slice(),teams:o.teams||undefined,control:nbCtrl(n.cfg.n,n.hn,n.slot),me:n.slot});send({m:o.m,ang:rd(g.b[n.slot].launch),ready:0,rb:null})}
+if(o.go&&o.go.m===n.m&&!n.rb&&phase=='aim'&&Array.isArray(o.go.l)&&o.go.l.length==n.cfg.n&&o.go.l.every(isFinite)&&isFinite(o.go.seed))nbGo(o.go.l,o.go)}}
+if(n.rb){for(const s of n.rb.humans){if(s==n.rb.side)continue;const p=byId(n.sl[s]);if(!p){n.lost[s]=n.lost[s]||now;if(now-n.lost[s]>5000)netFail('A player left the match.');continue}delete n.lost[s];const rb=p.presence.rb;if(rb&&rb!==n.lastRb[s]&&rb.m===n.m){n.lastRb[s]=rb;rbRecv(n.rb,rb,s)}}}}
+const ALLI=()=>g?g.b.map((_,i)=>i):[0,1];
 // ---- Brawl: 3-4 player matches (free-for-all or 2v2), simulation or you vs CPUs
 let bs={n:4,f:'ffa',c:'you',sel:Array(4).fill(T.length)};
 function brawlOpen(){show('brawl');brawlUI()}
@@ -2232,14 +2291,14 @@ const tap=(id,fn)=>$(id).addEventListener('click',()=>{audio();play('click');fn(
 tap('play',()=>show('modes'));tap('lib',()=>{show('library');paintGrid($('lgrid'))});
 tap('vsai',()=>openSelect('ai'));tap('brawlb',brawlOpen);tap('bback',()=>show('modes'));tap('bgo',brawlStart);for(const id of['bn','bf','bc'])for(const b of $(id).children)b.addEventListener('click',()=>{audio();play('click');const v=b.dataset.v;if(id=='bn')bs.n=+v;else if(id=='bf')bs.f=v;else bs.c=v;brawlUI()});tap('sim',()=>openSelect('sim'));tap('lanb',()=>{LAN=true;lobbyText();showOnline()});tap('onl',()=>{LAN=false;lobbyText();showOnline();roomReady.then(r=>{if(!r&&screen=='online')$('omsg').textContent='Online play is not available in this view. Open the published page while signed in.'})});
 tap('mback',goHome);tap('lback',goHome);tap('dback',()=>{show('library');paintGrid($('lgrid'))});tap('dl',()=>detail(libK-1));tap('dr',()=>detail(libK+1));
-tap('oback',()=>{leaveLobby();show('modes')});tap('sback',()=>{if(pickMode=='online'){leaveLobby();showOnline()}else if(picks.length){picks.pop();selectTitle()}else show('modes')});
+tap('oback',()=>{leaveLobby();show('modes')});tap('sback',()=>{if(pickMode=='online'){const nb=NET&&NET.nb;leaveLobby();if(nb)brawlOpen();else showOnline()}else if(picks.length){picks.pop();selectTitle()}else show('modes')});
 tap('zl',()=>zoom(zoomK-1));tap('zr',()=>zoom(zoomK+1));tap('zx',()=>$('zoom').hidden=true);$('lock').onclick=lock;
 tap('make',async()=>{$('make').disabled=true;$('omsg').textContent='Opening a lobby…';try{const code=Array.from({length:5},()=>CODECHARS[Math.random()*CODECHARS.length|0]).join('');await openLobby('host',code);$('code').textContent=code;$('lmsg').textContent='Waiting for someone to join…';show('lobby')}catch(e){if(e.message)showOnline(e.message)}});
 tap('join',()=>{$('joinrow').hidden=false;$('codein').focus()});
 async function join(){const code=$('codein').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!=5){$('omsg').textContent='Enter the 5-character lobby code.';return}$('joingo').disabled=true;$('omsg').textContent='Joining '+code+'…';try{await openLobby('guest',code)}catch(e){if(e.message)showOnline(e.message)}}
 $('joinform').addEventListener('submit',ev=>{ev.preventDefault();audio();join()});
 tap('copy',()=>{const c=$('code').textContent,sel=()=>{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r)};try{navigator.clipboard.writeText(c).then(()=>$('lmsg').textContent='Code copied. Waiting for someone to join…',sel)}catch{sel()}});
-tap('cancel',()=>{leaveLobby();showOnline()});
+tap('cancel',()=>{const nb=NET&&NET.nb;leaveLobby();if(nb)brawlOpen();else showOnline()});tap('nbstart',()=>{if(NET&&NET.nb&&NET.role=='host')nbBegin()});tap('bhostO',()=>nbHost(false));tap('bhostL',()=>nbHost(true));tap('bjoinO',()=>nbJoin(false));tap('bjoinL',()=>nbJoin(true));
 tap('quit',()=>{if(NET){leaveLobby();show('modes')}else show('modes')});
 tap('restart',()=>startMatch(rematch()));
 tap('again',()=>{if(NET){$('again').disabled=true;$('again').textContent='Waiting for opponent…';netAgain()}else startMatch(rematch())});
@@ -2250,7 +2309,7 @@ if(screen=='match')matchKey(ev,key);
 else if(screen=='select'&&!$('zoom').hidden&&!locked){if(key=='arrowleft')zoom(zoomK-1);if(key=='arrowright')zoom(zoomK+1);if(key=='escape')$('zoom').hidden=true}
 else if(screen=='detail'){if(key=='arrowleft')detail(libK-1);if(key=='arrowright')detail(libK+1)}});
 let prev=0,heroT=0;
-function frame(now){const dt=Math.min(.05,(now-prev)/1000||0);prev=now;clock+=dt;netTick();
+function frame(now){const dt=Math.min(.05,(now-prev)/1000||0);prev=now;clock+=dt;if(NET&&NET.nb)nbTick();else netTick();
 if(screen=='match'){matchFrame(dt);netSend()}else{music(false);
 if(screen=='select'&&!$('zoom').hidden)paintChar($('zart'),zoomK,clock*2.4,230);
 if(screen=='detail')paintChar($('dart'),libK,clock*2.4,230);
