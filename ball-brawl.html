@@ -71,7 +71,11 @@ svg.ico.lib{width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:va
 
 .ltabs{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.ltabs button{padding:8px 18px;border-radius:12px;border:2px solid #3b4286;background:#1d2145;color:#cfd5f5;font-weight:700;font-size:14px;cursor:pointer}.ltabs button.on{background:#ffd23f;color:#222;border-color:#ffd23f}
 #lemb{max-height:calc(100% - 110px)}.terms{margin:12px 16px 8px;max-height:calc(100% - 110px);overflow:auto;width:calc(100% - 32px);text-align:left}.terms h3{margin:14px 0 6px;color:#ffd23f;font-size:15px}.terms dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.terms dl>div{background:#1d2145;border:1px solid #3b4286;border-radius:10px;padding:7px 10px}.terms dt{font-weight:700;color:#9fe8b0;font-size:13px}.terms dd{margin:2px 0 0;font-size:12px;line-height:1.35;color:#cfd5f5}
-.grid[hidden],.emgrid[hidden],.terms[hidden]{display:none!important}canvas#c{position:absolute;background:var(--arena);border:2px solid var(--line);border-radius:10px;box-sizing:border-box;touch-action:none}
+.grid[hidden],.emgrid[hidden],.terms[hidden]{display:none!important}
+
+
+#emfloor{position:absolute;display:flex;gap:6px;z-index:5;overflow:hidden}#emfloor>div{flex:1;min-width:0;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:none}#emfloor>div:empty{display:none}.emr{flex:none;font-size:9.5px;line-height:1.25;color:var(--dim);border-left:3px solid var(--c);padding:1px 5px;background:#0d1024c8;border-radius:4px;opacity:.78;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.emr b{color:var(--c)}.emr.on{opacity:1;color:#fff;background:#ffffff1c}
+#ctlbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:10px;background:#0d1024f0;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:11px;white-space:nowrap}#ctlbar b{color:var(--gold)}#ctlbar button{font-size:12px;padding:6px 12px}#ctlbar input{width:90px}.ctl-edit #ctlbar{display:flex}.ctl-edit #corner{display:none}.ctl-edit .sk{display:flex!important;visibility:visible!important;opacity:1!important;filter:none!important;outline:2px dashed var(--gold);outline-offset:3px;cursor:grab}.ctl-edit .sk.dirb.r{display:none!important}.setrow input[type=range]{width:130px;accent-color:var(--gold)}#ctlbar label{display:flex;align-items:center;gap:6px}canvas#c{position:absolute;background:var(--arena);border:2px solid var(--line);border-radius:10px;box-sizing:border-box;touch-action:none}
 .hud{position:absolute;top:10px;width:calc(var(--side) - 18px);display:flex;flex-direction:column;gap:4px}#hud0{left:9px}#hud1{right:9px;text-align:right}
 .hp{display:flex;justify-content:space-between;font:400 13px var(--display);color:var(--c);font-variant-numeric:tabular-nums}#hud1 .hp{flex-direction:row-reverse}
 .bar{position:relative;height:13px;background:var(--arena);border-radius:7px;overflow:hidden;border:1px solid var(--line)}.bar i,.bar u{position:absolute;left:0;top:0;height:100%;width:0}.bar u{background:#fff;opacity:.7;transition:width .5s .25s}.bar.ult{height:8px}
@@ -106,7 +110,7 @@ svg.ico.lib{width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:va
 <div id="zoom" hidden><button id="zx">Close</button><button class="arrow" id="zl" aria-label="Previous fighter">&lt;</button><div id="zcard"><div class="who"><canvas id="zart" width="400" height="400"></canvas><h2 id="zname"></h2><small id="zweapon"></small><div class="sws" id="zsw"></div><button class="primary" id="lock">Lock in</button></div><div id="zinfo"></div></div><button class="arrow" id="zr" aria-label="Next fighter">&gt;</button></div></div>
 <div class="screen" id="library" hidden><div class="top"><button class="back" id="lback">Back</button><h2>Library</h2><div class="spacer"></div></div><div class="ltabs"><button id="ltH" class="on">Heroes</button><button id="ltE">Emblems</button><button id="ltT">Terminologies</button></div><div class="grid" id="lgrid"></div><div class="emgrid" id="lemb" hidden></div><div class="terms" id="lterm" hidden></div></div>
 <div class="screen" id="detail" hidden><div class="top"><button class="back" id="dback">Back</button><h2>Library</h2><div class="spacer"></div></div><div class="libwrap"><button class="arrow" id="dl" aria-label="Previous fighter">&lt;</button><div class="who"><canvas id="dart" width="400" height="400"></canvas><h2 id="dname"></h2><small id="dweapon"></small><div class="sws" id="dsw"></div></div><div id="dinfo"></div><button class="arrow" id="dr" aria-label="Next fighter">&gt;</button></div></div>
-<div class="screen" id="match" hidden><canvas id="c" aria-label="Arena"></canvas><div class="hud" id="hud0"><div class="hp"><span id="n0"></span><span id="h0"></span></div><div class="bar"><u id="l0"></u><i id="b0"></i></div><div class="bar ult"><i id="m0"></i></div><div class="ulttext" id="mt0"></div><div class="st" id="st0"></div></div><div class="hud" id="hud2" hidden><div class="hp"><span id="n2"></span><span id="h2"></span></div><div class="bar"><u id="l2"></u><i id="b2"></i></div><div class="bar ult"><i id="m2"></i></div><div class="ulttext" id="mt2"></div><div class="st" id="st2"></div></div><div class="hud" id="hud3" hidden><div class="hp"><span id="n3"></span><span id="h3"></span></div><div class="bar"><u id="l3"></u><i id="b3"></i></div><div class="bar ult"><i id="m3"></i></div><div class="ulttext" id="mt3"></div><div class="st" id="st3"></div></div><div class="hud" id="hud1"><div class="hp"><span id="n1"></span><span id="h1"></span></div><div class="bar"><u id="l1"></u><i id="b1"></i></div><div class="bar ult"><i id="m1"></i></div><div class="ulttext" id="mt1"></div><div class="st" id="st1"></div></div><div id="pad"></div>
+<div class="screen" id="match" hidden><canvas id="c" aria-label="Arena"></canvas><div id="emfloor"><div id="emf0"></div><div id="emf1"></div></div><div id="ctlbar"><b>Drag buttons to move them</b><label>Size <input type="range" id="ctlr2" min="70" max="140" step="5"></label><button id="ctlr">Reset</button><button id="ctld" class="primary">Done</button></div><div class="hud" id="hud0"><div class="hp"><span id="n0"></span><span id="h0"></span></div><div class="bar"><u id="l0"></u><i id="b0"></i></div><div class="bar ult"><i id="m0"></i></div><div class="ulttext" id="mt0"></div><div class="st" id="st0"></div></div><div class="hud" id="hud2" hidden><div class="hp"><span id="n2"></span><span id="h2"></span></div><div class="bar"><u id="l2"></u><i id="b2"></i></div><div class="bar ult"><i id="m2"></i></div><div class="ulttext" id="mt2"></div><div class="st" id="st2"></div></div><div class="hud" id="hud3" hidden><div class="hp"><span id="n3"></span><span id="h3"></span></div><div class="bar"><u id="l3"></u><i id="b3"></i></div><div class="bar ult"><i id="m3"></i></div><div class="ulttext" id="mt3"></div><div class="st" id="st3"></div></div><div class="hud" id="hud1"><div class="hp"><span id="n1"></span><span id="h1"></span></div><div class="bar"><u id="l1"></u><i id="b1"></i></div><div class="bar ult"><i id="m1"></i></div><div class="ulttext" id="mt1"></div><div class="st" id="st1"></div></div><div id="pad"></div>
 <div id="corner"><span id="ping" role="status" hidden></span><button id="restart">Restart</button><button id="mute">Sound off</button><button id="quit">Leave match</button></div>
 <div id="end" hidden><button class="primary" id="again">Rematch</button><button id="change">Change fighters</button></div></div>
 </div></div>
@@ -1275,7 +1279,7 @@ p=>`While an enemy is within 700: damage grows +1% per 2s of fighting (up to +${
 p=>`+${pc(p)} damage against enemies who have more HP than you.`];
 const emText=i=>EMT[i](EP[i]);
 function emInit(m,ids){m.emb=null;m.emIds=null;if(!ids||!ids.length)return;m.emIds=ids.slice();m.emb={};for(const i of ids)m.emb[EMB[i][2]]=EP[i];const a=m.emb;m.emS=0;m.emC=0;m.emU=0;m.eBm=a.beast?1:0;m.eBt=8;m.eTm=4;m.eVt=4;m.eFg=0;m.ePv=m.hp}
-function emApply(g,arr){g.b.forEach((m,i)=>emInit(m,arr&&arr[i]))}
+function emApply(g,arr){if(g.br)return;g.b.forEach((m,i)=>emInit(m,arr&&arr[i]));if(typeof layout=='function')layout()}
 const EMC={};EMB.forEach(e=>EMC[e[2]]=e[4]);
 // show that an emblem just fired: its icon flares and a word pops up (the word only when it was quiet before)
 function emFlash(g,m,key,txt,ring){const f=m.eFx||(m.eFx={}),first=!(f[key]>0);f[key]=1;if(first&&txt)emit(g,'tag',{x:m.x,y:m.y-54,txt,c:EMC[key]});if(ring)emit(g,'ring4',{x:m.x,y:m.y,r:ring,c:EMC[key]})}
@@ -2466,13 +2470,13 @@ DETAIL[30][3]="Builds a catapult that lobs boulders over time. While it stands, 
 
 // ---------------- stage: picks a landscape or portrait layout to match the screen ----------------
 const view={W:800,H:450,sc:1,tall:false,ox:0,ax:181,ay:6,A:438};
-function layout(){const r=$('fit').getBoundingClientRect(),vw=r.width||800,vh=r.height||450,tall=vh>vw,s=$('stage');let sc,W,H,A,ax,ay,ox=0;
+function layout(){const r=$('fit').getBoundingClientRect(),vw=r.width||800,vh=r.height||450,tall=vh>vw,s=$('stage');let sc,W,H,A,ax,ay,ox=0;const EM=emH();
 if(tall){sc=Math.min(vw/450,vh/800);W=450;H=vh/sc;ox=(vw-W*sc)/2;
 // top: health bars (HUD); bottom: skill buttons (PAD)
-const HUD=112;let ps=1.22;A=Math.min(W-12,H-HUD-250*ps);ps=Math.max(1,Math.min(1.5,(H-HUD-A)/250));view.ps=ps;ax=(W-A)/2;ay=HUD+Math.max(0,H-HUD-250*ps-A)/2}
-else{sc=Math.min(vw/800,vh/450);W=vw/sc;H=vh/sc;A=Math.min(H-12,W-362);ax=(W-A)/2;ay=(H-A)/2}
+const HUD=112;let ps=1.22;A=Math.min(W-12,H-HUD-250*ps-EM);ps=Math.max(1,Math.min(1.5,(H-HUD-A-EM)/250));view.ps=ps;ax=(W-A)/2;ay=HUD+Math.max(0,H-HUD-250*ps-A-EM)/2}
+else{sc=Math.min(vw/800,vh/450);W=vw/sc;H=vh/sc;A=Math.min(H-12-EM,W-362);ax=(W-A)/2;ay=(H-A-EM)/2}
 Object.assign(view,{W,H,sc,tall,ox,A,ax,ay});s.classList.toggle('tall',tall);$('pad').style.transform=tall?`scale(${view.ps})`:'';s.style.width=W+'px';s.style.height=H+'px';s.style.transform=`translate(${ox}px,0) scale(${sc})`;
-cv.style.cssText=`left:${ax}px;top:${ay}px;width:${A}px;height:${A}px`;const px=Math.round(Math.min(g&&g.br?980:1300,A*sc*Math.min(2,devicePixelRatio||1))*QL);if(cv.width!=px)cv.width=cv.height=px;DPR=px/600;$('match').style.setProperty('--side',ax+'px');if(typeof placeHuds=='function')placeHuds();$('end').style.top=tall?ay+A-54+'px':''}
+cv.style.cssText=`left:${ax}px;top:${ay}px;width:${A}px;height:${A}px`;const px=Math.round(Math.min(g&&g.br?980:1300,A*sc*Math.min(2,devicePixelRatio||1))*QL);if(cv.width!=px)cv.width=cv.height=px;DPR=px/600;$('match').style.setProperty('--side',ax+'px');if(typeof placeHuds=='function')placeHuds();$('end').style.top=tall?ay+A-54+'px':'';{const f=$('emfloor');f.style.cssText=EM?`left:${ax}px;top:${ay+A+3}px;width:${A}px;height:${EM-6}px`:'display:none'}if(typeof applyCtl=='function')applyCtl()}
 function toStage(ev){const r=$('fit').getBoundingClientRect();return[(ev.clientX-r.left-view.ox)/view.sc,(ev.clientY-r.top)/view.sc]}
 const toArena=ev=>{const[X,Y]=toStage(ev);return[cam.x+((X-view.ax)/view.A*600-300)/cam.k,cam.y+((Y-view.ay)/view.A*600-300)/cam.k]};
 // ---------------- match ----------------
@@ -2494,7 +2498,7 @@ const slots=k==13&&!g.slots?['main','s2','s3']:['s1','s2','s3'];
 T[k].sk.forEach(([n],s)=>{const b=circle2(slots[s],`<i></i>${skIcon(k,s)}<b>${n}</b><em></em><kbd>${'ASD'[s]}</kbd>`);b.dataset.s=s;bind(b,s);pad.append(b)});
 const d=circle2(k==13&&!g.slots?'s1':'main','<i></i>'+icoSvg('chevrons')+'<b>Dash</b><em></em><kbd>W</kbd>');d.dataset.s='d';bind(d,'d');pad.append(d);
 const f=circle2('flip','<i></i>'+icoSvg('swap')+'<b>Flip</b><em></em><kbd>Q</kbd>');f.dataset.s='f';bind(f,'f');pad.append(f);
-const l=document.createElement('button');l.id='launch';l.textContent='Launch!';l.onclick=pressLaunch;pad.append(l)}
+const l=document.createElement('button');l.id='launch';l.textContent='Launch!';l.onclick=pressLaunch;pad.append(l);if(typeof applyCtl=='function')applyCtl()}
 function act(i,a){if(NET&&NET.rb){rbLocal(NET.rb,a);return}if(NET&&NET.role=='guest')netInput(a);else apply(i,a)}
 function apply(i,a){if(a.t=='d')dash(g,i,a.a);else if(a.t=='f')flip(g,i);else if(a.t=='h')g.b[i].charging=a.on?3.2:0;else if(a.t=='t')turnTo(g,i,a.a||0);else if(a.t=='a')toggleAtt(g,i);else cast(g,i,a.s,a.a??undefined,{pow:a.p})}
 const live=i=>running&&intro<=0&&!g.over&&human(i)&&able(g.b[i]);
@@ -2574,7 +2578,7 @@ const s=KEYMAP[key];if(s!==undefined&&!ev.repeat)press(me,s,{key})}
 addEventListener('keyup',ev=>{const key=ev.key.toLowerCase();for(const i of ALLI())if(held[i]&&held[i].key===key)release(i)});
 addEventListener('blur',()=>{cancel(0);cancel(1)});
 function hud(){if(g.br)brFrame();turnFrame();for(const i of ALLI()){const m=g.b[g.brSim?g.spec|0:i],on=m.aw>0&&!g.over,a=AW[m.k];
-$('hud'+i).style.opacity=m.dead?.35:1;set($('h'+i),String(Math.ceil(m.hp/(g.br?2:1))));$('b'+i).style.width=m.hp/HP*100+'%';$('l'+i).style.width=m.hp/HP*100+'%';set($('st'+i),status(m)||' ');
+$('hud'+i).style.opacity=m.dead?.35:1;set($('h'+i),String(Math.ceil(m.hp/(g.br?2:1))));$('b'+i).style.width=m.hp/HP*100+'%';$('l'+i).style.width=m.hp/HP*100+'%';set($('st'+i),status(m)||' ');emPanel(i,m);
 $('m'+i).style.width=(on?m.aw/DUR*100:m.ch)+'%';set($('mt'+i),on?a.n+' '+m.aw.toFixed(1)+'s':m.lock>0?'Recharge in '+m.lock.toFixed(1)+'s':a.n+' '+Math.floor(m.ch)+'%');$('mt'+i).classList.toggle('on',on)}
 if(!hasPad())return;const m=g.b[me],l=live(me),pad=$('pad'),la=$('launch');if(la){la.hidden=phase!='aim';set(la,waiting?'Waiting…':'Launch!')}
 for(const b of pad.querySelectorAll('.sk')){b.style.visibility=phase=='aim'?'hidden':'';const s=b.dataset.s;
@@ -2844,7 +2848,7 @@ const w=view.A/n;h.style.cssText=`left:${view.ax+i*w+3}px;right:auto;width:${w-6
 function markN(){if(g.br)brBars();fxBadges();if(g.n<3)return;const tm=matchInfo&&matchInfo.teams;for(const m of g.b){if(m.dead||hidden(m))continue;const c=tm?(m.team?'#5fa8ff':'#ff6b6b'):'#fff',you=control[m.i]=='you';x.save();if(tm){x.globalAlpha=.8;x.strokeStyle=c;x.lineWidth=4;circ(m.x,m.y,m.r+5);x.stroke()}x.globalAlpha=1;x.font='bold 13px sans-serif';x.textAlign='center';x.fillStyle=c;x.strokeStyle='#000';x.lineWidth=3;const tx=you?'YOU':'P'+(m.i+1);x.strokeText(tx,m.x,m.y-m.r-10);x.fillText(tx,m.x,m.y-m.r-10);x.restore()}}
 
 let screen='home',pickMode='ai',picks=[],zoomK=null,libK=0,locked=false;
-function show(id){screen=id;for(const s of SCREENS)$(s).hidden=s!=id;if(id!='match'){running=false;held=[null,null,null,null]}}
+function show(id){if(id!='match'&&typeof endCtl=='function')endCtl();screen=id;for(const s of SCREENS)$(s).hidden=s!=id;if(id!='match'){running=false;held=[null,null,null,null]}}
 // draws a fighter and its weapon onto any small canvas
 function paintRand(c,ang){const x2=c.getContext('2d'),w=c.width,r=w*.3;x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,w,c.height);x2.save();x2.translate(w/2,c.height/2);x2.rotate(Math.sin(ang||0)*.12);x2.beginPath();x2.arc(0,0,r,0,6.2832);x2.fillStyle='#2a2f48';x2.fill();x2.lineWidth=w*.03;x2.strokeStyle='#9aa4c4';x2.stroke();x2.fillStyle='#d8def5';x2.font=Math.round(r*1.3)+'px Bungee,Rubik,sans-serif';x2.textAlign='center';x2.textBaseline='middle';x2.fillText('?',0,r*.06);x2.restore()}
 const RND=T.length,rollK=()=>Math.random()*T.length|0;
@@ -2892,8 +2896,8 @@ function fxOf(m){const o=[];for(const f of FXL){const[fd,lb,c,gl,st,only,cnt]=f;
 if(m.bf&&m.bf.length)for(const q in BFXG){if(!m[q])continue;const[lb,c,gl]=BFXG[q];o.push([c,gl,m.bf.filter(k=>BUFF[k][1][q]).length,lb])}
 return o}
 // emblem icons circle their owner. Lit up and bigger while their condition is true or just fired, dim while idle
-function emOrbit(m){const ids=m.emIds;if(!ids)return;const n=ids.length,t=clock*1.3,R0=m.r+16;ids.forEach((id,j)=>{const e=EMB[id],a=t+j*TAU/n,px=m.x+Math.cos(a)*R0,py=m.y+Math.sin(a)*R0,fl=m.eFx&&m.eFx[e[2]]>0,on=fl||(m.eAk&&m.eAk[e[2]]),s=on?(fl?13:11):8.5;
-x.globalAlpha=on?1:.42;if(on){x.fillStyle=e[4]+(fl?'88':'44');x.beginPath();x.arc(px,py,s+(fl?9:5),0,TAU);x.fill()}x.fillStyle='#0b0e1ce6';x.strokeStyle=e[4];x.lineWidth=on?2:1.2;x.beginPath();x.arc(px,py,s,0,TAU);x.fill();x.stroke();const im=fxImg(e[3],e[4]);if(im.complete&&im.naturalWidth)x.drawImage(im,px-s*.65,py-s*.65,s*1.3,s*1.3)});x.globalAlpha=1}
+function emOrbit(m){const ids=m.emIds;if(!ids)return;const n=ids.length,t=clock*1.3,R0=m.r+16;ids.forEach((id,j)=>{const e=EMB[id],a=t+j*TAU/n,px=m.x+Math.cos(a)*R0,py=m.y+Math.sin(a)*R0,fl=m.eFx&&m.eFx[e[2]]>0,on=fl||(m.eAk&&m.eAk[e[2]]),s=on?(fl?15:13):10.5;
+x.globalAlpha=on?1:.8;if(on){x.fillStyle=e[4]+(fl?'88':'44');x.beginPath();x.arc(px,py,s+(fl?9:5),0,TAU);x.fill()}x.fillStyle='#0b0e1ce6';x.strokeStyle=e[4];x.lineWidth=on?2:1.2;x.beginPath();x.arc(px,py,s,0,TAU);x.fill();x.stroke();const im=fxImg(e[3],e[4]);if(im.complete&&im.naturalWidth)x.drawImage(im,px-s*.65,py-s*.65,s*1.3,s*1.3)});x.globalAlpha=1}
 function fxBadges(){if(!g||g.over&&0)return;for(const m of g.b){if(m.dead||hidden(m))continue;if(m.emIds)emOrbit(m);const L=fxOf(m);if(!L.length)continue;const w=21,gap=2,per=Math.min(L.length,8),X0=m.x-(per*(w+gap)-gap)/2;let Y=m.y+m.r+7;x.save();x.globalAlpha=1;
 L.slice(0,16).forEach((e,i)=>{const row=Math.floor(i/8),col=i%8,n=Math.min(8,L.length-row*8),X=m.x-(n*(w+gap)-gap)/2+col*(w+gap),y=Y+row*(w+gap);x.fillStyle='#000c';x.strokeStyle=e[0];x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(X,y,w,w,4):x.rect(X,y,w,w);x.fill();x.stroke();const im=fxImg(e[1],e[0]);if(im.complete&&im.naturalWidth)x.drawImage(im,X+3,y+3,w-6,w-6);
 if(e[2]){x.font='bold 12px system-ui,sans-serif';x.textAlign='right';x.textBaseline='alphabetic';x.lineWidth=3;x.strokeStyle='#000';x.fillStyle='#fff';x.strokeText(e[2],X+w+2,y+w+3);x.fillText(e[2],X+w+2,y+w+3)}});x.restore()}}
@@ -2920,6 +2924,13 @@ function emShow(){const info=emInfo,i=emQ[0];show('emsel');const who=info.picks[
 const g=$('emgrid');g.innerHTML='';EMB.forEach((e,k)=>{const b=document.createElement('button');b.className='emcard';b.style.setProperty('--c',e[4]);b.innerHTML=`${emSvg(e[3],e[4])}<div><b>${e[0]}</b><small>inspired by ${T[e[1]].n}</small><p>${emText(k)}</p></div>`;b.onclick=()=>{audio();play('click');const j=emCur.indexOf(k);if(j>=0)emCur.splice(j,1);else if(emCur.length<emN)emCur.push(k);else{emCur.shift();emCur.push(k)}emPaint()};g.append(b)});emPaint()}
 function emPaint(){[...$('emgrid').children].forEach((b,k)=>b.classList.toggle('on',emCur.includes(k)));const go=$('emgo');go.disabled=emCur.length!=emN;go.textContent=emCur.length==emN?(emQ.length>1?'Next':'Start'):'Pick '+(emN-emCur.length)+' more'}
 function emConfirm(){if(emCur.length!=emN)return;audio();play('fight');emInfo.emb[emQ[0]]=emCur.slice();emQ.shift();emCur=[];if(emQ.length){emShow();return}emInfo.emDone=1;startMatch(emInfo)}
+
+// summary of the emblems a fighter carries, shown under the arena (lit while its condition is active)
+const emShort=i=>{let t=emText(i).replace(/\s+/g,' ');const c=t.indexOf('. ');if(c>0)t=t.slice(0,c+1);return t.length>120?t.slice(0,117).replace(/\s\S*$/,'')+'...':t};
+const _emS=[];
+function emH(){try{return g&&(g.br||g.b&&g.b.some(m=>m.emIds))?64:0}catch(e){return 0}}
+function emPanel(i,m){const el=$('emf'+i);if(!el)return;const ids=(m.emIds||[]).map(id=>{const e=EMB[id];return[id,!!((m.eAk&&m.eAk[e[2]])||(m.eFx&&m.eFx[e[2]]>0))]}).sort((a,b)=>b[1]-a[1]),k=ids.map(q=>q[0]+(q[1]?'*':'')).join(',');if(_emS[i]===k)return;_emS[i]=k;
+el.innerHTML=ids.map(([id,on])=>'<div class="emr'+(on?' on':'')+'" style="--c:'+EMB[id][4]+'"><b>'+EMB[id][0]+'</b> '+emShort(id)+'</div>').join('')}
 // ---- Library tabs: Heroes, Emblems, Terminologies
 const TERMS=[
 ['The basics',[
@@ -3071,6 +3082,28 @@ cv.addEventListener('pointerdown',()=>specNext());
 // ---- settings screen
 {const s=document.createElement('div');s.className='screen';s.id='settings';s.hidden=true;s.innerHTML='<div class="top"><button class="back" id="setback">Back</button><h2>Settings</h2><div class="spacer"></div></div><div class="setlist"><div class="setrow"><div><b>Skill icons</b><span>Show an icon on every skill button</span></div><button id="icotog" class="tog" aria-pressed="true"></button></div></div>';$('home').parentNode.append(s)}
 const _tp=(id,fn)=>$(id).addEventListener('click',()=>{audio();play('click');fn()});_tp('setb',()=>show('settings'));_tp('setback',goHome);$('icotog').onclick=()=>{audio();play('click');ICONS_ON=!ICONS_ON;try{localStorage.setItem('bb_icons',ICONS_ON?'1':'0')}catch(e){}applyIcons()};applyIcons();
+
+// ---- control layout: button size + drag-to-move editor
+var CTLED=0;
+let CTL={size:1,pos:{l:{},p:{}}};try{const q=JSON.parse(localStorage.getItem('bb_ctl')||'null');if(q&&q.pos){CTL.size=Math.min(1.4,Math.max(.7,+q.size||1));CTL.pos.l=q.pos.l||{};CTL.pos.p=q.pos.p||{}}}catch(e){}
+const ctlSave=()=>{try{localStorage.setItem('bb_ctl',JSON.stringify(CTL))}catch(e){}};
+const ctlKey=el=>el.id=='dirb'?'turn':el.id=='attb'?'pull':el.dataset&&el.dataset.s!=null&&el.closest&&el.closest('#pad')?'k'+el.dataset.s:null;
+const ctlEls=()=>[...$('match').querySelectorAll('#pad .sk,#dirb,#attb')].filter(el=>ctlKey(el));
+function applyCtl(){const o=CTL.pos[view.tall?'p':'l'];for(const el of ctlEls()){const k=ctlKey(el),p=o[k]||[0,0];el.style.translate=p[0]||p[1]?p[0]+'px '+p[1]+'px':'';el.style.scale=CTL.size!=1?CTL.size:''}}
+function ctlSyncUI(){const v=Math.round(CTL.size*100);for(const id of['ctlrange','ctlr2'])if($(id))$(id).value=v;set($('ctlsz'),v+'%')}
+function ctlSize(v){CTL.size=Math.min(1.4,Math.max(.7,v/100));ctlSyncUI();applyCtl();ctlSave()}
+function ctlReset(){CTL.size=1;CTL.pos={l:{},p:{}};ctlSyncUI();applyCtl();ctlSave()}
+function endCtl(){if(!CTLED)return;CTLED=0;$('match').classList.remove('ctl-edit');drag=null}
+function startCtl(){CTLED=1;const k=Math.floor(Math.random()*T.length);brStart({picks:[k],br:1});running=false;$('match').classList.add('ctl-edit');ctlSyncUI();applyCtl()}
+let drag=null;
+$('match').addEventListener('pointerdown',ev=>{if(!CTLED)return;if(ev.target.closest('#ctlbar'))return;ev.stopPropagation();ev.preventDefault();
+let hit=null;for(const el of ctlEls().reverse()){const r=el.getBoundingClientRect();if(r.width&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){hit=el;break}}
+if(!hit)return;const key=ctlKey(hit),o=CTL.pos[view.tall?'p':'l'],p=o[key]||[0,0];drag={el:hit,key,x:ev.clientX,y:ev.clientY,p0:[p[0],p[1]],k:view.sc*(view.tall&&hit.closest('#pad')?view.ps:1)}},true);
+addEventListener('pointermove',ev=>{if(!CTLED||!drag)return;const o=CTL.pos[view.tall?'p':'l'];let dx=drag.p0[0]+(ev.clientX-drag.x)/drag.k,dy=drag.p0[1]+(ev.clientY-drag.y)/drag.k;o[drag.key]=[dx,dy];applyCtl();
+const r=drag.el.getBoundingClientRect(),f=$('fit').getBoundingClientRect(),cx=Math.max(0,f.left-r.left)-Math.max(0,r.right-f.right),cy=Math.max(0,f.top-r.top)-Math.max(0,r.bottom-f.bottom);if(cx||cy){o[drag.key]=[dx+cx/drag.k,dy+cy/drag.k];applyCtl()}});
+addEventListener('pointerup',()=>{if(drag){drag=null;ctlSave()}});addEventListener('pointercancel',()=>{drag=null});
+{const sl=document.querySelector('#settings .setlist');sl.insertAdjacentHTML('beforeend','<div class="setrow"><div><b>Button size</b><span id="ctlsz">100%</span></div><input id="ctlrange" type="range" min="70" max="140" step="5" value="100"></div><div class="setrow"><div><b>Move buttons</b><span>Drag the skill, dash, flip, turn and pull buttons wherever suits your thumbs. The Launch button stays put</span></div><button id="ctledit" class="tog">Edit</button></div><div class="setrow"><div><b>Reset controls</b><span>Put every button back in its default place and size</span></div><button id="ctlreset" class="tog">Reset</button></div>');
+$('ctlrange').oninput=()=>ctlSize(+$('ctlrange').value);$('ctlr2').oninput=()=>ctlSize(+$('ctlr2').value);_tp('ctledit',startCtl);_tp('ctlreset',ctlReset);_tp('ctlr',ctlReset);_tp('ctld',()=>show('settings'));ctlSyncUI()}
 function zoom_(k){const first=$('zoom').hidden;zoomK=(k+RND+1)%(RND+1);if(zoomK==RND){$('zoom').hidden=false;$('zoom').style.setProperty('--c','#9aa4c4');if(first){const z=$('zcard');z.classList.remove('in');void z.offsetWidth;z.classList.add('in')}$('zname').textContent='Random';$('zweapon').textContent='???';const l=$('zinfo');l.innerHTML='';const p=document.createElement('p');p.textContent='A surprise fighter. If you pick this, a new random fighter is drawn every time the fight restarts.';l.append(p);lockButton();return}const t=T[zoomK],a=AW[zoomK];$('zoom').hidden=false;$('zoom').style.setProperty('--c',t.c);if(first){const z=$('zcard');z.classList.remove('in');void z.offsetWidth;z.classList.add('in')}
 $('zname').textContent=t.n;$('zweapon').textContent=t.wn;const l=$('zinfo');l.innerHTML='';
 const row=(tag,n,d,ic)=>{const p=document.createElement('p'),s=document.createElement('span'),b=document.createElement('b');s.textContent=tag;if(ic!=null)s.insertAdjacentHTML('afterbegin',skIcon(zoomK,ic,'lib'));b.textContent=n+' ';p.append(s,b,d);l.append(p)};
